@@ -14,6 +14,40 @@ export function calculateEmi(principal: number, annualRate: number, years: numbe
   return principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months))
 }
 
+export function compareAmortizedLoanCosts(input: {
+  balance: number
+  oldRate: number
+  newRate: number
+  oldYears: number
+  newYears: number
+  fees: number
+}) {
+  const oldMonths = Math.max(0, Math.round(input.oldYears * 12))
+  const newMonths = Math.max(0, Math.round(input.newYears * 12))
+  const oldPayment = calculateEmi(input.balance, input.oldRate, input.oldYears)
+  const newPayment = calculateEmi(input.balance, input.newRate, input.newYears)
+  const oldTotalCost = oldPayment * oldMonths
+  const newTotalCost = newPayment * newMonths + input.fees
+  const netSavings = oldTotalCost - newTotalCost
+
+  let cumulativeSavings = -input.fees
+  let lastNegativeMonth = cumulativeSavings < -0.01 ? 0 : -1
+  for (let month = 1; month <= Math.max(oldMonths, newMonths); month += 1) {
+    if (month <= oldMonths) cumulativeSavings += oldPayment
+    if (month <= newMonths) cumulativeSavings -= newPayment
+    if (cumulativeSavings < -0.01) lastNegativeMonth = month
+  }
+
+  return {
+    oldPayment,
+    newPayment,
+    oldTotalCost,
+    newTotalCost,
+    netSavings,
+    breakEvenMonths: netSavings >= -0.01 ? lastNegativeMonth + 1 : null,
+  }
+}
+
 export function monthlyCompoundValue(principal: number, annualRate: number, years: number) {
   const months = Math.max(0, Math.round(years * 12))
   return principal * Math.pow(1 + annualRate / 1200, months)

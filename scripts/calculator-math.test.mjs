@@ -6,6 +6,7 @@ import {
   calculateDebtSnowball,
   calculateEmi,
   calculateStockSplit,
+  compareAmortizedLoanCosts,
   compareRentAndBuy,
   delayedMonthlyFutureValue,
   monthlyCompoundValue,
@@ -23,6 +24,31 @@ test('monthly contributions use end-of-month timing', () => {
 test('EMI handles zero interest and standard amortization', () => {
   assert.equal(calculateEmi(1200, 0, 1), 100)
   assert.ok(Math.abs(calculateEmi(100000, 12, 1) - 8884.88) < 0.01)
+})
+
+test('loan comparisons use separate remaining and new terms and include upfront fees', () => {
+  const sameTerms = compareAmortizedLoanCosts({
+    balance: 12000,
+    oldRate: 12,
+    newRate: 0,
+    oldYears: 2,
+    newYears: 2,
+    fees: 300,
+  })
+  assert.ok(Math.abs(sameTerms.netSavings - (calculateEmi(12000, 12, 2) * 24 - 12300)) < 0.01)
+  assert.equal(sameTerms.newTotalCost, 12300)
+  assert.notEqual(sameTerms.breakEvenMonths, null)
+
+  const longerNewTerm = compareAmortizedLoanCosts({
+    balance: 12000,
+    oldRate: 0,
+    newRate: 0,
+    oldYears: 2,
+    newYears: 3,
+    fees: 300,
+  })
+  assert.equal(longerNewTerm.netSavings, -300)
+  assert.equal(longerNewTerm.breakEvenMonths, null)
 })
 
 test('annual deposits accrue from the start of each year', () => {

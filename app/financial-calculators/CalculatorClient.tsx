@@ -11,6 +11,7 @@ import {
   calculateDebtSnowball,
   calculateEmi,
   calculateStockSplit,
+  compareAmortizedLoanCosts,
   compareRentAndBuy,
   delayedMonthlyFutureValue,
   monthlyCompoundValue,
@@ -176,12 +177,17 @@ function calculateAdditionalResult(
       break
     }
     case 'loan-refinance': {
-      const oldPayment = calculateEmi(value('balance'), value('oldRate'), value('years'))
-      const newPayment = calculateEmi(value('balance'), value('newRate'), value('years'))
-      const savings = (oldPayment - newPayment) * months - value('fees')
-      primary = savings
+      const comparison = compareAmortizedLoanCosts({
+        balance: value('balance'),
+        oldRate: value('oldRate'),
+        newRate: value('newRate'),
+        oldYears: value('oldYears'),
+        newYears: value('years'),
+        fees: value('fees'),
+      })
+      primary = comparison.netSavings
       label = 'Estimated net savings after fees'
-      secondary = `Current payment: ${money(oldPayment)} · New payment: ${money(newPayment)} · Break-even: ${oldPayment > newPayment ? (value('fees') / (oldPayment - newPayment)).toFixed(1) : 'not reached'} months`
+      secondary = `Current payment: ${money(comparison.oldPayment)} · New payment: ${money(comparison.newPayment)} · Current remaining cost: ${money(comparison.oldTotalCost)} · Refinance cost including fees: ${money(comparison.newTotalCost)} · Break-even: ${comparison.breakEvenMonths === null ? 'not reached' : comparison.breakEvenMonths === 0 ? 'immediate' : `${comparison.breakEvenMonths} months`}`
       break
     }
     case 'loan-comparison': {
@@ -374,11 +380,17 @@ function calculateAdditionalResult(
       break
     }
     case 'debt-consolidation': {
-      const oldPayment = calculateEmi(value('balance'), value('oldRate'), value('years'))
-      const newPayment = calculateEmi(value('balance') + value('fees'), value('newRate'), value('years'))
-      primary = (oldPayment - newPayment) * months
+      const comparison = compareAmortizedLoanCosts({
+        balance: value('balance'),
+        oldRate: value('oldRate'),
+        newRate: value('newRate'),
+        oldYears: value('oldYears'),
+        newYears: value('years'),
+        fees: value('fees'),
+      })
+      primary = comparison.netSavings
       label = 'Estimated net savings after fees'
-      secondary = `Current monthly payments: ${money(oldPayment)} · Consolidation payment: ${money(newPayment)}`
+      secondary = `Current payment: ${money(comparison.oldPayment)} · Consolidation payment: ${money(comparison.newPayment)} · Current remaining cost: ${money(comparison.oldTotalCost)} · Consolidation cost including fees: ${money(comparison.newTotalCost)}`
       break
     }
     case 'college-cost': {
@@ -617,8 +629,9 @@ function hasCalculatorFormula(
 function getMethodology(slug: string, formula?: CalculatorFormula) {
   if (formula) {
     switch (formula) {
-      case 'loan':
       case 'loan-refinance':
+        return 'Compares the remaining scheduled payments on the current balance and current remaining term with payments on a new loan using its selected term. Upfront refinancing costs are added to the new-loan cost; lender charges and payment timing may differ.'
+      case 'loan':
       case 'loan-comparison':
       case 'loan-against-securities':
       case 'flat-vs-reducing':
@@ -667,7 +680,7 @@ function getMethodology(slug: string, formula?: CalculatorFormula) {
       case 'sales-tax':
         return 'Applies the entered tax rate to the pre-tax amount and adds it to the total. Exemptions, thresholds, and jurisdiction-specific rules are not modeled.'
       case 'debt-consolidation':
-        return 'Compares estimated amortizing payments at the current and new rates over the selected term, including the entered upfront fee.'
+        return 'Compares remaining amortized payments using the current debt term with a new consolidation loan using its selected term. Upfront fees are added to the new-loan cost; actual balances and lender terms may differ.'
       case 'college-cost':
         return 'Inflates today’s education cost by the annual rate for the selected period. When a savings return is entered, it also estimates the monthly contribution needed to fund that future cost.'
       case 'depreciation':

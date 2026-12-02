@@ -113,7 +113,7 @@ export const additionalCalculators: CalculatorDefinition[] = [
     description: 'Compare the estimated cost of a new loan with your current balance, rate, fees, and term.',
     formula: 'loan-refinance',
     category: 'Mortgages and real estate',
-    fields: [amount('balance', 'Remaining loan balance', 280000, 5000000, usd, 5000), rate('oldRate', 'Current annual rate', 7, 30), rate('newRate', 'New annual rate', 5.75, 30), years('years', 'New loan term', 25), amount('fees', 'Refinancing costs', 4500, 100000, usd, 100)],
+    fields: [amount('balance', 'Remaining loan balance', 280000, 5000000, usd, 5000), rate('oldRate', 'Current annual rate', 7, 30), years('oldYears', 'Current loan remaining term', 25), rate('newRate', 'New annual rate', 5.75, 30), years('years', 'New loan term', 25), amount('fees', 'Upfront refinancing costs', 4500, 100000, usd, 100)],
     ...us,
   }),
   defineCalculator({
@@ -474,7 +474,7 @@ export const additionalCalculators: CalculatorDefinition[] = [
     description: 'Compare the current debt balance and interest with a new consolidation loan and its fees.',
     formula: 'debt-consolidation',
     category: 'Debt',
-    fields: [amount('balance', 'Debt to consolidate', 20000, 1000000, usd, 500), rate('oldRate', 'Current weighted interest rate', 21, 60), rate('newRate', 'New loan interest rate', 11, 40), years('years', 'New loan term', 5, 20), amount('fees', 'Upfront fees', 500, 50000, usd, 25)],
+    fields: [amount('balance', 'Debt to consolidate', 20000, 1000000, usd, 500), rate('oldRate', 'Current weighted interest rate', 21, 60), years('oldYears', 'Current remaining payoff term', 5, 20), rate('newRate', 'New loan interest rate', 11, 40), years('years', 'New loan term', 5, 20), amount('fees', 'Upfront fees', 500, 50000, usd, 25)],
     ...us,
   }),
   defineCalculator({
