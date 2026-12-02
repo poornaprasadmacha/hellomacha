@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/export-cms-articles.js && next build",
     "start": "next start",
     "lint": "eslint",
     "indexnow": "node scripts/ping-indexnow.js",
@@ -14,7 +14,12 @@
     "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@tiptap/extension-image": "^3.35.0",
+    "@tiptap/extension-placeholder": "^3.35.0",
+    "@tiptap/react": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
     "gray-matter": "^4.0.3",
+    "jose": "^6.2.18",
     "next": "16.3.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",

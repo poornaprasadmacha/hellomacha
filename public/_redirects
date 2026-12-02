@@ -1,2 +1,4 @@
 /articles/:slug  /:slug  301
 /articles        /       301
+/calculators/:slug  /financial-calculators/:slug  301
+/calculators     /financial-calculators  301

@@ -49,14 +49,14 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
       <div className="min-h-[60vh] py-8">
         <div className="max-w-4xl">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-[var(--muted)]">No results found</p>
-          <h1 className="mt-3 font-serif text-4xl font-black tracking-tight text-[#2c352d]">
+          <h1 className="mt-3 font-serif text-4xl font-black tracking-tight text-[var(--ink)]">
             Nothing matches “{searchQuery}”
           </h1>
-          <p className="mt-4 max-w-xl text-base text-[#4d5649]">
+          <p className="mt-4 max-w-xl text-base text-[var(--muted)]">
             Try another keyword or browse the latest guides below.
           </p>
         </div>
-        <div className="mt-8 border border-[#dfe4d4] bg-white p-4">
+        <div className="mt-8 border border-[var(--line)] bg-[var(--surface)] p-4">
           <div className="flex items-center gap-2 text-[var(--muted)]">
             <FiSearch size={16} />
             <span className="text-sm font-semibold uppercase tracking-[0.18em]">Search again</span>
@@ -86,8 +86,8 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
   return (
     <div className="pb-16">
       {searchQuery ? (
-        <div className="mb-6 text-sm font-medium text-[#62735d]">
-          Showing results for <span className="font-bold text-[#2c352d]">“{searchQuery}”</span>
+        <div className="mb-6 text-sm font-medium text-[var(--muted)]">
+          Showing results for <span className="font-bold text-[var(--ink)]">“{searchQuery}”</span>
         </div>
       ) : null}
 
@@ -136,7 +136,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
                     <FiStar size={12} /> Trusted by Indian readers
                   </div>
                   <p className="text-lg font-bold leading-relaxed text-white">Practical guides that help you make better money decisions.</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/70">From EPF rules to mutual funds, tax filing to product reviews — every guide is sourced, verified, and written for everyday Indian households.</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/70">From EPF rules to mutual funds, tax filing to product reviews -every guide is sourced, verified, and written for everyday Indian households.</p>
                   <div className="mt-6 flex items-center gap-4 text-xs text-white/60">
                     <span>✓ Primary sources</span>
                     <span>✓ Updated regularly</span>
@@ -150,7 +150,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
       </section>
 
       <section className="mb-12">
-        <article className="group border border-[#e6e6e6] bg-white p-3 sm:p-4">
+        <article className="group border border-[var(--line)] bg-[var(--surface)] p-3 sm:p-4">
           <Link href={`/${featured.slug}`} className="block">
             <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
               <div className="relative h-[220px] overflow-hidden sm:h-[280px] md:h-[340px] lg:h-[420px]">
@@ -179,14 +179,14 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
                   <span>Step-by-step</span>
                 </div>
 
-                <h2 className={`font-serif ${getTitleClass(featured.title, true)} font-extrabold leading-[1.02] tracking-[-0.04em] text-[#2c352d] text-balance`}>
+                <h2 className={`font-serif ${getTitleClass(featured.title, true)} font-extrabold leading-[1.12] tracking-[-0.03em] text-[var(--ink)] text-balance`}>
                   {featured.title}
                 </h2>
 
-                <p className="mt-4 text-sm leading-7 text-[#4d5649] sm:text-base">{featured.description}</p>
+                <p className="mt-4 text-sm leading-7 text-[var(--muted)] sm:text-base">{featured.description}</p>
 
                 <div className="mt-auto flex items-center justify-between border-t border-[#eef1ea] pt-4">
-                  <div className="flex items-center gap-3 text-xs font-medium text-[#62735d]">
+                  <div className="flex items-center gap-3 text-xs font-medium text-[var(--muted)]">
                     <span className="inline-flex items-center gap-1.5"><FiCalendar size={12} /> {featured.date}</span>
                     <span className="inline-flex items-center gap-1.5"><FiClock size={12} /> {featured.readingTime || 6} min read</span>
                   </div>
@@ -204,7 +204,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
 <section className="mb-10">
         <div className="mb-6 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#62735d]">All guides</h2>
+            <h2 className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--muted)]">All guides</h2>
           </div>
           <span className="hidden items-center gap-1 text-sm font-semibold text-[var(--brand-red)] sm:inline-flex">
             {filteredArticles.length} {filteredArticles.length === 1 ? 'guide' : 'guides'} <FiChevronRight size={14} />
@@ -215,7 +215,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {filteredArticles.map((article) => (
               <article key={article.slug} className="group h-full">
-                <Link href={`/${article.slug}`} className="flex h-full flex-col border border-[#dfe4d4] bg-white p-3 transition-transform duration-200 hover:-translate-y-0.5">
+                <Link href={`/${article.slug}`} className="flex h-full flex-col border border-[var(--line)] bg-[var(--surface)] p-3 transition-transform duration-200 hover:-translate-y-0.5">
                   <div className="overflow-hidden">
                     <img
                       src={article.thumbnail}
@@ -232,15 +232,15 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
                   <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">{article.date}</p>
 
-                    <h3 className={`mt-3 font-serif ${getTitleClass(article.title)} font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] text-balance`}>
+                    <h3 className={`mt-3 font-serif ${getTitleClass(article.title)} font-extrabold leading-[1.16] tracking-[-0.025em] text-[var(--ink)] text-balance`}>
                       {article.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-6 text-[#4d5649]">{article.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{article.description}</p>
 
                     <div className="mt-auto flex items-center justify-between border-t border-[#eef1ea] pt-3">
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#62735d]">Read</span>
-                      <FiArrowRight className="text-[#6a7d52]" size={16} />
+                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Read</span>
+                      <FiArrowRight className="text-[var(--brand-red)]" size={16} />
                     </div>
                   </div>
                 </Link>

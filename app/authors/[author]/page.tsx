@@ -22,8 +22,8 @@ const authors: Record<string, AuthorProfile> = {
     name: 'Macha Venkata Sivarama Krishna',
     focus: 'Personal finance, investing, money habits, and long-term wealth building for Indian readers.',
     bio: 'Macha Venkata Sivarama Krishna is the founder and lead researcher at HelloMacha. With over a decade of experience in financial technology and personal finance writing, he specialises in translating complex financial concepts into practical, everyday guidance for Indian households. His work focuses on budgeting, debt management, long-term investing, and the financial decisions that shape everyday life in India.',
-    philosophy: 'Macha Venkata Sivarama Krishna researches every guide from primary sources — scheme documents, RBI notifications, fund fact sheets, and official portals — before writing a single line. His approach is deliberately practical: he translates compound interest, tax rules, and inflation into rupee amounts an Indian household can act on, and he favours boring, repeatable habits over hot tips. He writes the way he would explain a decision to a family member — slowly, with every assumption stated out loud.',
-    expectations: 'Every finance guide follows the same editorial bar: primary and official sources first, estimates and assumptions labelled, and calculations shown in rupees. Sivarama updates articles when tax rules, scheme rates, or product terms change, and each piece names the sources it relied on. Nothing on the site is a product pitch — recommendations are chosen for usefulness to Indian readers, not commission.',
+    philosophy: 'Macha Venkata Sivarama Krishna researches every guide from primary sources -scheme documents, RBI notifications, fund fact sheets, and official portals -before writing a single line. His approach is deliberately practical: he translates compound interest, tax rules, and inflation into rupee amounts an Indian household can act on, and he favours boring, repeatable habits over hot tips. He writes the way he would explain a decision to a family member -slowly, with every assumption stated out loud.',
+    expectations: 'Every finance guide follows the same editorial bar: primary and official sources first, estimates and assumptions labelled, and calculations shown in rupees. Sivarama updates articles when tax rules, scheme rates, or product terms change, and each piece names the sources it relied on. Nothing on the site is a product pitch -recommendations are chosen for usefulness to Indian readers, not commission.',
     topics: [
       { label: 'Personal finance', href: '/topics/finance' },
       { label: 'Mutual funds and SIPs', href: '/topics/mutual-funds' },
@@ -53,8 +53,8 @@ const authors: Record<string, AuthorProfile> = {
     name: 'Chaitanya',
     focus: 'Business strategy, entrepreneurship, pricing, and founder stories for people building practical businesses.',
     bio: 'Chaitanya writes about business strategy, entrepreneurship, and pricing for HelloMacha. His articles cover practical business decisions, founder experiences, and the operational choices that shape growing companies. He focuses on real examples and actionable frameworks rather than abstract theory.',
-    philosophy: 'Chaitanya builds his articles around real decisions rather than frameworks. He studies how founders actually price, hire, and grow — then distils the patterns into checklists and trade-offs a reader can apply this week. His writing favours concrete numbers and documented outcomes over abstraction, and every strategy piece ends with the operational steps that make the idea executable.',
-    expectations: 'Every business guide names its assumptions and points to the evidence behind the strategy — case studies, data, or documented founder experiences. Chaitanya avoids one-size-fits-all advice: each framework comes with its trade-offs and the situations where it breaks. Articles are updated when market conditions, costs, or rules affect the advice, and readers are invited to challenge the reasoning.',
+    philosophy: 'Chaitanya builds his articles around real decisions rather than frameworks. He studies how founders actually price, hire, and grow -then distils the patterns into checklists and trade-offs a reader can apply this week. His writing favours concrete numbers and documented outcomes over abstraction, and every strategy piece ends with the operational steps that make the idea executable.',
+    expectations: 'Every business guide names its assumptions and points to the evidence behind the strategy -case studies, data, or documented founder experiences. Chaitanya avoids one-size-fits-all advice: each framework comes with its trade-offs and the situations where it breaks. Articles are updated when market conditions, costs, or rules affect the advice, and readers are invited to challenge the reasoning.',
     topics: [
       { label: 'Business strategy', href: '/21-powerful-business-strategies' },
       { label: 'Entrepreneurship', href: '/quit-job-to-start-business' },
@@ -108,7 +108,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha author</p>
-      <h1 className="mt-3 font-yapa text-4xl font-normal text-[var(--ink)] sm:text-6xl">{profile.name}</h1>
+      <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">{profile.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{profile.focus}</p>
 
       <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">

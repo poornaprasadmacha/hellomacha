@@ -1,15 +1,48 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FiSearch, FiMenu, FiX } from 'react-icons/fi'
+import { FiSearch, FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi'
 import HelloMachaLogo from './HelloMachaLogo'
 import ReadingProgressBar from './ReadingProgressBar'
 
+function subscribeToTheme(callback: () => void) {
+  const observer = new MutationObserver(callback)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  return () => observer.disconnect()
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.dataset.theme === 'dark'
+}
+
+function getServerThemeSnapshot() {
+  return false
+}
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const isDarkTheme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  )
   const pathname = usePathname()
+
+  function toggleTheme() {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+
+    try {
+      window.localStorage.setItem('hellomacha-theme', nextTheme)
+    } catch (error) {
+      console.error('Unable to save the color theme preference.', error)
+    }
+  }
 
   // Close mobile menu when pathname changes
   useEffect(() => {
@@ -41,7 +74,7 @@ export default function Header() {
   }, [mobileMenuOpen])
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-white border-b border-[var(--line)]" role="banner">
+    <header className="fixed top-0 w-full z-50 bg-[var(--surface)] border-b border-[var(--line)]" role="banner">
       <div className="mx-auto flex h-12 md:h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 select-none flex-shrink-0">
@@ -87,6 +120,16 @@ export default function Header() {
           />
         </form>
 
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={isDarkTheme}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
+        >
+          {isDarkTheme ? <FiSun size={18} aria-hidden="true" /> : <FiMoon size={18} aria-hidden="true" />}
+        </button>
+
         {/* Mobile Menu Toggle Button */}
         <button
           type="button"
@@ -113,7 +156,7 @@ export default function Header() {
           />
 
           {/* Mobile Drawer */}
-          <div className="fixed top-12 left-0 right-0 z-50 bg-white border-b border-[var(--line)] shadow-lg">
+          <div className="fixed top-12 left-0 right-0 z-50 bg-[var(--surface)] border-b border-[var(--line)] shadow-lg">
             <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-3">
               {/* Mobile Search Input - Search ONLY inside mobile menu */}
               <form action="/" method="get" className="search-pill w-full">
@@ -131,8 +174,8 @@ export default function Header() {
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-gray-50 hover:text-[var(--brand-red)] border-b border-gray-100 ${
-                    pathname === '/' ? 'text-[var(--brand-red)] font-bold bg-red-50/50' : 'text-[var(--ink)]'
+                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                    pathname === '/' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
                   Home
@@ -140,8 +183,8 @@ export default function Header() {
                 <Link
                   href="/learn"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-gray-50 hover:text-[var(--brand-red)] border-b border-gray-100 ${
-                    pathname?.startsWith('/learn') ? 'text-[var(--brand-red)] font-bold bg-red-50/50' : 'text-[var(--ink)]'
+                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                    pathname?.startsWith('/learn') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
                   Learn
@@ -149,8 +192,8 @@ export default function Header() {
                 <Link
                   href="/about"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-gray-50 hover:text-[var(--brand-red)] ${
-                    pathname === '/about' ? 'text-[var(--brand-red)] font-bold bg-red-50/50' : 'text-[var(--ink)]'
+                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
+                    pathname === '/about' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
                   About

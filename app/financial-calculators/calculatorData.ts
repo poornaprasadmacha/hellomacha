@@ -1,3 +1,5 @@
+import { additionalCalculators } from './additionalCalculatorData'
+
 export type CalculatorField = {
   key: string
   label: string
@@ -8,6 +10,61 @@ export type CalculatorField = {
   suffix: string
 }
 
+export type CalculatorFormula =
+  | 'fire'
+  | 'loan'
+  | 'loan-payoff'
+  | 'loan-refinance'
+  | 'loan-comparison'
+  | 'lease'
+  | 'rent-cost'
+  | 'rental-yield'
+  | 'savings-growth'
+  | 'compound-growth'
+  | 'simple-interest'
+  | 'interest-rate'
+  | 'average-return'
+  | 'irr'
+  | 'roi'
+  | 'payback'
+  | 'annuity'
+  | 'tax-estimate'
+  | 'take-home'
+  | 'currency-conversion'
+  | 'sales-tax'
+  | 'credit-card-payoff'
+  | 'debt-consolidation'
+  | 'college-cost'
+  | 'depreciation'
+  | 'margin'
+  | 'discount'
+  | 'budget'
+  | 'commission'
+  | 'rd'
+  | 'hra'
+  | 'ssy'
+  | 'apy'
+  | 'tds'
+  | 'scss'
+  | 'pmay'
+  | 'gratuity'
+  | 'debt-snowball'
+  | 'loan-against-securities'
+  | 'zakat'
+  | 'stock-split'
+  | 'post-office-mis'
+  | 'flat-vs-reducing'
+  | 'stock-average'
+  | 'property-tax'
+  | 'stamp-duty'
+  | 'capital-gains'
+  | 'insurance-premium'
+  | 'retirement-account'
+  | 'pension'
+  | 'social-security'
+  | 'rmd'
+  | 'future-value'
+
 export type CalculatorDefinition = {
   slug: string
   title: string
@@ -16,9 +73,15 @@ export type CalculatorDefinition = {
   keywords: string[]
   icon: string
   fields: CalculatorField[]
+  formula?: CalculatorFormula
+  category?: string
+  currency?: 'INR' | 'USD'
+  region?: 'India' | 'United States' | 'General'
+  resultFormat?: 'currency' | 'percent' | 'number'
+  resultUnit?: string
 }
 
-export const calculators: CalculatorDefinition[] = [
+const coreCalculators: CalculatorDefinition[] = [
   {
     slug: 'sip',
     title: 'SIP Calculator',
@@ -179,6 +242,7 @@ export const calculators: CalculatorDefinition[] = [
       { key: 'final', label: 'Final value', defaultValue: 200000, min: 1000, max: 200000000, step: 1000, suffix: '₹' },
       { key: 'years', label: 'Investment period', defaultValue: 5, min: 1, max: 50, step: 1, suffix: 'years' },
     ],
+    resultFormat: 'percent',
   },
   {
     slug: 'fixed-deposit',
@@ -250,7 +314,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'mortgage-calculator',
     title: 'Mortgage Calculator',
     description: 'Estimate monthly mortgage payments, total interest, and full repayment cost.',
-    seoDescription: 'Free mortgage calculator for India — estimate monthly EMI, total interest, and repayment based on loan amount, interest rate, and tenure.',
+    seoDescription: 'Free mortgage calculator for India -estimate monthly EMI, total interest, and repayment based on loan amount, interest rate, and tenure.',
     keywords: ['mortgage calculator India', 'mortgage EMI calculator', 'home mortgage calculator', 'mortgage payment calculator'],
     icon: '',
     fields: [
@@ -264,7 +328,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'house-affordability',
     title: 'House Affordability Calculator',
     description: 'Find how much house you can afford based on income, expenses, and down payment.',
-    seoDescription: 'House affordability calculator India — calculate maximum home price you can afford using monthly income, expenses, down payment, and loan terms.',
+    seoDescription: 'House affordability calculator India -calculate maximum home price you can afford using monthly income, expenses, down payment, and loan terms.',
     keywords: ['house affordability calculator India', 'how much house can I afford', 'home affordability calculator', 'affordable home price calculator'],
     icon: 'Store',
     fields: [
@@ -279,19 +343,20 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'debt-to-income',
     title: 'Debt-to-Income Ratio Calculator',
     description: 'Calculate your DTI ratio to understand loan eligibility and financial health.',
-    seoDescription: 'Debt-to-income ratio calculator India — find your DTI percentage from monthly income and debt obligations to assess loan eligibility.',
+    seoDescription: 'Debt-to-income ratio calculator India -find your DTI percentage from monthly income and debt obligations to assess loan eligibility.',
     keywords: ['debt to income ratio calculator India', 'DTI calculator', 'debt income ratio calculator', 'loan eligibility calculator'],
     icon: '',
     fields: [
       { key: 'monthlyIncome', label: 'Monthly gross income', defaultValue: 80000, min: 10000, max: 1000000, step: 1000, suffix: '₹' },
       { key: 'monthlyDebt', label: 'Monthly debt payments (EMIs, credit cards)', defaultValue: 20000, min: 0, max: 500000, step: 500, suffix: '₹' },
     ],
+    resultFormat: 'percent',
   },
   {
     slug: 'down-payment',
     title: 'Down Payment Calculator',
-    description: 'Plan your down payment — how much you need and how long to save.',
-    seoDescription: 'Down payment calculator India — calculate required down payment for a home and months needed to save based on monthly savings.',
+    description: 'Plan your down payment -how much you need and how long to save.',
+    seoDescription: 'Down payment calculator India -calculate required down payment for a home and months needed to save based on monthly savings.',
     keywords: ['down payment calculator India', 'home down payment calculator', 'down payment savings calculator', 'house down payment planner'],
     icon: '',
     fields: [
@@ -304,7 +369,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'rent-vs-buy',
     title: 'Rent vs Buy Calculator',
     description: 'Compare the long-term cost of renting versus buying a home.',
-    seoDescription: 'Rent vs buy calculator India — compare total cost of renting vs buying a home over time including EMI, appreciation, and maintenance.',
+    seoDescription: 'Rent vs buy calculator India -compare total cost of renting vs buying a home over time including EMI, appreciation, and maintenance.',
     keywords: ['rent vs buy calculator India', 'rent or buy house calculator', 'buy vs rent calculator', 'housing decision calculator'],
     icon: 'CompareArrows',
     fields: [
@@ -321,7 +386,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'auto-loan-emi',
     title: 'Auto Loan Calculator',
     description: 'Calculate car loan EMI, total interest, and full repayment cost.',
-    seoDescription: 'Auto loan EMI calculator India — calculate monthly car loan EMI, total interest, and repayment based on loan amount, interest rate, and tenure.',
+    seoDescription: 'Auto loan EMI calculator India -calculate monthly car loan EMI, total interest, and repayment based on loan amount, interest rate, and tenure.',
     keywords: ['auto loan calculator India', 'car loan EMI calculator', 'vehicle loan calculator', 'car finance calculator'],
     icon: 'DirectionsCar',
     fields: [
@@ -334,8 +399,8 @@ export const calculators: CalculatorDefinition[] = [
   {
     slug: 'net-worth',
     title: 'Net Worth Calculator',
-    description: 'Calculate your net worth — total assets minus total liabilities.',
-    seoDescription: 'Net worth calculator India — calculate your net worth by summing assets (cash, investments, property) and subtracting liabilities (loans, credit cards).',
+    description: 'Calculate your net worth -total assets minus total liabilities.',
+    seoDescription: 'Net worth calculator India -calculate your net worth by summing assets (cash, investments, property) and subtracting liabilities (loans, credit cards).',
     keywords: ['net worth calculator India', 'personal net worth calculator', 'net worth calculator', 'assets liabilities calculator'],
     icon: '',
     fields: [
@@ -352,7 +417,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'bond-yield',
     title: 'Bond Yield Calculator',
     description: 'Calculate current yield and approximate yield to maturity for a bond.',
-    seoDescription: 'Bond yield calculator India — calculate current yield and yield to maturity from face value, coupon rate, market price, and years to maturity.',
+    seoDescription: 'Bond yield calculator India -calculate current yield and yield to maturity from face value, coupon rate, market price, and years to maturity.',
     keywords: ['bond yield calculator India', 'bond calculator', 'current yield calculator', 'yield to maturity calculator'],
     icon: '',
     fields: [
@@ -361,12 +426,13 @@ export const calculators: CalculatorDefinition[] = [
       { key: 'marketPrice', label: 'Market price', defaultValue: 950, min: 100, max: 1000000, step: 100, suffix: '₹' },
       { key: 'years', label: 'Years to maturity', defaultValue: 5, min: 1, max: 30, step: 1, suffix: 'years' },
     ],
+    resultFormat: 'percent',
   },
   {
     slug: 'compound-interest',
     title: 'Compound Interest Calculator',
     description: 'See how compound interest grows your money over time with different compounding frequencies.',
-    seoDescription: 'Compound interest calculator India — calculate future value and interest earned using principal, rate, compounding frequency, and time.',
+    seoDescription: 'Compound interest calculator India -calculate future value and interest earned using principal, rate, compounding frequency, and time.',
     keywords: ['compound interest calculator India', 'compound interest calculator', 'CI calculator', 'compound interest formula calculator'],
     icon: '',
     fields: [
@@ -380,7 +446,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'present-value',
     title: 'Present Value Calculator',
     description: 'Calculate what a future sum is worth in today\'s money.',
-    seoDescription: 'Present value calculator India — calculate the present value of a future sum using discount rate and time period.',
+    seoDescription: 'Present value calculator India -calculate the present value of a future sum using discount rate and time period.',
     keywords: ['present value calculator India', 'PV calculator', 'present value formula calculator', 'discounted value calculator'],
     icon: '',
     fields: [
@@ -393,7 +459,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'annuity-payout',
     title: 'Annuity Payout Calculator',
     description: 'Calculate regular payouts from a corpus over a fixed period.',
-    seoDescription: 'Annuity payout calculator India — calculate regular monthly or annual payouts from a retirement corpus over a chosen period.',
+    seoDescription: 'Annuity payout calculator India -calculate regular monthly or annual payouts from a retirement corpus over a chosen period.',
     keywords: ['annuity payout calculator India', 'annuity calculator', 'retirement payout calculator', 'corpus withdrawal calculator'],
     icon: '',
     fields: [
@@ -406,7 +472,7 @@ export const calculators: CalculatorDefinition[] = [
     slug: 'apr-calculator',
     title: 'APR Calculator',
     description: 'Calculate the effective annual percentage rate including fees and charges.',
-    seoDescription: 'APR calculator India — calculate effective annual percentage rate including processing fees and other loan charges.',
+    seoDescription: 'APR calculator India -calculate effective annual percentage rate including processing fees and other loan charges.',
     keywords: ['APR calculator India', 'annual percentage rate calculator', 'effective interest rate calculator', 'loan APR calculator'],
     icon: '',
     fields: [
@@ -415,8 +481,11 @@ export const calculators: CalculatorDefinition[] = [
       { key: 'fees', label: 'Processing fees & charges', defaultValue: 10000, min: 0, max: 500000, step: 1000, suffix: '₹' },
       { key: 'years', label: 'Loan tenure', defaultValue: 5, min: 1, max: 30, step: 1, suffix: 'years' },
     ],
+    resultFormat: 'percent',
   },
 ]
+
+export const calculators: CalculatorDefinition[] = [...coreCalculators, ...additionalCalculators]
 
 export const calculatorBySlug = Object.fromEntries(
   calculators.map((calculator) => [calculator.slug, calculator]),

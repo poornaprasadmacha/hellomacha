@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | HelloMacha',
-  description: 'HelloMacha cookie policy — how we use cookies and similar technologies on our site.',
+  description: 'HelloMacha cookie policy -how we use cookies and similar technologies on our site.',
   alternates: {
     canonical: 'https://hellomacha.com/cookie-policy',
   },
@@ -30,7 +30,7 @@ export default function CookiePolicyPage() {
         </p>
 
         <p className="mb-6 text-base leading-relaxed text-[var(--ink)]">
-          HelloMacha ('we', 'us', 'our') uses cookies and similar technologies on hellomacha.com ('the Site'). This cookie policy explains what cookies are, how we use them, and your choices regarding their use.
+          HelloMacha (&apos;we&apos;, &apos;us&apos;, &apos;our&apos;) uses cookies and similar technologies on hellomacha.com (&apos;the Site&apos;). This cookie policy explains what cookies are, how we use them, and your choices regarding their use.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">1. What are cookies</h2>
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">3. Third-party cookies</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          Third parties, such as analytics providers, may set cookies on your device when you visit the Site. These cookies are subject to the third party's own privacy policy, not ours.
+          Third parties, such as analytics providers, may set cookies on your device when you visit the Site. These cookies are subject to the third party&apos;s own privacy policy, not ours.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">4. Your choices</h2>

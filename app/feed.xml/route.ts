@@ -1,12 +1,13 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import { getCmsArticles } from '../../lib/cms-content'
 
 export const dynamic = 'force-static'
 
 export function GET() {
   const directory = path.join(process.cwd(), 'content/articles')
-  const items = fs.existsSync(directory)
+  const fileItems = fs.existsSync(directory)
     ? fs.readdirSync(directory)
         .filter((file) => /\.mdx?$/i.test(file))
         .map((file) => {
@@ -22,6 +23,15 @@ export function GET() {
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 30)
     : []
+  const cmsItems = getCmsArticles().map((article) => ({
+    title: article.title,
+    description: article.seoDescription,
+    date: article.publishedAt || article.updatedAt,
+    url: `https://hellomacha.com/${article.slug}`,
+  }))
+  const items = [...fileItems, ...cmsItems]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 30)
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">

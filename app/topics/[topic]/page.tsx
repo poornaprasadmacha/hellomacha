@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { topicBySlug, topics } from '../topicData'
+import { getCmsArticles } from '../../../lib/cms-content'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -15,9 +16,7 @@ export function generateStaticParams() {
 
 function getTopicArticles(terms: string[]) {
   const directory = path.join(process.cwd(), 'content/articles')
-  if (!fs.existsSync(directory)) return []
-
-  return fs.readdirSync(directory)
+  const fileArticles = fs.existsSync(directory) ? fs.readdirSync(directory)
     .filter((file) => /\.mdx?$/i.test(file))
     .map((file) => {
       const { data } = matter(fs.readFileSync(path.join(directory, file), 'utf8'))
@@ -34,8 +33,26 @@ function getTopicArticles(terms: string[]) {
         date: data.date || '',
         matches: terms.some((term) => searchable.includes(term)),
       }
-    })
-    .filter((article) => article.matches)
+    }) : []
+  const matchingFileArticles = fileArticles.filter((article) => article.matches)
+  const cmsArticles = getCmsArticles().map((article) => {
+    const searchable = [
+      article.title,
+      article.seoDescription,
+      article.focusKeyword,
+      article.category,
+      ...article.tags,
+    ].join(' ').toLowerCase()
+    return {
+      slug: article.slug,
+      title: article.title,
+      description: article.excerpt,
+      date: article.publishedAt || article.updatedAt,
+      matches: terms.some((term) => searchable.includes(term)),
+    }
+  }).filter((article) => article.matches)
+
+  return [...matchingFileArticles, ...cmsArticles]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
@@ -78,7 +95,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
     'mutual-funds': [
       { title: 'Fund Categories', description: 'Equity funds for growth, debt funds for stability, hybrid funds for balance, index funds for low-cost market tracking, and gold funds for diversification.' },
       { title: 'SIP vs Lumpsum', description: 'SIPs average purchase prices over time (rupee-cost averaging). Lumpsums suit windfalls or market corrections. Both have a place in a disciplined plan.' },
-      { title: 'Expense Ratio & Exit Load', description: 'Lower expense ratios mean more of your money stays invested. Exit loads penalize early redemption — check both before investing.' },
+      { title: 'Expense Ratio & Exit Load', description: 'Lower expense ratios mean more of your money stays invested. Exit loads penalize early redemption -check both before investing.' },
       { title: 'Taxation', description: 'Equity funds: STCG 20% (<1 year), LTCG 12.5% (>1 year, above ₹1.25L). Debt funds: taxed at slab rate regardless of holding period (post-April 2023).' },
       { title: 'Portfolio Construction', description: 'Core-satellite approach: broad market index funds as core, sectoral/thematic funds as satellites. Rebalance annually to maintain target allocation.' },
       { title: 'Fund Selection', description: 'Look beyond past returns. Evaluate consistency, risk-adjusted metrics (Sharpe, Sortino), fund manager tenure, AUM, and portfolio quality.' },
@@ -119,22 +136,22 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
 
   const commonQuestions: Record<string, { question: string; answer: string }[]> = {
     finance: [
-      { question: 'How much should I save each month?', answer: 'Aim for at least 20% of net income. Start with whatever you can — even 5–10% — and increase by 1–2% every year or with each raise. The habit matters more than the amount initially.' },
-      { question: 'Should I pay off debt or invest first?', answer: 'High-interest debt (credit cards, personal loans >12%) should be cleared first — it guarantees a risk-free return. For low-interest debt (home loan ~8–9%), investing surplus in equity (expected 11–12%+) often wins mathematically, but peace of mind has value too.' },
-      { question: 'How big should my emergency fund be?', answer: '6–12 months of essential expenses (rent, food, utilities, EMIs, insurance, school fees). Keep it in a savings account, sweep-in FD, or liquid fund — accessible within 24 hours without penalty.' },
+      { question: 'How much should I save each month?', answer: 'Aim for at least 20% of net income. Start with whatever you can -even 5–10% -and increase by 1–2% every year or with each raise. The habit matters more than the amount initially.' },
+      { question: 'Should I pay off debt or invest first?', answer: 'High-interest debt (credit cards, personal loans >12%) should be cleared first -it guarantees a risk-free return. For low-interest debt (home loan ~8–9%), investing surplus in equity (expected 11–12%+) often wins mathematically, but peace of mind has value too.' },
+      { question: 'How big should my emergency fund be?', answer: '6–12 months of essential expenses (rent, food, utilities, EMIs, insurance, school fees). Keep it in a savings account, sweep-in FD, or liquid fund -accessible within 24 hours without penalty.' },
       { question: 'Do I need a financial advisor?', answer: 'For simple situations (single income, standard goals), DIY with index funds and term insurance works. For complex needs (business income, estate planning, foreign assets, high net worth), a SEBI-registered investment advisor (RIA) adds value. Avoid commission-based "advisors" selling products.' },
     ],
     'mutual-funds': [
-      { question: 'What is the minimum amount to start a SIP?', answer: 'Most fund houses allow SIPs from ₹500/month. Some micro-SIP platforms go as low as ₹100. The key is consistency — ₹500 monthly for 20 years at 12% builds ~₹50L.' },
-      { question: 'Direct vs Regular plans — which should I choose?', answer: 'Direct plans have lower expense ratios (no distributor commission), earning you 0.5–1.5% more annually. Over 20 years, this can mean 15–25% higher corpus. Buy direct via AMC websites, MF Central, or platforms like Coin, Kuvera, Groww.' },
+      { question: 'What is the minimum amount to start a SIP?', answer: 'Most fund houses allow SIPs from ₹500/month. Some micro-SIP platforms go as low as ₹100. The key is consistency -₹500 monthly for 20 years at 12% builds ~₹50L.' },
+      { question: 'Direct vs Regular plans -which should I choose?', answer: 'Direct plans have lower expense ratios (no distributor commission), earning you 0.5–1.5% more annually. Over 20 years, this can mean 15–25% higher corpus. Buy direct via AMC websites, MF Central, or platforms like Coin, Kuvera, Groww.' },
       { question: 'How many mutual funds do I need?', answer: '3–5 funds are sufficient for most: a broad market index fund (Nifty 500 / Total Market), a mid/small-cap fund for alpha, a debt fund for stability, and optionally an international fund. More funds often mean duplication, not diversification.' },
-      { question: 'When should I exit a mutual fund?', answer: 'Exit for goal completion, fundamental strategy change, persistent underperformance vs. benchmark (3+ years), or portfolio rebalancing. Avoid exiting due to short-term volatility — equity funds need 5–7+ year horizons.' },
+      { question: 'When should I exit a mutual fund?', answer: 'Exit for goal completion, fundamental strategy change, persistent underperformance vs. benchmark (3+ years), or portfolio rebalancing. Avoid exiting due to short-term volatility -equity funds need 5–7+ year horizons.' },
     ],
     retirement: [
       { question: 'What is the 4% withdrawal rule?', answer: 'Withdraw 4% of your corpus in year one, then adjust annually for inflation. Historically, this sustained a 30-year retirement in US markets. In India, with higher inflation and different return profiles, 3–3.5% may be safer for a 25–30 year horizon.' },
-      { question: 'EPF or NPS — which is better?', answer: 'They serve different purposes. EPF: guaranteed, tax-free, mandatory for salaried, low volatility. NPS: market-linked, additional tax deduction (₹50K u/s 80CCD(1B)), flexible allocation, partial withdrawal rules. Do both — max EPF/VPF first, then NPS for the extra deduction.' },
+      { question: 'EPF or NPS -which is better?', answer: 'They serve different purposes. EPF: guaranteed, tax-free, mandatory for salaried, low volatility. NPS: market-linked, additional tax deduction (₹50K u/s 80CCD(1B)), flexible allocation, partial withdrawal rules. Do both -max EPF/VPF first, then NPS for the extra deduction.' },
       { question: 'How do I calculate my retirement corpus?', answer: 'Step 1: Estimate monthly expenses today. Step 2: Inflate by expected inflation (6–7%) for years until retirement. Step 3: Multiply annual expense by 25–30 (for 4–3.3% withdrawal rate). Step 4: Calculate SIP needed to reach that corpus at expected return (10–12% equity).' },
-      { question: 'Can I retire early (FIRE)?', answer: 'Yes, but it requires 50–70% savings rate, very low expenses, and a larger corpus (35–40× annual expenses) to fund 40+ years. Sequence of returns risk is higher. Most Indian FIRE aspirants aim for "Barista FIRE" — partial work for meaning and health insurance.' },
+      { question: 'Can I retire early (FIRE)?', answer: 'Yes, but it requires 50–70% savings rate, very low expenses, and a larger corpus (35–40× annual expenses) to fund 40+ years. Sequence of returns risk is higher. Most Indian FIRE aspirants aim for "Barista FIRE" -partial work for meaning and health insurance.' },
     ],
     loans: [
       { question: 'Is it better to take a shorter or longer loan tenure?', answer: 'Shorter tenure = higher EMI, much lower total interest. Longer tenure = lower EMI, higher total interest, better cash flow. Choose the shortest tenure you can comfortably afford. If cash flow is tight, take longer tenure but prepay aggressively when possible.' },
@@ -162,7 +179,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link> <span className="px-2">/</span> {definition.name}
       </nav>
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha topic</p>
-      <h1 className="mt-3 font-yapa text-4xl font-normal text-[var(--ink)] sm:text-6xl">{definition.name}</h1>
+      <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">{definition.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{definition.description}</p>
 
       <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">

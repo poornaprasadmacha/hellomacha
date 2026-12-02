@@ -1,12 +1,12 @@
 import './globals.css'
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { FiArrowRight, FiSearch } from 'react-icons/fi'
+import Script from 'next/script'
+import { Inter } from 'next/font/google'
 import HelloMachaLogo from '../components/HelloMachaLogo'
 import Header from '../components/Header'
 import CookieConsent from '../components/CookieConsent'
 import GoogleAnalytics from '../components/GoogleAnalytics'
-import { calculators } from './financial-calculators/calculatorData'
 
 import type { Metadata, Viewport } from 'next'
 
@@ -19,11 +19,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+
 const FAVICON_URL = 'https://blogger.googleusercontent.com/img/a/AVvXsEi_qTT1QbSC9r3oXthk950ikDo1z6bBdeygo1iXS5TSQ8XOVWEz8gcNcbsXT1CJB75kYeSbv3Le3dfJ99rCDDa0THFlkdy0XS_cxhVCDNzKNb7aGrN3gFQ26kqV-3KCHpeOXH63ifxOrh-DSaFEb7gqStt_HtLnrnhGY38rEJJ469EoZOeGUwHQdYqTAhk'
 const OG_IMAGE_URL = 'https://hellomacha.com/og-image.svg'
 
 const websiteSchema = {
-  '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'HelloMacha',
   url: 'https://hellomacha.com',
@@ -37,7 +38,6 @@ const websiteSchema = {
 }
 
 const organizationSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'HelloMacha',
   url: 'https://hellomacha.com',
@@ -53,7 +53,6 @@ const organizationSchema = {
   },
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+91-90000-00000',
     contactType: 'customer service',
     email: 'team.hellomacha@gmail.com',
   },
@@ -64,6 +63,11 @@ const organizationSchema = {
     'https://www.instagram.com/hellomacha',
     'https://www.facebook.com/hellomacha',
   ],
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [websiteSchema, organizationSchema],
 }
 
 export const metadata: Metadata = {
@@ -125,28 +129,30 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-pt-24" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} scroll-pt-24`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" as="font" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2voKBOI.woff2" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+        <Script id="theme-preference" strategy="beforeInteractive">
+          {`(() => {
+              const root = document.documentElement
+              const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+              try {
+                const savedTheme = window.localStorage.getItem('hellomacha-theme')
+                root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+                  ? savedTheme
+                  : prefersDark ? 'dark' : 'light'
+              } catch (error) {
+                console.error('Unable to read the saved color theme.', error)
+                root.dataset.theme = prefersDark ? 'dark' : 'light'
+              }
+            })()`}
+        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--page)] text-[var(--ink)]" suppressHydrationWarning>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 p-4 text-[var(--ink)] bg-white border border-[var(--brand-red)]">Skip to main content</a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
-
         <Header />
         <Suspense fallback={null}>
           <GoogleAnalytics />
@@ -156,89 +162,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
 
-        <footer className="mt-16 border-t border-[#eadfbe] bg-[#fffbf5] text-[#4a5568]">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-5">
-            <div className="grid gap-8 sm:gap-12 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="lg:col-span-1 flex flex-col gap-6">
-                <div className="flex flex-col gap-2">
-                  <HelloMachaLogo textOnly />
-                  <p className="text-sm leading-relaxed text-[var(--ink)]">
-                    Practical insight for everyday decisions, from money and business to technology and home products.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2 pt-4 border-t border-[#eadfbe]">
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Follow HelloMacha</p>
-                  <div className="flex items-center gap-4">
-                    <a href="https://www.youtube.com/@HelloMacha" className="text-xs font-semibold text-[var(--brand-red)] hover:underline" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="https://x.com/HelloMacha" className="text-xs font-semibold text-[var(--brand-red)] hover:underline" target="_blank" rel="noopener noreferrer">X</a>
-                    <a href="https://www.linkedin.com/company/hellomacha" className="text-xs font-semibold text-[var(--brand-red)] hover:underline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://www.instagram.com/hellomacha" className="text-xs font-semibold text-[var(--brand-red)] hover:underline" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="https://www.facebook.com/hellomacha" className="text-xs font-semibold text-[var(--brand-red)] hover:underline" target="_blank" rel="noopener noreferrer">Facebook</a>
-                  </div>
-                  <div className="mt-3 text-xs text-[var(--muted)] leading-relaxed">
-                    HelloMacha Editorial Office<br />
-                    Visakhapatnam, Andhra Pradesh 530003, India<br />
-                    Email: team.hellomacha@gmail.com
-                  </div>
-                </div>
-                <div className="mt-auto sm:mt-0 pt-4 border-t border-[#eadfbe]">
-                  <Link href="/financial-calculators" className="inline-flex items-center gap-2 border border-[var(--brand-red)] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--brand-red)] transition hover:bg-[var(--brand-red)] hover:text-white">
-                    Explore our tools <FiArrowRight size={13} />
-                  </Link>
-                </div>
+        <footer className="mt-16 border-t border-[var(--line)] bg-[var(--surface)] text-[var(--muted)]">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-5 sm:py-12">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+              <div className="max-w-sm">
+                <HelloMachaLogo textOnly />
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                  Clear, practical guides for everyday decisions.
+                </p>
+                <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline">
+                  Contact HelloMacha
+                </Link>
               </div>
 
-              <div className="flex flex-col gap-3">
+              <nav className="flex flex-col gap-3 text-sm" aria-label="Explore HelloMacha">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Explore</p>
-                <nav className="flex flex-col gap-3 text-sm" aria-label="Explore links">
-                  <Link href="/" className="transition hover:text-[var(--brand-red)]">Home</Link>
-                  <Link href="/learn" className="transition hover:text-[var(--brand-red)]">Learn</Link>
-                  <Link href="/topics" className="transition hover:text-[var(--brand-red)]">Finance topics</Link>
-                  <Link href="/about" className="transition hover:text-[var(--brand-red)]">About</Link>
-                  <Link href="/authors/sivarama-krishna" className="transition hover:text-[var(--brand-red)]">Authors</Link>
-                  <Link href="/contact" className="transition hover:text-[var(--brand-red)]">Contact</Link>
-                </nav>
-              </div>
+                <Link href="/" className="transition hover:text-[var(--brand-red)]">Home</Link>
+                <Link href="/learn" className="transition hover:text-[var(--brand-red)]">Learn</Link>
+                <Link href="/topics" className="transition hover:text-[var(--brand-red)]">Topics</Link>
+                <Link href="/financial-calculators" className="transition hover:text-[var(--brand-red)]">Financial calculators</Link>
+                <Link href="/about" className="transition hover:text-[var(--brand-red)]">About</Link>
+              </nav>
 
-              <div className="flex flex-col gap-3">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Financial tools</p>
-                <nav className="flex flex-col gap-3 text-sm" aria-label="Financial calculator links">
-                  <Link href="/financial-calculators" className="font-semibold text-[var(--brand-red)] hover:underline">All calculators</Link>
-                  {calculators.slice(0, 6).map((calculator) => (
-                    <Link key={calculator.slug} href={`/financial-calculators/${calculator.slug}`} className="transition hover:text-[var(--brand-red)]">
-                      {calculator.title}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Legal &amp; policy</p>
-                <nav className="flex flex-col gap-3 text-sm" aria-label="Legal links">
-                  <Link href="/privacy-policy" className="transition hover:text-[var(--brand-red)]">Privacy policy</Link>
-                  <Link href="/cookie-policy" className="transition hover:text-[var(--brand-red)]">Cookie policy</Link>
-                  <Link href="/disclaimer" className="transition hover:text-[var(--brand-red)]">Disclaimer</Link>
-                  <Link href="/terms-and-conditions" className="transition hover:text-[var(--brand-red)]">Terms and conditions</Link>
-                  <Link href="/editorial-policy" className="transition hover:text-[var(--brand-red)]">Editorial policy</Link>
-                  <a href="/feed.xml" className="transition hover:text-[var(--brand-red)]">RSS feed</a>
-                </nav>
-              </div>
+              <nav className="flex flex-col gap-3 text-sm" aria-label="Legal and policy pages">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Policies</p>
+                <Link href="/privacy-policy" className="transition hover:text-[var(--brand-red)]">Privacy policy</Link>
+                <Link href="/cookie-policy" className="transition hover:text-[var(--brand-red)]">Cookie policy</Link>
+                <Link href="/terms-and-conditions" className="transition hover:text-[var(--brand-red)]">Terms and conditions</Link>
+                <Link href="/disclaimer" className="transition hover:text-[var(--brand-red)]">Disclaimer</Link>
+                <Link href="/editorial-policy" className="transition hover:text-[var(--brand-red)]">Editorial policy</Link>
+              </nav>
             </div>
 
-            <div className="mt-12 border-t border-[#eadfbe] pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex flex-wrap gap-4 text-xs text-[var(--muted)]">
-                <span className="flex items-center gap-1.5"><span className="text-[var(--brand-red)]">●</span> No affiliate links</span>
-                <span className="flex items-center gap-1.5"><span className="text-[var(--brand-red)]">●</span> No sponsored content</span>
-                <span className="flex items-center gap-1.5"><span className="text-[var(--brand-red)]">●</span> Primary-source cited</span>
-                <span className="flex items-center gap-1.5"><span className="text-[var(--brand-red)]">●</span> Corrections published</span>
-              </div>
-              <div className="mt-4 sm:mt-0 flex flex-col sm:flex-row items-center gap-3 text-[10px] uppercase tracking-[0.22em]">
-                <span>© {new Date().getFullYear()} HelloMacha.</span>
-                <span>All rights reserved.</span>
-              </div>
-              <div className="mt-4 sm:mt-0 flex flex-col gap-2 items-center sm:items-start">
-                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Get updates</div>
-                <a href="mailto:team.hellomacha@gmail.com?subject=HelloMacha%20updates" className="font-semibold text-[var(--brand-red)] hover:underline">team.hellomacha@gmail.com</a>
+            <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+              <span>© {new Date().getFullYear()} HelloMacha. All rights reserved.</span>
+              <div className="flex gap-4">
+                <Link href="/sitemap" className="hover:text-[var(--brand-red)]">Site directory</Link>
+                <a href="/feed.xml" className="hover:text-[var(--brand-red)]">RSS feed</a>
               </div>
             </div>
           </div>

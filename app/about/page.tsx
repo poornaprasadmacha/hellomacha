@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'About HelloMacha',
-  description: 'About HelloMacha — an independent Indian personal finance and consumer advice site. Meet the editorial team, our mission, and how we research and write every guide.',
+  description: 'About HelloMacha -an independent Indian personal finance and consumer advice site. Meet the editorial team, our mission, and how we research and write every guide.',
   alternates: {
     canonical: 'https://hellomacha.com/about',
   },
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">Our mission</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          We help Indian households make confident, informed decisions about money and everyday purchases. Every guide is written to be practical, evidence-first, and free of jargon. We translate complex rules — EPF, tax, mutual funds, home loans — into rupee amounts and actions an Indian family can actually use.
+          We help Indian households make confident, informed decisions about money and everyday purchases. Every guide is written to be practical, evidence-first, and free of jargon. We translate complex rules -EPF, tax, mutual funds, home loans -into rupee amounts and actions an Indian family can actually use.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">Who we are</h2>
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">How we research</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          We write from primary and official sources — scheme documents, RBI notifications, fund fact sheets, government portals, and press releases. Every article names the sources it relied on, labels estimates and assumptions, and is updated when tax rules, scheme rates, or product terms change.
+          We write from primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals, and press releases. Every article names the sources it relied on, labels estimates and assumptions, and is updated when tax rules, scheme rates, or product terms change.
         </p>
 
         <div className="mt-8 rounded-xl border border-[var(--line)] bg-[#f9f9f9] p-6">

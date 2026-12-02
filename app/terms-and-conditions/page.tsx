@@ -30,7 +30,7 @@ export default function TermsAndConditionsPage() {
         </p>
 
         <p className="mb-6 text-base leading-relaxed text-[var(--ink)]">
-          Welcome to hellomacha.com ('the Site'), operated by HelloMacha ('we', 'us', 'our'). These terms and conditions govern your use of the Site. By accessing or using the Site, you agree to these terms.
+          Welcome to hellomacha.com (&apos;the Site&apos;), operated by HelloMacha (&apos;we&apos;, &apos;us&apos;, &apos;our&apos;). These terms and conditions govern your use of the Site. By accessing or using the Site, you agree to these terms.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">1. Use of the Site</h2>

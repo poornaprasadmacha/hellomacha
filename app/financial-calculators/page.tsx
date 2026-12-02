@@ -4,8 +4,8 @@ import { FiArrowRight, FiGrid } from 'react-icons/fi'
 import { calculators } from './calculatorData'
 
 export const metadata: Metadata = {
-  title: 'Financial Calculators | HelloMacha',
-  description: 'Use free SIP, lumpsum, retirement, inflation, SWP, and investment calculators to plan your money with clearer numbers.',
+  title: 'Financial Calculators for India and the U.S. | HelloMacha',
+  description: 'Explore free SIP, retirement, loan, savings, tax, and investing calculators with clear assumptions and editable inputs.',
   keywords: [
     'financial calculators India',
     'investment calculator',
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://hellomacha.com/financial-calculators' },
   openGraph: {
-    title: 'Financial Calculators | HelloMacha',
-    description: 'Free calculators for SIPs, retirement planning, inflation, withdrawals, and long-term investing.',
+    title: 'Financial Calculators for India and the U.S. | HelloMacha',
+    description: 'Free calculators for SIPs, retirement planning, loans, taxes, savings, and long-term investing.',
     url: 'https://hellomacha.com/financial-calculators',
     siteName: 'HelloMacha',
     type: 'website',
@@ -24,107 +24,43 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Financial Calculators | HelloMacha',
-    description: 'Free calculators for SIPs, retirement planning, inflation, withdrawals, and long-term investing.',
+    title: 'Financial Calculators for India and the U.S. | HelloMacha',
+    description: 'Free calculators for SIPs, retirement planning, loans, taxes, savings, and long-term investing.',
   },
 }
 
 export default function CalculatorsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-4 sm:px-5 sm:py-8">
-      <section className="mb-10 border-b border-[var(--line)] pb-8">
-        <div className="mb-4 inline-flex items-center gap-2 border border-[var(--brand-red)]/30 bg-[var(--brand-red)]/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-red)]">
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">
+      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-white to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-red)]/20 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-red)]">
           <FiGrid size={14} /> HelloMacha tools
         </div>
-        <h1 className="font-yapa text-3xl font-normal leading-tight text-[var(--ink)] sm:text-5xl">Financial Calculators</h1>
+        <h1 className="mt-5 font-heading text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">Financial calculators for clearer decisions</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Explore practical calculators for investing, retirement, withdrawals, inflation, and financial goals.
+          Explore {calculators.length + 1} free tools for investing, retirement, loans, savings, taxes, and everyday money decisions. India-focused calculators sit alongside clearly labeled U.S. scenario tools. Adjust the inputs and compare estimates at your own pace.
         </p>
-      </section>
-
-      <section className="mb-12 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Why use financial calculators?</h2>
-        <div className="mt-4 prose prose-sm max-w-none text-[var(--muted)]">
-          <p>Financial calculators turn vague goals into concrete numbers. They help you answer questions like: How much should I invest monthly to reach ₹1 crore in 15 years? What will my expenses look like after 20 years of inflation? How long will my retirement corpus last if I withdraw ₹50,000 monthly?</p>
-          <p>Each calculator on this page uses transparent, standard financial formulas — compound interest, future value of annuities, EMI calculations, and inflation adjustments. You can adjust every input to model different scenarios: conservative vs. optimistic returns, early vs. delayed start, higher vs. lower inflation.</p>
-          <p><strong>How to use them:</strong> Enter your numbers, observe the result, then change one variable at a time to see the sensitivity. Use the output to set realistic targets, compare options, and have informed conversations with a qualified financial advisor. Results are educational estimates — they do not include taxes, fees, or market volatility unless noted.</p>
+        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
+          <span className="rounded-full bg-white/80 px-3 py-1.5">No sign-up required</span>
+          <span className="rounded-full bg-white/80 px-3 py-1.5">India and U.S. scenarios</span>
+          <span className="rounded-full bg-white/80 px-3 py-1.5">Clear assumptions</span>
         </div>
       </section>
 
-      <section className="mb-10">
-        <h2 className="mb-5 text-2xl font-bold text-[var(--ink)]">Financial Calculators</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Link
-            href="/financial-calculators/sip"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">SIP Calculator</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Estimate the future value of monthly mutual fund investments. See how compounding grows your wealth over time.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/financial-calculators/retirement"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Retirement Planner</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Calculate the corpus you need and the monthly SIP required to fund your retirement lifestyle.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/financial-calculators/step-up-sip"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Step-Up SIP Calculator</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">See how increasing your SIP annually (with salary hikes) dramatically accelerates corpus growth.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/financial-calculators/delay-cost"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Cost of Delaying SIP</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Quantify the wealth lost by postponing your investment start date — the most powerful argument for starting today.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/financial-calculators/swp"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">SWP / Withdrawal Planner</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Plan systematic withdrawals in retirement. Estimate how long your corpus lasts with monthly drawdowns.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
-          <Link
-            href="/financial-calculators/home-loan-emi"
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
-          >
-            <h3 className="font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Home Loan EMI Calculator</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Calculate EMI, total interest, and total repayment. Model prepayment scenarios to save lakhs in interest.</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
-              Open calculator <FiArrowRight size={13} />
-            </span>
-          </Link>
+      <section className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+        <div className="mb-5">
+          <h2 className="text-xl font-bold text-[var(--ink)] sm:text-2xl">Choose a calculator</h2>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">Start with the question you want to answer. You can adjust every input on the calculator page.</p>
         </div>
-      </section>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/financial-calculators/emergency-fund"
-          className="group border border-[var(--brand-red)]/40 bg-[#fffaf4] p-5 transition hover:border-[var(--brand-red)]"
+          className="group flex min-h-0 flex-col rounded-xl border border-[var(--brand-red)]/25 bg-[#fffaf8] p-4 transition hover:border-[var(--brand-red)]/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[var(--brand-red)] sm:min-h-48 sm:p-5"
         >
-          <h2 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Emergency Fund Calculator</h2>
+          <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[var(--brand-red)] sm:mb-4"><FiGrid size={17} /></span>
+          <h3 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">Emergency Fund Calculator</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Plan a cash buffer from essential expenses, income stability, dependants, health costs, and current savings.</p>
-          <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-semibold text-[var(--brand-red)]">
             Open calculator <FiArrowRight size={13} />
           </span>
         </Link>
@@ -132,16 +68,30 @@ export default function CalculatorsPage() {
           <Link
             key={calculator.slug}
             href={`/financial-calculators/${calculator.slug}`}
-            className="group border border-[var(--line)] bg-white p-5 transition hover:border-[var(--brand-red)]"
+            className="group flex min-h-0 flex-col rounded-xl border border-[var(--line)] bg-white p-4 transition hover:border-[var(--brand-red)]/50 hover:bg-[#fffdfc] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[var(--brand-red)] sm:min-h-48 sm:p-5"
           >
-            <h2 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{calculator.title}</h2>
+            <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#fff7f5] text-[var(--brand-red)] sm:mb-4"><FiGrid size={17} /></span>
+            <span className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+              {calculator.category ?? 'Personal finance'} · {calculator.region === 'United States' ? 'U.S.' : 'India'}
+            </span>
+            <h3 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{calculator.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{calculator.description}</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-red)]">
+            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-semibold text-[var(--brand-red)]">
               Open calculator <FiArrowRight size={13} />
             </span>
           </Link>
         ))}
-      </div>
+        </div>
+      </section>
+
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+        <h2 className="text-xl font-bold text-[var(--ink)]">Why use financial calculators?</h2>
+        <div className="prose prose-sm mt-4 max-w-none text-[var(--muted)]">
+          <p>Financial calculators turn vague goals into concrete numbers. They help you answer questions like: How much should I invest monthly to reach ₹1 crore in 15 years-What will my expenses look like after 20 years of inflation-How long will my retirement corpus last if I withdraw ₹50,000 monthly?</p>
+          <p>Each calculator uses a financial formula and clearly shows the inputs behind its estimate. Change one variable at a time to compare scenarios such as different returns, timelines, or monthly contributions.</p>
+          <p><strong>Use results as estimates, not promises.</strong> Taxes, fees, product terms, and market conditions may change what happens in practice. Review the assumptions and seek qualified advice for decisions specific to you.</p>
+        </div>
+      </section>
     </div>
   )
 }

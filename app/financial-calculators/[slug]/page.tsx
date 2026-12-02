@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const calculator = calculatorBySlug[slug]
   if (!calculator) return {}
   const canonicalUrl = `https://hellomacha.com/financial-calculators/${slug}`
+  const locale = calculator.region === 'United States' ? 'en_US' : 'en_IN'
 
   return {
     title: `${calculator.title} | HelloMacha`,
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: canonicalUrl,
       siteName: 'HelloMacha',
       type: 'website',
-      locale: 'en_IN',
+      locale,
       images: [{ url: 'https://hellomacha.com/og-image.svg', width: 1200, height: 630, alt: `${calculator.title} | HelloMacha` }],
     },
     twitter: {
@@ -45,18 +46,25 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
   if (!calculator) notFound()
 
   const canonicalUrl = `https://hellomacha.com/financial-calculators/${slug}`
+  const locale = calculator.region === 'United States' ? 'en_US' : 'en_IN'
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebApplication',
+        '@type': 'SoftwareApplication',
         name: calculator.title,
         url: canonicalUrl,
         description: calculator.seoDescription,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Web',
         isAccessibleForFree: true,
-        inLanguage: 'en-IN',
+        inLanguage: locale.replace('_', '-'),
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: calculator.currency ?? 'INR',
+          availability: 'https://schema.org/InStock',
+        },
         provider: {
           '@type': 'Organization',
           name: 'HelloMacha',

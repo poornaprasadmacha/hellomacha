@@ -5,11 +5,14 @@ import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { articleSeoMetadata } from '../../content/articles/seoMetadata'
 
 import ScrollToTop from '@/components/ScrollToTop'
 import ShareButtons from '@/components/ShareButtons'
-import Comments from '@/components/Comments'
+import CmsArticleBody from '@/components/CmsArticleBody'
+import { getCmsArticles, getCmsArticleSlugs } from '../../lib/cms-content'
+import type { RichTextNode } from '../../functions/_shared/cms'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -17,6 +20,8 @@ export const dynamicParams = false
 type ContentData = {
   title: string
   description?: string
+  seoTitle?: string
+  seoDescription?: string
   primaryKeyword?: string
   date?: string
   updatedDate?: string
@@ -24,6 +29,7 @@ type ContentData = {
   lastUpdated?: string
   author?: string
   thumbnail?: string
+  thumbnailAlt?: string
   seoKeywords?: string[]
   geoRegion?: string
   geoPlacename?: string
@@ -35,6 +41,8 @@ type ContentItem = {
   type: 'article' | 'page'
   data: ContentData
   content: string
+  cmsBody?: RichTextNode
+  cmsWordCount?: number
 }
 
 const relatedArticleGroups = [
@@ -116,6 +124,71 @@ function authorSlug(author?: string) {
   return 'sivarama-krishna'
 }
 
+function slugifyHeading(value: string) {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function getCmsHeadingText(node: RichTextNode): string {
+  if (node.type === 'text') return node.text || ''
+  return (node.content || []).map(getCmsHeadingText).join('')
+}
+
+function getTableOfContents(cmsBody: RichTextNode | undefined, mdxContent: string) {
+  if (cmsBody) {
+    return (cmsBody.content || [])
+      .filter((node) => node.type === 'heading' && Number(node.attrs?.level) === 2)
+      .map((node) => {
+        const title = getCmsHeadingText(node).trim()
+        return { title, id: slugifyHeading(title), level: 2 }
+      })
+      .filter((item) => item.title && item.id)
+  }
+
+  return mdxContent
+    .split(/\r?\n/)
+    .map((line) => line.match(/^##\s+(.+)$/))
+    .filter((match): match is RegExpMatchArray => Boolean(match))
+    .map((match) => {
+      const title = match[1].replace(/\*\*/g, '').replace(/[#*_`]/g, '').trim()
+      return { title, id: slugifyHeading(title), level: 2 }
+    })
+    .filter((item) => item.title && item.id)
+}
+
+function getReactText(children: ReactNode): string {
+  if (typeof children === 'string' || typeof children === 'number') return String(children)
+  if (Array.isArray(children)) return children.map(getReactText).join('')
+  if (children && typeof children === 'object' && 'props' in children) {
+    const element = children as { props?: { children?: ReactNode } }
+    return getReactText(element.props?.children)
+  }
+  return ''
+}
+
+const articleMdxComponents = {
+  h2: ({ children }: { children?: ReactNode }) => {
+    const title = getReactText(children).trim()
+    return (
+      <h2 id={slugifyHeading(title)} className="mb-4 mt-8 scroll-mt-24 font-heading text-2xl font-bold leading-tight text-[var(--ink)] sm:text-3xl">
+        {children}
+      </h2>
+    )
+  },
+  h3: ({ children }: { children?: ReactNode }) => {
+    const title = getReactText(children).trim()
+    return (
+      <h3 id={slugifyHeading(title)} className="mb-4 mt-8 scroll-mt-24 font-heading text-xl font-bold leading-tight text-[var(--ink)] sm:text-2xl">
+        {children}
+      </h3>
+    )
+  },
+}
+
 /* -------------------------------------------------------
    CONTENT DIRECTORIES
 ------------------------------------------------------- */
@@ -146,7 +219,7 @@ export function generateStaticParams(): { slug: string }[] {
   const articleSlugs = getSlugsFromDirectory(articlesDir)
   const pageSlugs = getSlugsFromDirectory(pagesDir)
 
-  const allSlugs = [...articleSlugs, ...pageSlugs]
+  const allSlugs = [...articleSlugs, ...pageSlugs, ...getCmsArticleSlugs()]
 
   const uniqueSlugs = Array.from(new Set(allSlugs))
 
@@ -194,6 +267,29 @@ function readContentFile(
 ------------------------------------------------------- */
 
 function getContent(slug: string): ContentItem | null {
+  const cmsArticle = getCmsArticles().find((article) => article.slug === slug)
+  if (cmsArticle) {
+    return {
+      type: 'article',
+      data: {
+        title: cmsArticle.title,
+        description: cmsArticle.excerpt,
+        seoTitle: cmsArticle.seoTitle,
+        seoDescription: cmsArticle.seoDescription,
+        primaryKeyword: cmsArticle.focusKeyword,
+        seoKeywords: cmsArticle.tags,
+        date: cmsArticle.publishedAt || cmsArticle.createdAt,
+        updatedDate: cmsArticle.updatedAt,
+        author: cmsArticle.author,
+        thumbnail: cmsArticle.thumbnailUrl || undefined,
+        thumbnailAlt: cmsArticle.thumbnailAlt,
+      },
+      content: '',
+      cmsBody: cmsArticle.body,
+      cmsWordCount: cmsArticle.wordCount,
+    }
+  }
+
   const article = readContentFile(articlesDir, slug, 'article')
 
   if (article) {
@@ -284,18 +380,20 @@ export async function generateMetadata({
   const imageUrl = resolveImageUrl(data.thumbnail)
 
   const baseMetadata: Metadata = {
-    title: articleSeo?.title || `${data.title} | HelloMacha`,
-    description: articleSeo?.description || data.description,
-    keywords: articleSeo
-      ? [articleSeo.primaryKeyword]
-      : data.seoKeywords,
+    title: data.seoTitle || articleSeo?.title || `${data.title} | HelloMacha`,
+    description: data.seoDescription || articleSeo?.description || data.description,
+    keywords: data.primaryKeyword
+      ? [data.primaryKeyword, ...(data.seoKeywords || [])]
+      : articleSeo
+        ? [articleSeo.primaryKeyword]
+        : data.seoKeywords,
     authors: [{ name: metadataAuthorName, url: `https://hellomacha.com/authors/${authorSlug(data.author)}` }],
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: articleSeo?.title || data.title,
-      description: articleSeo?.description || data.description,
+      title: data.seoTitle || articleSeo?.title || data.title,
+      description: data.seoDescription || articleSeo?.description || data.description,
       url: canonicalUrl,
       siteName: 'HelloMacha',
       images: [{ url: imageUrl, alt: data.title }],
@@ -308,8 +406,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: articleSeo?.title || data.title,
-      description: articleSeo?.description || data.description,
+      title: data.seoTitle || articleSeo?.title || data.title,
+      description: data.seoDescription || articleSeo?.description || data.description,
       images: [imageUrl],
     },
   }
@@ -350,7 +448,7 @@ export default async function DynamicSlugPage({
     notFound()
   }
 
-  const { type, data, content } = item
+  const { type, data, content, cmsBody, cmsWordCount } = item
   const articleSeo = type === 'article' ? articleSeoMetadata[slug] : undefined
   const relatedArticles =
     type === 'article' ? getRelatedArticles(slug) : []
@@ -368,14 +466,13 @@ export default async function DynamicSlugPage({
      READING TIME
   ------------------------------------------------------- */
 
-  const wordCount = content
-    ? content.trim().split(/\s+/).length
-    : 0
+  const wordCount = cmsWordCount ?? (content ? content.trim().split(/\s+/).length : 0)
 
   const readingTime = Math.max(
     1,
     Math.ceil(wordCount / 225)
   )
+  const tableOfContents = getTableOfContents(cmsBody, content)
 
   /* -------------------------------------------------------
      AUTHOR
@@ -415,8 +512,8 @@ export default async function DynamicSlugPage({
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: data.title,
-          description: articleSeo?.description || data.description || '',
-          keywords: articleSeo?.primaryKeyword || data.primaryKeyword,
+          description: data.seoDescription || articleSeo?.description || data.description || '',
+          keywords: data.primaryKeyword || articleSeo?.primaryKeyword,
           image: data.thumbnail
             ? [resolveImageUrl(data.thumbnail)]
             : [],
@@ -502,7 +599,7 @@ export default async function DynamicSlugPage({
         {/* Article Header */}
         <header className="mb-8">
 
-          <h1 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
+          <h1 className="article-title mb-5 font-extrabold text-[var(--ink)]">
             {data.title}
           </h1>
 
@@ -530,41 +627,10 @@ export default async function DynamicSlugPage({
 
             <span className="flex items-center gap-1">
               <span className="text-[var(--line)]">|</span>
-              <a href="/editorial-policy" className="hover:text-[var(--brand-red)] hover:underline">
+              <Link href="/editorial-policy" className="hover:text-[var(--brand-red)] hover:underline">
                 Editorial standards
-              </a>
+              </Link>
             </span>
-          </div>
-
-          {/* Author credentials */}
-          <div className="mb-6 rounded-lg border border-[var(--line)] bg-[#f9f9f9] p-4">
-            <div className="flex items-start gap-3">
-              <span className="mt-0.5 text-[var(--brand-red)] font-bold text-xs uppercase tracking-[0.16em]">
-                Author
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-[var(--ink)]">
-                  {authorName}
-                </p>
-                {data.author === 'Sivarama Krishna Macha' || data.author === 'Sivarama Krishna' ? (
-                  <p className="text-xs text-[var(--muted)]">
-                    Lead researcher — personal finance, taxes, EPF, mutual funds, and wealth building for Indian households.
-                  </p>
-                ) : data.author === 'Poorna Prasad' ? (
-                  <p className="text-xs text-[var(--muted)]">
-                    Product researcher — TVs, laptops, appliances, and home-product buying guides for Indian households.
-                  </p>
-                ) : data.author === 'Chaitanya' ? (
-                  <p className="text-xs text-[var(--muted)]">
-                    Business writer — strategy, entrepreneurship, pricing, and founder stories.
-                  </p>
-                ) : (
-                  <p className="text-xs text-[var(--muted)]">
-                    Contributor to HelloMacha guides.
-                  </p>
-                )}
-              </div>
-            </div>
           </div>
 
           {/* Share Buttons */}
@@ -577,7 +643,7 @@ export default async function DynamicSlugPage({
             <div className="mb-8 w-full overflow-hidden">
               <img
                 src={data.thumbnail}
-                alt={data.title}
+                alt={data.thumbnailAlt || data.title}
                 loading="eager"
                 width={1200}
                 height={630}
@@ -588,9 +654,27 @@ export default async function DynamicSlugPage({
 
         </header>
 
+        {tableOfContents.length > 0 && (
+          <nav className="mb-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5" aria-label="Table of contents">
+            <h2 className="text-lg font-bold text-[var(--ink)]">Table of contents</h2>
+            <ol className="mt-3 space-y-2 text-sm">
+              {tableOfContents.map((item, index) => (
+                <li key={`${item.id}-${index}`}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-[var(--brand-red)] underline-offset-2 hover:underline"
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         {/* Article Content */}
-        <div className="article-content prose prose-lg max-w-none text-[var(--ink)]">
-          <MDXRemote source={content} />
+        <div className="article-content prose prose-lg max-w-none text-[var(--article-text)]">
+          {cmsBody ? <CmsArticleBody document={cmsBody} /> : <MDXRemote source={content} components={articleMdxComponents} />}
         </div>
 
         {data.sources && data.sources.length > 0 && (
@@ -623,24 +707,18 @@ export default async function DynamicSlugPage({
           </nav>
         )}
 
-        {/* Comments */}
-        <Comments
-          title={data.title}
-          slug={slug}
-        />
-
         {/* Authoritative external sources */}
-        <section className="mt-12 border-t border-[var(--line)] pt-8 bg-[#f9f9f9] rounded-xl p-6 sm:p-8">
+        <section className="mt-12 rounded-xl border-t border-[var(--line)] bg-[var(--surface)] p-6 pt-8 sm:p-8">
           <h2 className="text-xl font-bold text-[var(--ink)] mb-4">Authoritative sources referenced</h2>
           <p className="mb-4 text-sm text-[var(--muted)]">
             HelloMacha guides cite primary sources from Indian government and regulatory bodies. Key references include:
           </p>
           <ul className="space-y-2 text-sm text-[var(--muted)]">
-            <li><a href="https://rbi.org.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Reserve Bank of India (RBI)</a> — banking, interest rates, monetary policy</li>
-            <li><a href="https://sebi.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Securities and Exchange Board of India (SEBI)</a> — mutual funds, securities markets</li>
-            <li><a href="https://incometaxindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Income Tax Department, India</a> — tax slabs, ITR filing, deductions</li>
-            <li><a href="https://epfindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Employees' Provident Fund Organisation (EPFO)</a> — EPF, EPS, pension rules</li>
-            <li><a href="https://pfms.nic.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Public Financial Management System (PFMS)</a> — government schemes</li>
+            <li><a href="https://rbi.org.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Reserve Bank of India (RBI)</a> -banking, interest rates, monetary policy</li>
+            <li><a href="https://sebi.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Securities and Exchange Board of India (SEBI)</a> -mutual funds, securities markets</li>
+            <li><a href="https://incometaxindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Income Tax Department, India</a> -tax slabs, ITR filing, deductions</li>
+            <li><a href="https://epfindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Employees&apos; Provident Fund Organisation (EPFO)</a> -EPF, EPS, pension rules</li>
+            <li><a href="https://pfms.nic.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Public Financial Management System (PFMS)</a> -government schemes</li>
           </ul>
           <p className="mt-4 text-xs text-[var(--muted)]">
             We update our content when rules, rates, or prices change. Last editorial review: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}.
@@ -671,7 +749,7 @@ export default async function DynamicSlugPage({
         }}
       />
 
-      <div className="article-content prose prose-lg prose-stone max-w-none text-gray-800">
+      <div className="article-content prose prose-lg prose-stone max-w-none text-[var(--article-text)]">
         <MDXRemote source={content} />
       </div>
 

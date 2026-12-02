@@ -11,9 +11,9 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'new EPF rules 2026',
   },
   '21-powerful-business-strategies': {
-    title: 'Business strategies: 21 practical ideas | HelloMacha',
-    description: 'Explore business strategies for small companies. Learn to price, market and manage cash flow, then choose a practical next step.',
-    primaryKeyword: 'business strategies',
+    title: '21 Business Strategies for Small Businesses | HelloMacha',
+    description: 'Explore 21 business strategies for small businesses, covering cash flow, pricing, customers, operations and planning. Choose one measurable action to test.',
+    primaryKeyword: 'business strategies for small businesses',
   },
   'become-rich-15-money-lessons': {
     title: 'Money lessons to build wealth: 15 tips | HelloMacha',
@@ -31,9 +31,9 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'cold pressed oils in India',
   },
   'best-dishwashers-india': {
-    title: 'Dishwashers for Indian kitchens: buying guide | HelloMacha',
-    description: 'Compare dishwashers for Indian kitchens by capacity, wash programs, water use and fit. Find checks to shortlist a suitable model.',
-    primaryKeyword: 'dishwashers for Indian kitchens',
+    title: 'Best Dishwashers in India (2026): 10 Picks | HelloMacha',
+    description: 'Compare 10 dishwashers for Indian kitchens by capacity, wash programs, water use and fit. Check dimensions, cookware needs and current terms.',
+    primaryKeyword: 'best dishwashers in India',
   },
   'best-i7-13th-gen-laptops-india': {
     title: '13th Gen i7 laptops in India: what to compare | HelloMacha',
@@ -91,7 +91,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'earn ₹1 crore',
   },
   'emergency-fund-how-much-do-you-need': {
-    title: 'Emergency fund: how much should you save? | HelloMacha',
+    title: 'Emergency fund: how much should you save-| HelloMacha',
     description: 'Calculate an emergency fund target from essential costs, income stability and dependants. Use these steps to set a personal goal.',
     primaryKeyword: 'emergency fund',
   },
@@ -116,9 +116,9 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'reduce home loan interest',
   },
   'how-rich-people-use-debt-to-build-wealth': {
-    title: 'How rich people use debt to build wealth | HelloMacha',
-    description: 'Learn how rich people use debt to build wealth, plus the risks of borrowing and leverage. Compare terms before taking on debt.',
-    primaryKeyword: 'how rich people use debt to build wealth',
+    title: 'How the Rich Use Debt to Build Wealth | HelloMacha',
+    description: 'Learn how the rich use debt to build wealth, why leverage is risky, and how to compare loan costs, repayment capacity and downside scenarios before borrowing.',
+    primaryKeyword: 'how the rich use debt to build wealth',
   },
   'how-to-buy-land-with-low-salary': {
     title: 'Buy land on a low salary: planning guide | HelloMacha',
@@ -131,7 +131,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'reduce monthly expenses in India',
   },
   'is-debt-good-rich-people-use-debt': {
-    title: 'Is debt good? How to use loans wisely | HelloMacha',
+    title: 'Is debt good-How to use loans wisely | HelloMacha',
     description: 'Ask is debt good for your goal, then compare interest, fees and repayment terms. Learn when borrowing may add risk before you decide.',
     primaryKeyword: 'is debt good',
   },
@@ -161,29 +161,29 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'PM Shram Yogi Maandhan Yojana',
   },
   'pricing-strategy-in-business': {
-    title: 'Pricing strategy for small businesses: guide | HelloMacha',
-    description: 'Build a pricing strategy for small businesses by weighing costs and customer value. Use these questions to review your current prices.',
-    primaryKeyword: 'pricing strategy for small businesses',
+    title: 'Pricing Strategy for a Small Hotel: A Lesson | HelloMacha',
+    description: 'See how a small hotel used portion sizes and price differences to shape perceived value, and how small businesses can test pricing fairly.',
+    primaryKeyword: 'pricing strategy for a small hotel',
   },
   'quit-job-to-start-business': {
-    title: 'Quit your job to start a business? Plan first | HelloMacha',
+    title: 'Quit your job to start a business-Plan first | HelloMacha',
     description: 'Decide whether to quit your job to start a business. Review savings, customer demand, expenses and risks before making the decision.',
     primaryKeyword: 'quit your job to start a business',
   },
   'slice-bank-review': {
-    title: 'Slice Bank review: features, fees and terms | HelloMacha',
-    description: 'Read this Slice Bank review of account features, fees, eligibility and terms. Check the latest official charges before signing up.',
+    title: 'Slice Bank Review (2026): Account Features & Fees | HelloMacha',
+    description: 'Read a first-person Slice Bank account review covering the app experience, savings features, fees and safety checks. Confirm current terms before opening an account.',
     primaryKeyword: 'Slice Bank review',
   },
   'tide-bank': {
-    title: 'Tide app review: features for small businesses | HelloMacha',
-    description: 'Explore this Tide app review for Indian small businesses, including features, fees and eligibility. Verify current terms before joining.',
-    primaryKeyword: 'Tide app review',
+    title: 'Tide Business Banking Review: Features & Fees | HelloMacha',
+    description: 'Review Tide business banking tools, including account features, invoicing and expense management. Compare current fees and eligibility with your workflow.',
+    primaryKeyword: 'Tide business banking',
   },
   'tv-buying-guide-india': {
-    title: 'TV buying guide India: choose the right screen | HelloMacha',
-    description: 'Use this TV buying guide India to compare screen size, display types, features and budget. Shortlist a screen for your room.',
-    primaryKeyword: 'TV buying guide India',
+    title: 'Best TVs in India (2026): TV Buying Guide | HelloMacha',
+    description: 'Compare the best TVs in India by screen size, display type, room lighting and budget. Use this buying guide to shortlist a model for your home.',
+    primaryKeyword: 'best TVs in India',
   },
   'upi-charges-2026': {
     title: 'UPI charges in India: what merchants pay | HelloMacha',

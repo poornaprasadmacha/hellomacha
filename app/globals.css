@@ -17,19 +17,38 @@
 }
 
 :root {
-  /* Quora Business-inspired palette (flat, minimal) */
-  --brand-red: #b32b2b;
-  --brand-red-dark: #8f2626;
+  color-scheme: light;
+  --brand-red: #a52e28;
+  --brand-red-dark: #84251f;
   --paper: #ffffff;
-  --page: #fbfbfb;
+  --page: #f8f9f7;
   --surface: #ffffff;
-  --ink: #1b1b1b;
-  --muted: #707070;
-  --line: #e6e6e6;
-  --olive-deep: #5a6b3f;
+  --surface-hover: #f1f4f1;
+  --ink: #202923;
+  --muted: #5d6961;
+  --line: #dfe5e0;
+  --olive-deep: #53644b;
+  --article-text: #303a33;
+  --selection: rgba(165, 46, 40, 0.16);
   --shadow-soft: none;
-  --font-sans: 'Inter', 'Segoe UI', Tahoma, sans-serif;
-  --font-heading: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: var(--font-inter), 'Segoe UI', Tahoma, sans-serif;
+  --font-heading: var(--font-inter), 'Segoe UI', Tahoma, sans-serif;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --brand-red: #f08b7f;
+  --brand-red-dark: #ffb1a6;
+  --paper: #171d1a;
+  --page: #111614;
+  --surface: #1a211d;
+  --surface-hover: #252e29;
+  --ink: #e8eee9;
+  --muted: #aab6ad;
+  --line: #354139;
+  --olive-deep: #c4d2b8;
+  --article-text: #d3ddd5;
+  --selection: rgba(240, 139, 127, 0.28);
 }
 
 html,
@@ -52,9 +71,9 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -62,6 +81,10 @@ body {
 
 /* Ensure any semantic 'font-serif' utilities use the site font for consistency */
 .font-serif {
+  font-family: var(--font-heading) !important;
+}
+
+.font-heading {
   font-family: var(--font-heading) !important;
 }
 
@@ -73,22 +96,20 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
-h1 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); }
-h2 { font-size: clamp(1.65rem, 2.2vw, 2.6rem); }
-h3 { font-size: clamp(1.25rem, 1.7vw, 1.9rem); }
-h4 { font-size: clamp(1.08rem, 1.3vw, 1.45rem); }
+h1 { font-size: clamp(2rem, 3.2vw, 3.35rem); }
+h2 { font-size: clamp(1.55rem, 2.2vw, 2.25rem); }
+h3 { font-size: clamp(1.25rem, 1.7vw, 1.7rem); }
+h4 { font-size: clamp(1.08rem, 1.3vw, 1.4rem); }
 
-/* Tighter typography to resemble Quora Business */
+/* Keep heading spacing controlled by page-level layouts. */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
-/* Body and muted text */
-body { font-size: 16px; line-height: 1.6 }
 .muted { color: var(--muted) }
 
 img {
@@ -97,19 +118,27 @@ img {
 }
 
 ::selection {
-  background: rgba(106, 125, 82, 0.18);
+  background: var(--selection);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 3px;
 }
 
 .prose {
   color: var(--ink);
   overflow-wrap: anywhere;
-  line-height: 1.8;
+  line-height: 1.78;
 }
 
 .article-content {
-  max-width: 72ch;
+  max-width: 70ch;
   margin-inline: auto;
-  line-height: 1.85;
+  color: var(--article-text);
+  font-size: clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem);
+  line-height: 1.78;
   text-wrap: pretty;
 }
 
@@ -126,12 +155,13 @@ img {
 .article-content blockquote,
 .article-content ol,
 .article-content ul {
-  line-height: 1.8;
+  font-size: inherit;
+  line-height: 1.78;
 }
 
 .article-content p {
   margin-top: 0;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
 
 .article-content p + p {
@@ -139,15 +169,15 @@ img {
 }
 
 .article-content li {
-  margin-top: 0.35rem;
-  margin-bottom: 0.35rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
 }
 
 .article-content ul,
 .article-content ol {
-  margin-top: 0.75rem;
-  margin-bottom: 1.2rem;
-  padding-left: 1.5rem;
+  margin-top: 0.85rem;
+  margin-bottom: 1.35rem;
+  padding-left: 1.6rem;
 }
 
 .article-content h1,
@@ -157,11 +187,17 @@ img {
 .article-content h5,
 .article-content h6 {
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.24;
   letter-spacing: -0.02em;
-  margin-top: 2.2rem;
-  margin-bottom: 1rem;
+  text-wrap: balance;
+  margin-top: 2.35em;
+  margin-bottom: 0.75em;
 }
+
+.article-content h1 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+.article-content h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); }
+.article-content h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); }
+.article-content h4 { font-size: 1.15rem; }
 
 .article-content h1:first-child,
 .article-content h2:first-child,
@@ -171,9 +207,9 @@ img {
 }
 
 .article-content blockquote {
-  margin: 1.6rem 0;
-  padding-left: 1rem;
-  border-left: 3px solid rgba(177, 177, 177, 0.7);
+  margin: 1.75rem 0;
+  padding: 0.15rem 0 0.15rem 1.15rem;
+  border-left: 3px solid var(--line);
   color: var(--muted);
 }
 
@@ -195,7 +231,35 @@ img {
 .prose a {
   color: var(--brand-red);
   text-decoration: underline;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+.article-title {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.article-content :where(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.5rem;
+}
+
+.article-content :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.article-content :where(code) {
+  overflow-wrap: anywhere;
 }
 
 /* Allow specific elements to have rounded corners */
@@ -213,9 +277,98 @@ img {
 
 .prose blockquote {
   border-left-color: var(--line);
-  background: transparent;
+  background: var(--surface);
   color: var(--muted);
-  padding-left: 1rem;
+  padding: 0.8rem 1rem;
+}
+
+html[data-theme='dark'] body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] :is(.bg-white, .bg-gray-50, .bg-gray-100),
+html[data-theme='dark'] [class~="bg-[#f9f9f9]"],
+html[data-theme='dark'] [class~="bg-[#fffbf5]"],
+html[data-theme='dark'] [class~="bg-[#f0f4eb]"],
+html[data-theme='dark'] [class~="bg-[#fbfbfb]"],
+html[data-theme='dark'] [class~="bg-[#fffaf8]"],
+html[data-theme='dark'] [class~="bg-[#fffdfc]"],
+html[data-theme='dark'] [class~="bg-[#fff7f5]"],
+html[data-theme='dark'] [class~="bg-[#fdf2f2]"],
+html[data-theme='dark'] [class~="bg-[#f3e7e4]"] {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme='dark'] [class~="bg-white/80"],
+html[data-theme='dark'] [class~="bg-white/95"],
+html[data-theme='dark'] [class~="hover:bg-gray-50"]:hover,
+html[data-theme='dark'] [class~="hover:bg-gray-100"]:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+html[data-theme='dark'] [class~="bg-[var(--brand-red)]"],
+html[data-theme='dark'] [class~="hover:bg-[var(--brand-red)]"]:hover {
+  background-color: #7c2924 !important;
+}
+
+html[data-theme='dark'] :is(.text-gray-950, .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600),
+html[data-theme='dark'] .text-black,
+html[data-theme='dark'] [class~="text-[#202923]"],
+html[data-theme='dark'] [class~="text-[#2c352d]"],
+html[data-theme='dark'] [class~="text-[#303a33]"],
+html[data-theme='dark'] [class~="text-[#4d5649]"],
+html[data-theme='dark'] [class~="text-[#62735d]"],
+html[data-theme='dark'] [class~="text-[#4a5568]"] {
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] :is(.border-gray-100, .border-gray-200, .border-gray-300),
+html[data-theme='dark'] [class~="border-[#dfe4d4]"],
+html[data-theme='dark'] [class~="border-[#eadfbe]"],
+html[data-theme='dark'] [class~="border-[#eef1ea]"],
+html[data-theme='dark'] [class~="border-[#e6e6e6]"],
+html[data-theme='dark'] [class~="border-[#f0f0f0]"] {
+  border-color: var(--line) !important;
+}
+
+html[data-theme='dark'] [class~="text-[#b32b2b]"],
+html[data-theme='dark'] [class~="text-[#a52e28]"],
+html[data-theme='dark'] :is(.text-red-700, .text-red-800, .text-red-900) {
+  color: var(--brand-red) !important;
+}
+
+html[data-theme='dark'] [class~="bg-[#e6e6e6]"] {
+  background-color: var(--line) !important;
+}
+
+html[data-theme='dark'] [class~="text-[#2e7d32]"] {
+  color: #8bd19b !important;
+}
+
+html[data-theme='dark'] .prose th {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .article-content {
+    font-size: 1.0625rem;
+    line-height: 1.76;
+  }
+
+  .article-content p {
+    margin-bottom: 1.2rem;
+  }
+
+  .article-content h1,
+  .article-content h2,
+  .article-content h3,
+  .article-content h4,
+  .article-content h5,
+  .article-content h6 {
+    margin-top: 2rem;
+  }
 }
 
 /* Pill search used across the site */
@@ -253,7 +406,7 @@ img {
 }
 
 .prose th {
-  background: #f0f4eb;
+  background: var(--surface-hover);
   color: var(--olive-deep);
 }
 
@@ -343,4 +496,23 @@ img {
   position: relative !important;
   height: 100% !important;
   width: 100%;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  color: var(--muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap a {
+  color: var(--brand-red);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tiptap img {
+  max-width: 100%;
+  height: auto;
 }

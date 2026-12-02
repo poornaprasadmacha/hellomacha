@@ -94,7 +94,7 @@ function MoneyInput({
     <label className="block">
       <span className="text-sm font-semibold text-[var(--ink)]">{label}</span>
       {hint && <span className="mt-1 block text-xs leading-relaxed text-[var(--muted)]">{hint}</span>}
-      <span className="mt-2 flex items-center border border-[var(--line)] bg-white px-3 py-2 focus-within:border-[var(--brand-red)]">
+      <span className="mt-2 flex items-center rounded-lg border border-[var(--line)] bg-white px-3 py-2 focus-within:border-[var(--brand-red)] focus-within:ring-2 focus-within:ring-[var(--brand-red)]/10">
         <span className="mr-2 font-mono text-sm text-[var(--muted)]">₹</span>
         <input
           type="text"
@@ -185,8 +185,8 @@ export default function EmergencyFundClient() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-4 sm:px-5 sm:py-8">
-      <nav className="mb-8 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">
+      <nav className="mb-6 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
         <span className="px-2">/</span>
         <Link href="/financial-calculators" className="hover:text-[var(--brand-red)]">Financial Calculators</Link>
@@ -194,27 +194,27 @@ export default function EmergencyFundClient() {
         <span>Emergency Fund Calculator</span>
       </nav>
 
-      <section className="mb-10 border-b border-[var(--line)] pb-8">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-red)]">HelloMacha financial tool</p>
-        <h1 className="font-yapa text-3xl font-normal leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
+      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-white to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+        <p className="mb-4 inline-flex rounded-full border border-[var(--brand-red)]/20 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-red)]">HelloMacha financial tool</p>
+        <h1 className="font-heading text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
           Build a practical cash buffer from your essential monthly expenses, income stability, dependants, health costs, and current savings.
         </p>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[var(--muted)]">
-          <span className="inline-flex items-center gap-1.5"><FiCheck className="text-[var(--brand-red)]" /> Runs in your browser</span>
-          <span className="inline-flex items-center gap-1.5"><FiCheck className="text-[var(--brand-red)]" /> Saves only on this device</span>
-          <span className="inline-flex items-center gap-1.5"><FiCheck className="text-[var(--brand-red)]" /> India-focused estimates</span>
+        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> Runs in your browser</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> Saves only on this device</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> India-focused estimates</span>
         </div>
       </section>
 
       <section className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="border border-[var(--line)] bg-white p-5 sm:p-8">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold text-[var(--ink)]">Your essential monthly expenses</h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Leave out holidays, dining out, entertainment, and other costs you could pause during an income disruption.</p>
             </div>
-            <button type="button" onClick={reset} title="Reset calculator" aria-label="Reset calculator" className="inline-flex shrink-0 items-center gap-2 border border-[var(--line)] px-3 py-2 text-xs font-bold text-[var(--muted)] hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
+            <button type="button" onClick={reset} title="Reset calculator" aria-label="Reset calculator" className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
               <FiRotateCcw size={14} /> Reset
             </button>
           </div>
@@ -230,17 +230,17 @@ export default function EmergencyFundClient() {
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <label className="block">
                 <span className="text-sm font-semibold text-[var(--ink)]">Income type</span>
-                <select value={values.employment} onChange={(event) => update('employment', event.target.value as EmploymentType)} className="mt-2 w-full border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
+                <select value={values.employment} onChange={(event) => update('employment', event.target.value as EmploymentType)} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
                   {Object.entries(employmentLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-sm font-semibold text-[var(--ink)]">Number of dependants</span>
-                <select value={values.dependents} onChange={(event) => update('dependents', Number(event.target.value))} className="mt-2 w-full border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
+                <select value={values.dependents} onChange={(event) => update('dependents', Number(event.target.value))} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
                   {[0, 1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count}</option>)}
                 </select>
               </label>
-              <label className="flex items-start gap-3 border border-[var(--line)] p-3 text-sm text-[var(--ink)] sm:col-span-2">
+              <label className="flex items-start gap-3 rounded-lg border border-[var(--line)] p-3 text-sm text-[var(--ink)] sm:col-span-2">
                 <input type="checkbox" checked={values.healthCosts} onChange={(event) => update('healthCosts', event.target.checked)} className="mt-1 accent-[var(--brand-red)]" />
                 <span><strong>Include ongoing health costs or a higher medical risk</strong><span className="mt-1 block text-xs text-[var(--muted)]">This raises the suggested reserve floor to 9 months. Keep suitable health insurance separate from this cash target.</span></span>
               </label>
@@ -267,21 +267,23 @@ export default function EmergencyFundClient() {
           </div>
         </div>
 
-        <aside className="h-fit border border-[var(--brand-red)]/25 bg-[#fffaf4] p-5 sm:p-8 xl:sticky xl:top-24">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Recommended target</p>
-          <p className="mt-3 break-words font-mono text-4xl font-extrabold text-[var(--brand-red)] sm:text-5xl">{formatCurrency(result.target)}</p>
-          <p className="mt-2 text-sm text-[var(--muted)]">{result.recommendedMonths} months of essential expenses</p>
+        <aside className="h-fit rounded-2xl border border-[var(--brand-red)]/20 bg-white p-4 shadow-sm xl:sticky xl:top-24 sm:p-5">
+          <div className="rounded-xl bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-5 text-white sm:p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/80">Recommended target</p>
+            <p aria-live="polite" aria-atomic="true" className="mt-3 break-words font-mono text-4xl font-extrabold sm:text-5xl">{formatCurrency(result.target)}</p>
+            <p className="mt-2 text-sm text-white/85">{result.recommendedMonths} months of essential expenses</p>
+          </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            <div className="border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Monthly essentials</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.essentialExpenses)}</p></div>
-            <div className="border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Current coverage</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{result.currentMonths.toFixed(1)} mo</p></div>
-            <div className="border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Savings gap</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.gap)}</p></div>
-            <div className="border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Planned monthly save</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(values.monthlySaving)}</p></div>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Monthly essentials</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.essentialExpenses)}</p></div>
+            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Current coverage</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{result.currentMonths.toFixed(1)} mo</p></div>
+            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Savings gap</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.gap)}</p></div>
+            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Planned monthly save</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(values.monthlySaving)}</p></div>
           </div>
 
           <div className="mt-7">
             <div className="flex justify-between text-xs font-bold text-[var(--muted)]"><span>Funded</span><span>{Math.round(result.fundedPercent)}%</span></div>
-            <div className="mt-2 h-3 bg-white"><div className="h-3 bg-[var(--brand-red)] transition-all" style={{ width: `${result.fundedPercent}%` }} /></div>
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#f3e7e4]"><div className="h-full rounded-full bg-[var(--brand-red)] transition-all" style={{ width: `${result.fundedPercent}%` }} /></div>
             <p className="mt-2 text-xs text-[var(--muted)]">{formatCurrency(result.currentSavings)} of {formatCurrency(result.target)} target</p>
           </div>
 
@@ -294,8 +296,8 @@ export default function EmergencyFundClient() {
         </aside>
       </section>
 
-      <section className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-5 grid gap-5 lg:grid-cols-2">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
           <h2 className="text-xl font-bold text-[var(--ink)]">Milestones</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Build the reserve in stages instead of waiting for the full target before starting.</p>
           <div className="mt-5 space-y-3">
@@ -306,7 +308,7 @@ export default function EmergencyFundClient() {
             })}
           </div>
         </div>
-        <div className="border border-[var(--line)] bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
           <h2 className="text-xl font-bold text-[var(--ink)]">Where to keep it</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Prioritise safety and access over chasing returns. Products, insurance limits, taxes, and withdrawal times vary.</p>
           <div className="mt-5 space-y-4 text-sm">
@@ -317,7 +319,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">How this calculator works</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">It adds the essential costs you enter, applies your preferred coverage period, and raises that period when your employment type, dependants, or health risk suggests a larger buffer. The result is capped at 12 months and should be treated as a planning range, not a universal rule.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -327,7 +329,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Emergency fund FAQs</h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2 text-sm leading-relaxed text-[var(--muted)]">
           <div><h3 className="font-semibold text-[var(--ink)]">Should I include investments?</h3><p className="mt-1">Use money you can access without relying on a market sale. Shares and equity funds can fall when you need them most.</p></div>
@@ -337,7 +339,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <p className="mt-8 text-sm text-[var(--muted)]">Explore more tools <FiArrowRight className="inline text-[var(--brand-red)]" size={14} /> from the <Link href="/financial-calculators" className="font-semibold text-[var(--brand-red)] hover:underline">Financial Calculators section</Link>.</p>
+      <p className="mt-5 text-sm text-[var(--muted)]">Explore more tools <FiArrowRight className="inline text-[var(--brand-red)]" size={14} /> from the <Link href="/financial-calculators" className="font-semibold text-[var(--brand-red)] hover:underline">Financial Calculators section</Link>.</p>
     </div>
   )
 }

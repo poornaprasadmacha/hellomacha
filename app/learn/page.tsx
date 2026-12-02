@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { Metadata } from 'next'
 import LearnClient, { ArticleMeta } from './LearnClient'
+import { getCmsArticles } from '../../lib/cms-content'
 
 export const dynamic = 'force-static'
 
@@ -49,7 +50,17 @@ function getArticles(): ArticleMeta[] {
       }
     })
 
-  return articles.sort((a, b) => (new Date(a.date) < new Date(b.date) ? 1 : -1))
+  const cmsArticles = getCmsArticles().map((article) => ({
+    slug: article.slug,
+    title: article.title,
+    thumbnail: article.thumbnailUrl || '/icon.png',
+    date: article.publishedAt || article.updatedAt,
+    description: article.excerpt,
+  }))
+
+  return [...articles, ...cmsArticles].sort((a, b) =>
+    new Date(a.date) < new Date(b.date) ? 1 : -1
+  )
 }
 
 export default function LearnPage() {

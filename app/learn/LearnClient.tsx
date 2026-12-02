@@ -98,7 +98,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
           <FiBookOpen size={14} />
           <span>HELLOMACHA KNOWLEDGE HUB</span>
         </div>
-        <h1 className="font-yapa font-normal text-3xl sm:text-4xl md:text-5xl text-[var(--ink)] mb-4 leading-tight">
+        <h1 className="font-heading font-semibold text-3xl sm:text-4xl md:text-5xl text-[var(--ink)] mb-4 leading-tight">
           Learn, Invest & Make Smarter Everyday Choices
         </h1>
         <p className="max-w-2xl text-base sm:text-lg text-[var(--muted)] leading-relaxed">

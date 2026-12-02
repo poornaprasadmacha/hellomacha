@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Disclaimer | HelloMacha',
-  description: 'HelloMacha disclaimer — informational purposes only, not financial advice.',
+  description: 'HelloMacha disclaimer -informational purposes only, not financial advice.',
   alternates: {
     canonical: 'https://hellomacha.com/disclaimer',
   },
@@ -30,7 +30,7 @@ export default function DisclaimerPage() {
         </p>
 
         <p className="mb-6 text-base leading-relaxed text-[var(--ink)]">
-          The content on hellomacha.com ('the Site') is provided for general informational and educational purposes only. It is not intended to be, and does not constitute, professional financial, investment, legal, tax, or insurance advice.
+          The content on hellomacha.com (&apos;the Site&apos;) is provided for general informational and educational purposes only. It is not intended to be, and does not constitute, professional financial, investment, legal, tax, or insurance advice.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">1. Not financial advice</h2>

@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | HelloMacha',
-  description: 'HelloMacha privacy policy — how we collect, use, and protect your personal information.',
+  description: 'HelloMacha privacy policy -how we collect, use, and protect your personal information.',
   alternates: {
     canonical: 'https://hellomacha.com/privacy-policy',
   },
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <p className="mb-6 text-base leading-relaxed text-[var(--ink)]">
-          HelloMacha ('we', 'us', 'our') operates hellomacha.com ('the Site'). This privacy policy explains how we collect, use, disclose, and protect your information when you visit or use the Site.
+          HelloMacha (&apos;we&apos;, &apos;us&apos;, &apos;our&apos;) operates hellomacha.com (&apos;the Site&apos;). This privacy policy explains how we collect, use, disclose, and protect your information when you visit or use the Site.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">1. Information we collect</h2>

@@ -2,10 +2,17 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import { calculators } from '../financial-calculators/calculatorData'
+import { topics } from '../topics/topicData'
+import { getCmsArticles } from '../../lib/cms-content'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Sitemap | HelloMacha',
-  description: 'A complete directory of all articles, reviews, and pages on HelloMacha.',
+  description: 'Browse every HelloMacha article, finance topic, calculator, author profile, and policy page.',
+  alternates: {
+    canonical: 'https://hellomacha.com/sitemap',
+  },
 }
 
 // Helper to read files and extract the titles
@@ -32,7 +39,14 @@ function getLinks(directory: string, prefix: string) {
 }
 
 export default function SitemapPage() {
-  const articles = getLinks('articles', '')
+  const articles = [
+    ...getLinks('articles', ''),
+    ...getCmsArticles().map((article) => ({
+      slug: article.slug,
+      title: article.title,
+      url: `/${article.slug}`,
+    })),
+  ]
   const pages = getLinks('pages', '')
 
   return (
@@ -64,9 +78,50 @@ export default function SitemapPage() {
           <p className="sitemap-meta mb-4">Key site pages and legal resources.</p>
           <ul className="sitemap-list">
             <li className="sitemap-item" ><Link href="/" className="sitemap-link">Home</Link></li>
+            <li className="sitemap-item"><Link href="/contact" className="sitemap-link">Contact</Link></li>
+            <li className="sitemap-item"><Link href="/learn" className="sitemap-link">Learn hub</Link></li>
+            <li className="sitemap-item"><Link href="/topics" className="sitemap-link">Finance topics</Link></li>
+            <li className="sitemap-item"><Link href="/financial-calculators" className="sitemap-link">Financial calculators</Link></li>
             {pages.map((page) => (
               <li key={page.slug} className="sitemap-item">
                 <Link href={page.url} className="sitemap-link">{page.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <aside className="sitemap-card">
+          <h2>Topics</h2>
+          <ul className="sitemap-list">
+            {topics.map((topic) => (
+              <li key={topic.slug} className="sitemap-item">
+                <Link href={`/topics/${topic.slug}`} className="sitemap-link">{topic.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <aside className="sitemap-card">
+          <h2>Financial calculators</h2>
+          <ul className="sitemap-list">
+            <li className="sitemap-item">
+              <Link href="/financial-calculators/emergency-fund" className="sitemap-link">Emergency Fund Calculator</Link>
+            </li>
+            {calculators.map((calculator) => (
+              <li key={calculator.slug} className="sitemap-item">
+                <Link href={`/financial-calculators/${calculator.slug}`} className="sitemap-link">{calculator.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <aside className="sitemap-card">
+          <h2>Authors</h2>
+          <ul className="sitemap-list">
+            {[
+              { slug: 'sivarama-krishna', name: 'Macha Venkata Sivarama Krishna' },
+              { slug: 'poorna-prasad', name: 'Poorna Prasad' },
+              { slug: 'chaitanya', name: 'Chaitanya' },
+            ].map((author) => (
+              <li key={author.slug} className="sitemap-item">
+                <Link href={`/authors/${author.slug}`} className="sitemap-link">{author.name}</Link>
               </li>
             ))}
           </ul>
