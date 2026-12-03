@@ -18,6 +18,7 @@ The `/admin` Article Studio stores drafts and published article data in Cloudfla
    - `PAGES_DEPLOY_HOOK_URL`: a secret containing the Pages production deploy-hook URL
 4. Ensure the Pages Functions D1 binding is named `CMS_DB`. The binding and database ID are declared in `wrangler.toml`.
 5. For the first deployment only, set the Pages build variable `CMS_ALLOW_EMPTY_EXPORT=true` so the build can proceed before the public export endpoint exists. Remove this variable immediately after the first successful deployment. Later builds fail on API errors so published content is not silently omitted.
+6. Confirm `PAGES_DEPLOY_HOOK_URL` is a Cloudflare Pages deploy hook for this project and the `main` branch. The `/api/admin/publish/:id` endpoint reports that a rebuild was requested when the hook returns a successful response; verify a **Deploy Hook** source appears in the Pages deployment log after publishing.
 
 The admin API fails closed until Access issuer, audience, and authorized email are configured. Never expose the deploy-hook URL in client code or commit it to the repository.
 
@@ -29,4 +30,4 @@ Publishing requires at least 500 words. The Pages deploy hook then starts a rebu
 
 ## Local checks
 
-`npm run build` skips the CMS API fetch outside Cloudflare Pages. To test a deployed export endpoint explicitly, set `CMS_EXPORT_URL` before running the build. Published records are fetched from `/api/public/articles` during Cloudflare Pages builds and included in the homepage, Learn hub, topic pages, sitemap, RSS feed, and static article routes.
+`npm run build` skips the CMS API fetch outside Cloudflare Pages. To test a deployed export endpoint explicitly, set `CMS_EXPORT_URL` before running the build. Published records are fetched without caching from `/api/public/articles` during Cloudflare Pages builds and included in the homepage, Learn hub, topic pages, sitemap, RSS feed, and static article routes.

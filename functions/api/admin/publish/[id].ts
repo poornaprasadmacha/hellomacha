@@ -2,6 +2,17 @@ import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
 import { jsonResponse, requireSameOrigin } from '../../../_shared/http'
 import type { PagesContext } from '../../../_shared/types'
 
+function isPagesDeployHook(value: string): boolean {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:'
+      && url.hostname === 'api.cloudflare.com'
+      && /^\/client\/v4\/pages\/webhooks\/deploy_hooks\/[^/]+$/.test(url.pathname)
+  } catch {
+    return false
+  }
+}
+
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
@@ -12,6 +23,11 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const deployHook = context.env.PAGES_DEPLOY_HOOK_URL
   if (!deployHook) {
     return jsonResponse({ error: 'Publishing is not configured. Add the Pages deploy hook first.' }, 503)
+  }
+  if (!isPagesDeployHook(deployHook)) {
+    return jsonResponse({
+      error: "The deployment hook is not a Cloudflare Pages hook. Configure PAGES_DEPLOY_HOOK_URL with this project's Pages deploy hook for the production branch.",
+    }, 503)
   }
 
   try {

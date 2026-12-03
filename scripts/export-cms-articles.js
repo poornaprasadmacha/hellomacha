@@ -27,7 +27,9 @@ function getStaticAppRouteSlugs(directory) {
 async function main() {
   let articles = []
   if (process.env.CF_PAGES === '1' || process.env.CMS_EXPORT_URL) {
-    const response = await fetch(apiUrl)
+    const exportUrl = new URL(apiUrl)
+    exportUrl.searchParams.set('_build', Date.now().toString())
+    const response = await fetch(exportUrl, { cache: 'no-store' })
     if (
       response.status === 404 &&
       process.env.CF_PAGES === '1' &&

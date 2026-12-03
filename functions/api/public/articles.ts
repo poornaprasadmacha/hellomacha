@@ -14,7 +14,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
     const articles = (result.results || []).map(serializeArticle)
     return Response.json({ articles }, {
       headers: {
-        'Cache-Control': 'public, max-age=60, s-maxage=300',
+        'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
       },
     })
