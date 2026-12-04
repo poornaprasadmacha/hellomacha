@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
+import type { ImgHTMLAttributes, ReactNode } from 'react'
 import { articleSeoMetadata } from '../../content/articles/seoMetadata'
 
 import ScrollToTop from '@/components/ScrollToTop'
@@ -171,6 +171,9 @@ function getReactText(children: ReactNode): string {
 }
 
 const articleMdxComponents = {
+  img: (props: ImgHTMLAttributes<HTMLImageElement>) => (
+    <img {...props} alt={props.alt ?? ''} loading={props.loading ?? 'lazy'} decoding={props.decoding ?? 'async'} />
+  ),
   h2: ({ children }: { children?: ReactNode }) => {
     const title = getReactText(children).trim()
     return (
@@ -369,11 +372,11 @@ export async function generateMetadata({
   const canonicalUrl = `https://hellomacha.com/${slug}`
 
   const resolveImageUrl = (url?: string) => {
-    if (!url) return 'https://hellomacha.com/og-image.svg'
+    if (!url) return 'https://hellomacha.com/og-image.png'
     try {
       return new URL(url, 'https://hellomacha.com').toString()
     } catch {
-      return 'https://hellomacha.com/og-image.svg'
+      return 'https://hellomacha.com/og-image.png'
     }
   }
 
@@ -454,11 +457,11 @@ export default async function DynamicSlugPage({
     type === 'article' ? getRelatedArticles(slug) : []
 
   const resolveImageUrl = (url?: string) => {
-    if (!url) return 'https://hellomacha.com/og-image.svg'
+    if (!url) return 'https://hellomacha.com/og-image.png'
     try {
       return new URL(url, 'https://hellomacha.com').toString()
     } catch {
-      return 'https://hellomacha.com/og-image.svg'
+      return 'https://hellomacha.com/og-image.png'
     }
   }
 
@@ -478,7 +481,14 @@ export default async function DynamicSlugPage({
      AUTHOR
   ------------------------------------------------------- */
 
-  const authorName = data.author || 'Macha Venkata Sivarama Krishna'
+  const rawAuthorName = data.author?.trim()
+  const normalizedAuthorName = rawAuthorName?.toLowerCase()
+  const authorName =
+    normalizedAuthorName === 'sivarama krishna' ||
+    normalizedAuthorName === 'sivarama krishna macha' ||
+    normalizedAuthorName === 'macha venkata sivarama krishna'
+      ? 'Macha Venkata Sivarama Krishna'
+      : rawAuthorName || 'Macha Venkata Sivarama Krishna'
 
   /* -------------------------------------------------------
      DATE
@@ -488,12 +498,6 @@ export default async function DynamicSlugPage({
     data.updatedDate ||
     data.updated ||
     data.lastUpdated
-
-  const displayDate = rawUpdatedDate
-    ? `Last Updated on ${formatDisplayDate(rawUpdatedDate)}`
-    : data.date
-      ? formatDisplayDate(data.date)
-      : ''
 
   /* -------------------------------------------------------
      CANONICAL URL
@@ -613,10 +617,17 @@ export default async function DynamicSlugPage({
           </div>
 
           <div className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
-            {displayDate && (
+            {data.date && (
               <span className="flex items-center gap-1">
                 <span className="text-[var(--line)]">|</span>
-                <span>Last updated {formatDisplayDate(rawUpdatedDate || data.date)}</span>
+                <span>Published {formatDisplayDate(data.date)}</span>
+              </span>
+            )}
+
+            {rawUpdatedDate && rawUpdatedDate !== data.date && (
+              <span className="flex items-center gap-1">
+                <span className="text-[var(--line)]">|</span>
+                <span>Updated {formatDisplayDate(rawUpdatedDate)}</span>
               </span>
             )}
 
@@ -633,6 +644,13 @@ export default async function DynamicSlugPage({
             </span>
           </div>
 
+          <aside className="mb-6 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
+            Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
+            <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
+              Read our editorial policy.
+            </Link>
+          </aside>
+
           {/* Share Buttons */}
           <div className="mb-6">
             <ShareButtons title={data.title} />
@@ -645,6 +663,8 @@ export default async function DynamicSlugPage({
                 src={data.thumbnail}
                 alt={data.thumbnailAlt || data.title}
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 width={1200}
                 height={630}
                 className="block h-auto w-full"
@@ -706,24 +726,6 @@ export default async function DynamicSlugPage({
             </ul>
           </nav>
         )}
-
-        {/* Authoritative external sources */}
-        <section className="mt-12 rounded-xl border-t border-[var(--line)] bg-[var(--surface)] p-6 pt-8 sm:p-8">
-          <h2 className="text-xl font-bold text-[var(--ink)] mb-4">Authoritative sources referenced</h2>
-          <p className="mb-4 text-sm text-[var(--muted)]">
-            HelloMacha guides cite primary sources from Indian government and regulatory bodies. Key references include:
-          </p>
-          <ul className="space-y-2 text-sm text-[var(--muted)]">
-            <li><a href="https://rbi.org.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Reserve Bank of India (RBI)</a> -banking, interest rates, monetary policy</li>
-            <li><a href="https://sebi.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Securities and Exchange Board of India (SEBI)</a> -mutual funds, securities markets</li>
-            <li><a href="https://incometaxindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Income Tax Department, India</a> -tax slabs, ITR filing, deductions</li>
-            <li><a href="https://epfindia.gov.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Employees&apos; Provident Fund Organisation (EPFO)</a> -EPF, EPS, pension rules</li>
-            <li><a href="https://pfms.nic.in" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] hover:underline">Public Financial Management System (PFMS)</a> -government schemes</li>
-          </ul>
-          <p className="mt-4 text-xs text-[var(--muted)]">
-            We update our content when rules, rates, or prices change. Last editorial review: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}.
-          </p>
-        </section>
 
         {/* Scroll To Top */}
         <ScrollToTop />

@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
       siteName: 'HelloMacha',
       type: 'website',
       locale: 'en_IN',
-      images: [{ url: 'https://hellomacha.com/og-image.svg', width: 1200, height: 630, alt: `${definition.name} | HelloMacha` }],
+      images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: `${definition.name} | HelloMacha` }],
     },
   }
 }

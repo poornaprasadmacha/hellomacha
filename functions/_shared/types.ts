@@ -21,6 +21,7 @@ export interface CmsEnvironment {
   CF_ACCESS_AUD?: string
   CMS_ADMIN_EMAIL?: string
   PAGES_DEPLOY_HOOK_URL?: string
+  CMS_SCHEDULE_TOKEN?: string
 }
 
 export interface PagesContext {

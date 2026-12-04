@@ -14,6 +14,40 @@ const emptyDocument: RichTextNode = {
 
 const defaultAuthor = 'Macha Venkata Sivarama Krishna'
 const localDraftKey = 'hellomacha-admin-unsaved-draft'
+const scheduleTimeZone = 'Asia/Kolkata'
+
+function toScheduleInput(value: string | null | undefined) {
+  if (!value) return ''
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: scheduleTimeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date(value)).replace(' ', 'T')
+}
+
+function toScheduleLabel(value: string) {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: scheduleTimeZone,
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    hourCycle: 'h23',
+  }).format(new Date(value))
+}
+
+function scheduleInputToIso(value: string) {
+  const date = new Date(`${value}:00+05:30`)
+  if (!value || !Number.isFinite(date.getTime())) {
+    throw new Error('Choose a valid date and time for scheduled publishing.')
+  }
+  if (date.getTime() <= Date.now()) {
+    throw new Error('Choose a future date and time.')
+  }
+  return date.toISOString()
+}
 
 function emptyArticle(): CmsArticleInput {
   return {
@@ -57,6 +91,8 @@ export default function ArticleAdmin() {
   const [form, setForm] = useState<CmsArticleInput>(emptyArticle)
   const [tagsText, setTagsText] = useState('')
   const [status, setStatus] = useState<'draft' | 'published'>('draft')
+  const [scheduledAt, setScheduledAt] = useState<string | null>(null)
+  const [scheduleTime, setScheduleTime] = useState('')
   const [busy, setBusy] = useState(false)
   const [preview, setPreview] = useState(false)
   const [message, setMessage] = useState('')
@@ -139,11 +175,15 @@ export default function ArticleAdmin() {
         form: CmsArticleInput
         tagsText: string
         status: 'draft' | 'published'
+        scheduledAt?: string | null
+        scheduleTime?: string
       }
       setArticleId(recovered.articleId)
       setForm(recovered.form)
       setTagsText(recovered.tagsText)
       setStatus(recovered.status)
+      setScheduledAt(recovered.scheduledAt || null)
+      setScheduleTime(recovered.scheduleTime || toScheduleInput(recovered.scheduledAt))
       setBodyText(getDocumentText(recovered.form.body))
       setEditorDocument(recovered.form.body)
       setMessage('Recovered unsaved draft from this browser.')
@@ -171,6 +211,8 @@ export default function ArticleAdmin() {
         form,
         tagsText,
         status,
+        scheduledAt,
+        scheduleTime,
       }))
     }
 
@@ -180,7 +222,7 @@ export default function ArticleAdmin() {
       window.clearTimeout(timer)
       window.removeEventListener('beforeunload', saveLocalDraft)
     }
-  }, [form, tagsText, bodyText, articleId, status])
+  }, [form, tagsText, bodyText, articleId, status, scheduledAt, scheduleTime])
 
   useEffect(() => {
     if (status === 'published' || autoSavingRef.current) return
@@ -224,6 +266,8 @@ export default function ArticleAdmin() {
     setForm(emptyArticle())
     setTagsText('')
     setStatus('draft')
+    setScheduledAt(null)
+    setScheduleTime('')
     setBodyText('')
     setMessage('')
     setError('')
@@ -243,6 +287,8 @@ export default function ArticleAdmin() {
       const article = result.article as CmsArticleRecord
       setArticleId(article.id)
       setStatus(article.status)
+      setScheduledAt(article.scheduledAt)
+      setScheduleTime(toScheduleInput(article.scheduledAt))
       setForm({
         slug: article.slug,
         title: article.title,
@@ -324,10 +370,60 @@ export default function ArticleAdmin() {
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Unable to publish the article.')
       setStatus('published')
+      setScheduledAt(null)
+      setScheduleTime('')
       setMessage('Published. The site rebuild has started; the page will appear after deployment finishes.')
       await loadArticles()
     } catch (publishError) {
       setError(publishError instanceof Error ? publishError.message : 'Unable to publish the article.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleSchedule() {
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      const requestedTime = scheduleInputToIso(scheduleTime)
+      const id = await saveDraft()
+      const response = await fetch(`/api/admin/schedule/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scheduledAt: requestedTime }),
+      })
+      const result = await response.json() as { error?: string; scheduledAt?: unknown }
+      if (!response.ok) throw new Error(result.error || 'Unable to schedule the article.')
+      if (typeof result.scheduledAt !== 'string') {
+        throw new Error('The schedule was saved, but its date could not be confirmed. Reload the article to verify it.')
+      }
+      setScheduledAt(result.scheduledAt)
+      setScheduleTime(toScheduleInput(result.scheduledAt))
+      setMessage(`Scheduled for ${toScheduleLabel(result.scheduledAt)} IST.`)
+      await loadArticles()
+    } catch (scheduleError) {
+      setError(scheduleError instanceof Error ? scheduleError.message : 'Unable to schedule the article.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleCancelSchedule() {
+    if (!articleId) return
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      const response = await fetch(`/api/admin/schedule/${articleId}`, { method: 'DELETE' })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Unable to cancel the schedule.')
+      setScheduledAt(null)
+      setScheduleTime('')
+      setMessage('Scheduled publishing cancelled. The article remains a draft.')
+      await loadArticles()
+    } catch (scheduleError) {
+      setError(scheduleError instanceof Error ? scheduleError.message : 'Unable to cancel the schedule.')
     } finally {
       setBusy(false)
     }
@@ -395,7 +491,10 @@ export default function ArticleAdmin() {
                     className={`w-full rounded-lg border p-3 text-left ${articleId === article.id ? 'border-[var(--brand-red)] bg-[var(--surface-hover)]' : 'border-[var(--line)]'}`}
                   >
                     <span className="block line-clamp-2 text-sm font-semibold text-[var(--ink)]">{article.title}</span>
-                    <span className="mt-1 block text-xs capitalize text-[var(--muted)]">{article.status} · {article.updatedAt.slice(0, 10)}</span>
+                    <span className="mt-1 block text-xs capitalize text-[var(--muted)]">
+                      {article.scheduledAt ? `scheduled · ${toScheduleLabel(article.scheduledAt)} IST` : article.status}
+                      {' · '}{article.updatedAt.slice(0, 10)}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -406,7 +505,8 @@ export default function ArticleAdmin() {
         <section className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
             <div className="text-sm text-[var(--muted)]">
-              {articleId ? `Status: ${status}` : 'Unsaved article'}
+              {articleId ? `Status: ${scheduledAt ? 'scheduled' : status}` : 'Unsaved article'}
+              {scheduledAt && <span className="ml-2">· {toScheduleLabel(scheduledAt)} IST</span>}
               {articleId && status === 'published' && form.slug && (
                 <a className="ml-3 text-[var(--brand-red)] underline" href={`/${form.slug}`} target="_blank" rel="noreferrer">View page</a>
               )}
@@ -423,6 +523,16 @@ export default function ArticleAdmin() {
               {status === 'draft' && (
                 <button type="button" onClick={handleSave} disabled={busy} className="rounded-md border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-50">
                   {busy ? 'Saving...' : 'Save draft'}
+                </button>
+              )}
+              {status === 'draft' && scheduledAt && (
+                <button type="button" onClick={handleCancelSchedule} disabled={busy} className="rounded-md border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-50">
+                  Cancel schedule
+                </button>
+              )}
+              {status === 'draft' && (
+                <button type="button" onClick={handleSchedule} disabled={busy} className="rounded-md border border-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-[var(--brand-red)] disabled:opacity-50">
+                  {busy ? 'Working...' : scheduledAt ? 'Update schedule' : 'Schedule publish'}
                 </button>
               )}
               <button type="button" onClick={handlePublish} disabled={busy} className="rounded-md bg-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
@@ -519,6 +629,19 @@ export default function ArticleAdmin() {
                 <span className="mb-2 block font-bold">Tags (comma-separated)</span>
                 <input value={tagsText} onChange={(event) => setTagsText(event.target.value)} placeholder="investing, India" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
               </label>
+
+              {status === 'draft' && (
+                <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                  <span className="mb-2 block font-bold">Schedule publishing</span>
+                  <input
+                    type="datetime-local"
+                    value={scheduleTime}
+                    onChange={(event) => setScheduleTime(event.target.value)}
+                    className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]"
+                  />
+                  <span className="mt-2 block text-xs text-[var(--muted)]">Times use India Standard Time (IST). Scheduled posts are checked every 5 minutes.</span>
+                </label>
+              )}
 
               <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
                 <span className="mb-2 block font-bold">Featured image URL</span>

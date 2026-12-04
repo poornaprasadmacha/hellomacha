@@ -29,13 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: 'HelloMacha',
       type: 'website',
       locale,
-      images: [{ url: 'https://hellomacha.com/og-image.svg', width: 1200, height: 630, alt: `${calculator.title} | HelloMacha` }],
+      images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: `${calculator.title} | HelloMacha` }],
     },
     twitter: {
       card: 'summary',
       title: `${calculator.title} | HelloMacha`,
       description: calculator.seoDescription,
-      images: ['https://hellomacha.com/og-image.svg'],
+      images: ['https://hellomacha.com/og-image.png'],
     },
   }
 }

@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Contact HelloMacha',
+  title: 'Contact HelloMacha | Feedback and Corrections',
   description: 'Get in touch with HelloMacha for questions, feedback, article suggestions, or collaboration opportunities. Reach our editorial team by email or phone.',
   alternates: {
     canonical: 'https://hellomacha.com/contact',
   },
   openGraph: {
-    title: 'Contact HelloMacha',
+    title: 'Contact HelloMacha | Feedback and Corrections',
     description: 'Get in touch with HelloMacha for questions, feedback, article suggestions, or collaboration opportunities.',
     url: 'https://hellomacha.com/contact',
     siteName: 'HelloMacha',

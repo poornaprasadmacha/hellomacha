@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     siteName: 'HelloMacha',
     type: 'website',
     locale: 'en_IN',
-    images: [{ url: 'https://hellomacha.com/og-image.svg', width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'HelloMacha | Financial Tips & Tech Reviews',
     description:
       'Practical insight for everyday decisions. Actionable guides, clear recommendations, and straightforward reviews to help you decide faster.',
-    images: [{ url: 'https://hellomacha.com/og-image.svg', width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
     site: '@hellomacha',
     creator: '@hellomacha',
   },
@@ -134,7 +134,7 @@ export default function HomePage() {
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--muted)]">
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Primary sources over secondary summaries</li>
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Assumptions and estimates labeled explicitly</li>
-              <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> No affiliate links, no sponsored content, no hidden agendas</li>
+              <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Affiliate and referral relationships are disclosed; paid placements are labeled</li>
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Corrections published promptly when facts change</li>
             </ul>
             <Link href="/editorial-policy" className="mt-4 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline">

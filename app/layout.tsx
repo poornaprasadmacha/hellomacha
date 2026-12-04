@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 const FAVICON_URL = 'https://blogger.googleusercontent.com/img/a/AVvXsEi_qTT1QbSC9r3oXthk950ikDo1z6bBdeygo1iXS5TSQ8XOVWEz8gcNcbsXT1CJB75kYeSbv3Le3dfJ99rCDDa0THFlkdy0XS_cxhVCDNzKNb7aGrN3gFQ26kqV-3KCHpeOXH63ifxOrh-DSaFEb7gqStt_HtLnrnhGY38rEJJ469EoZOeGUwHQdYqTAhk'
-const OG_IMAGE_URL = 'https://hellomacha.com/og-image.svg'
+const OG_IMAGE_URL = 'https://hellomacha.com/og-image.png'
 
 const websiteSchema = {
   '@type': 'WebSite',

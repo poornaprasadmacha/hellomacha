@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'About HelloMacha',
+  title: 'About HelloMacha | Our Team and Editorial Approach',
   description: 'About HelloMacha -an independent Indian personal finance and consumer advice site. Meet the editorial team, our mission, and how we research and write every guide.',
   alternates: {
     canonical: 'https://hellomacha.com/about',
   },
   openGraph: {
-    title: 'About HelloMacha',
+    title: 'About HelloMacha | Our Team and Editorial Approach',
     description: 'Meet the HelloMacha editorial team and learn about our mission to provide practical, evidence-first financial guidance for Indian households.',
     url: 'https://hellomacha.com/about',
     siteName: 'HelloMacha',
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">How we research</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          We write from primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals, and press releases. Every article names the sources it relied on, labels estimates and assumptions, and is updated when tax rules, scheme rates, or product terms change.
+          We aim to use primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals, and press releases. Guides identify sources where available, label estimates and assumptions, and are reviewed when important tax rules, scheme rates, or product terms change.
         </p>
 
         <div className="mt-8 rounded-xl border border-[var(--line)] bg-[#f9f9f9] p-6">

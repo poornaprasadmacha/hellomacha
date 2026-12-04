@@ -1,0 +1,31 @@
+name: Publish scheduled articles
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-article-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Process scheduled articles
+        env:
+          CMS_SCHEDULE_TOKEN: ${{ secrets.CMS_SCHEDULE_TOKEN }}
+        run: |
+          if [ -z "$CMS_SCHEDULE_TOKEN" ]; then
+            echo "Configure the CMS_SCHEDULE_TOKEN repository secret."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --request POST \
+            --header "Authorization: Bearer $CMS_SCHEDULE_TOKEN" \
+            https://hellomacha.com/api/cron/publish-scheduled

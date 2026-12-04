@@ -4,7 +4,7 @@ The `/admin` Article Studio stores drafts and published article data in Cloudfla
 
 ## One-time Cloudflare setup
 
-1. The schema migration has been applied to the configured remote `hellomacha-content` D1 database. For another environment, apply it with:
+1. Apply the schema migrations to the configured remote `hellomacha-content` D1 database:
 
    ```powershell
    npx wrangler d1 migrations apply hellomacha-content --remote
@@ -16,9 +16,12 @@ The `/admin` Article Studio stores drafts and published article data in Cloudfla
    - `CF_ACCESS_AUD`: the Access application's audience tag
    - `CMS_ADMIN_EMAIL`: the exact email allowed to manage articles
    - `PAGES_DEPLOY_HOOK_URL`: a secret containing the Pages production deploy-hook URL
+   - `CMS_SCHEDULE_TOKEN`: a long random secret used to authorize the scheduled-publishing endpoint
 4. Ensure the Pages Functions D1 binding is named `CMS_DB`. The binding and database ID are declared in `wrangler.toml`.
 5. For the first deployment only, set the Pages build variable `CMS_ALLOW_EMPTY_EXPORT=true` so the build can proceed before the public export endpoint exists. Remove this variable immediately after the first successful deployment. Later builds fail on API errors so published content is not silently omitted.
 6. Confirm `PAGES_DEPLOY_HOOK_URL` is a Cloudflare Pages deploy hook for this project and the `main` branch. The `/api/admin/publish/:id` endpoint reports that a rebuild was requested when the hook returns a successful response; verify a **Deploy Hook** source appears in the Pages deployment log after publishing.
+7. In GitHub repository settings, add an Actions secret named `CMS_SCHEDULE_TOKEN` with the same value configured in the Pages production environment. The `Publish scheduled articles` workflow checks for due articles every five minutes. Keep `/api/cron/publish-scheduled` outside Cloudflare Access; it is protected by the bearer token. The workflow can also be run manually from the Actions tab.
+8. Set the Pages build command to `npm run build` and the output directory to `out`, so each deploy-hook build exports the latest CMS articles before generating the static site.
 
 The admin API fails closed until Access issuer, audience, and authorized email are configured. Never expose the deploy-hook URL in client code or commit it to the repository.
 
@@ -26,7 +29,7 @@ The admin API fails closed until Access issuer, audience, and authorized email a
 
 Open `/admin` after signing in through Cloudflare Access. The editor supports formatted text, headings, lists, links, and images. Drafts are saved in D1. The SEO panel includes page title, meta description, focus keyword, summary, category, tags, featured image, author, and a search-result preview.
 
-Publishing requires at least 500 words. The Pages deploy hook then starts a rebuild; the new static article appears when that deployment completes. Use a unique lowercase, hyphen-separated slug. A slug that conflicts with an existing MDX article, standalone page, or app route causes the build to fail rather than replacing that page.
+Publishing or scheduling requires at least 500 words. Choose a future date and time in IST to schedule an article; the GitHub Actions workflow checks every five minutes, marks due articles as published, and starts a Pages rebuild. Published articles appear when that deployment completes. Schedules can be changed or cancelled while the article remains a draft. Use a unique lowercase, hyphen-separated slug. A slug that conflicts with an existing MDX article, standalone page, or app route causes the build to fail rather than replacing that page.
 
 ## Local checks
 

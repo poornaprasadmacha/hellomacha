@@ -33,6 +33,7 @@ export interface CmsArticleRecord extends CmsArticleInput {
   createdAt: string
   updatedAt: string
   publishedAt: string | null
+  scheduledAt: string | null
 }
 
 interface DatabaseArticle {
@@ -54,6 +55,7 @@ interface DatabaseArticle {
   created_at: string
   updated_at: string
   published_at: string | null
+  scheduled_at: string | null
 }
 
 const allowedNodes = new Set([
@@ -288,6 +290,7 @@ export function serializeArticle(row: DatabaseArticle): CmsArticleRecord {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     publishedAt: row.published_at,
+    scheduledAt: row.scheduled_at,
   }
 }
 

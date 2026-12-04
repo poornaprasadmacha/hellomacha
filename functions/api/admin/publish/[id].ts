@@ -1,17 +1,7 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
+import { isPagesDeployHook } from '../../../_shared/deploy'
 import { jsonResponse, requireSameOrigin } from '../../../_shared/http'
 import type { PagesContext } from '../../../_shared/types'
-
-function isPagesDeployHook(value: string): boolean {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:'
-      && url.hostname === 'api.cloudflare.com'
-      && /^\/client\/v4\/pages\/webhooks\/deploy_hooks\/[^/]+$/.test(url.pathname)
-  } catch {
-    return false
-  }
-}
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
@@ -42,7 +32,8 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     const now = new Date().toISOString()
     const updateResult = await context.env.CMS_DB.prepare(
       `UPDATE cms_articles SET status = 'published',
-        published_at = COALESCE(published_at, ?), updated_at = ? WHERE id = ?`
+        published_at = COALESCE(published_at, ?), scheduled_at = NULL,
+        rebuild_pending = 1, updated_at = ? WHERE id = ?`
     ).bind(now, now, context.params.id).run()
     if (!updateResult.success) throw new Error('D1 did not publish the article.')
 
@@ -53,6 +44,12 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         error: 'The article is published in the CMS, but the site rebuild could not be started. Retry publishing to trigger it again.',
       }, 502)
     }
+
+    const clearPending = await context.env.CMS_DB.prepare(
+      `UPDATE cms_articles SET rebuild_pending = 0
+       WHERE id = ? AND status = 'published' AND rebuild_pending = 1`
+    ).bind(context.params.id).run()
+    if (!clearPending.success) throw new Error('D1 did not clear the rebuild status.')
 
     return jsonResponse({ status: 'published', rebuildStarted: true }, 202)
   } catch (error) {

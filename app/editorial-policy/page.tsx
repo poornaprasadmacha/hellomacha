@@ -32,7 +32,7 @@ export default function EditorialPolicyPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">1. Source-first research</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          Every finance guide is written from primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals (EPFO, PIB, Income Tax Department), and press releases. We do not rewrite third-party articles. Where a fact, rate, or rule is stated, the source is named and linked wherever possible.
+          We aim to use primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals (EPFO, PIB, Income Tax Department), and press releases. Where a fact, rate, or rule is stated, we identify and link the source wherever possible, and distinguish reported facts from our explanations.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">2. India context</h2>
@@ -50,14 +50,14 @@ export default function EditorialPolicyPage() {
           Articles are updated when tax rules, scheme rates, product prices, or terms change. Each article shows a &quot;Last updated&quot; date. Corrections from readers are treated as sources, not noise, and credible corrections are applied promptly.
         </p>
 
-        <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">5. Hands-on product testing</h2>
+        <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">5. Product and service evaluation</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          For product reviews and financial service guides, we use the product or service ourselves first -we sign up, transact, and wait to observe real results before writing. Recommendations are based on genuine personal experience, not marketing claims or affiliate pressure. Where we reference screenshots, statements, or proof of usage, those are from our own accounts and testing.
+          Product and service guides may draw on official specifications, terms, pricing, product documentation, independent sources, and firsthand experience when available. Not every product or service is hands-on tested. We describe testing only when it was actually performed and distinguish firsthand observations from information supplied by a provider.
         </p>
 
-        <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">6. No product pitches</h2>
+        <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">6. Affiliate links and commercial relationships</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          Recommendations are chosen for usefulness to Indian readers, not for commission. No article on HelloMacha is a sponsored product pitch. Where we mention financial products or services, the mention is based on editorial assessment of features, price, and suitability.
+          Some articles contain affiliate or referral links or codes. HelloMacha or an author may earn a commission or reward if a reader uses them, at no additional cost to the reader. These relationships do not determine our conclusions. If we publish sponsored content or paid placement, it will be clearly identified in that content.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">7. Authorship and accountability</h2>

@@ -133,14 +133,14 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
               <div className="hidden lg:flex lg:justify-end">
                 <div className="w-full max-w-md rounded-2xl border border-white/20 bg-white/5 p-8 backdrop-blur-sm">
                   <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white">
-                    <FiStar size={12} /> Trusted by Indian readers
+                    <FiStar size={12} /> Built for Indian readers
                   </div>
                   <p className="text-lg font-bold leading-relaxed text-white">Practical guides that help you make better money decisions.</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/70">From EPF rules to mutual funds, tax filing to product reviews -every guide is sourced, verified, and written for everyday Indian households.</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/70">From EPF rules to mutual funds, tax filing to product guides, we explain the details that matter to everyday Indian households and link to sources where available.</p>
                   <div className="mt-6 flex items-center gap-4 text-xs text-white/60">
-                    <span>✓ Primary sources</span>
-                    <span>✓ Updated regularly</span>
-                    <span>✓ No jargon</span>
+                    <span>✓ Sources where available</span>
+                    <span>✓ Dates shown</span>
+                    <span>✓ Plain language</span>
                   </div>
                 </div>
               </div>
