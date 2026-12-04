@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import type { ImgHTMLAttributes, ReactNode } from 'react'
@@ -19,6 +20,7 @@ import {
   getArticleSection,
   getArticleTopicLinks,
 } from '../../lib/article-classification'
+import { getResponsiveBloggerImageSources } from '../../lib/responsive-image-url'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -44,6 +46,16 @@ type ContentData = {
   geoPlacename?: string
   geoPosition?: string
   sources?: { name: string; url: string }[]
+  authorCredentials?: string
+  reviewer?: string
+  reviewerCredentials?: string
+  lastUpdatedDate?: string
+  faqs?: { question: string; answer: string }[]
+  affiliateDisclosure?: boolean
+  canonicalUrl?: string
+  noindex?: boolean
+  thumbnailWidth?: number | null
+  thumbnailHeight?: number | null
 }
 
 type ContentItem = {
@@ -215,14 +227,44 @@ function flattenMdxParagraphWrappers() {
 
 const mdxRenderOptions = {
   mdxOptions: {
-    remarkPlugins: [flattenMdxParagraphWrappers],
+    remarkPlugins: [remarkGfm, flattenMdxParagraphWrappers],
   },
 }
 
 const articleMdxComponents = {
-  img: (props: ImgHTMLAttributes<HTMLImageElement>) => (
-    <img {...props} alt={props.alt ?? ''} loading={props.loading ?? 'lazy'} decoding={props.decoding ?? 'async'} />
-  ),
+  img: (props: ImgHTMLAttributes<HTMLImageElement>) => {
+    const classNames = props.className?.split(/\s+/) ?? []
+    const isSquareProductImage = classNames.includes('max-w-[220px]')
+    const isAmazonLogo = typeof props.src === 'string' && props.src.includes('Amazon_logo.svg')
+    const hasExplicitDimensions = props.width !== undefined && props.height !== undefined
+    const hasFixedHeight = classNames.some((className) => className.startsWith('h-') && className !== 'h-auto')
+    const needsFallbackRatio = !hasExplicitDimensions
+      && !isSquareProductImage
+      && !isAmazonLogo
+      && !hasFixedHeight
+      && props.style?.height === undefined
+    const hasObjectFitClass = classNames.includes('object-cover') || classNames.includes('object-contain')
+    const style = needsFallbackRatio
+      ? {
+          width: '100%',
+          aspectRatio: '16 / 9',
+          ...(hasObjectFitClass ? {} : { objectFit: 'contain' as const }),
+          ...props.style,
+        }
+      : props.style
+
+    return (
+      <img
+        {...props}
+        width={props.width ?? (isSquareProductImage ? 600 : isAmazonLogo ? 1280 : undefined)}
+        height={props.height ?? (isSquareProductImage ? 600 : isAmazonLogo ? 387 : undefined)}
+        style={style}
+        alt={props.alt ?? ''}
+        loading={props.loading ?? 'lazy'}
+        decoding={props.decoding ?? 'async'}
+      />
+    )
+  },
   h2: ({ children }: { children?: ReactNode }) => {
     const title = getReactText(children).trim()
     return (
@@ -331,13 +373,23 @@ function getContent(slug: string): ContentItem | null {
         primaryKeyword: cmsArticle.focusKeyword,
         seoKeywords: cmsArticle.tags,
         date: cmsArticle.publishedAt || cmsArticle.createdAt,
-        updatedDate: cmsArticle.updatedAt,
+        updatedDate: cmsArticle.lastUpdatedDate || undefined,
         author: cmsArticle.author,
+        authorCredentials: cmsArticle.authorCredentials,
+        reviewer: cmsArticle.reviewer,
+        reviewerCredentials: cmsArticle.reviewerCredentials,
         category: cmsArticle.category,
         tags: cmsArticle.tags,
         thumbnail: cmsArticle.thumbnailUrl || undefined,
         thumbnailAlt: cmsArticle.thumbnailAlt,
         thumbnailCredit: cmsArticle.thumbnailCredit,
+        sources: cmsArticle.sources,
+        faqs: cmsArticle.faqs,
+        affiliateDisclosure: cmsArticle.affiliateDisclosure,
+        canonicalUrl: cmsArticle.canonicalUrl || undefined,
+        noindex: cmsArticle.noindex,
+        thumbnailWidth: cmsArticle.thumbnailWidth,
+        thumbnailHeight: cmsArticle.thumbnailHeight,
       },
       content: '',
       cmsBody: cmsArticle.body,
@@ -413,7 +465,7 @@ export async function generateMetadata({
   const metadataAuthorSlug = rawMetadataAuthorName ? authorSlug(rawMetadataAuthorName) : ''
   const section = getArticleSection(slug, data.category)
   const articleTags = [...new Set([...(data.tags || []), ...(data.seoKeywords || [])])].filter(Boolean)
-  const canonicalUrl = `https://hellomacha.com/${slug}`
+  const canonicalUrl = data.canonicalUrl || `https://hellomacha.com/${slug}`
 
   const resolveImageUrl = (url?: string) => {
     if (!url) return 'https://hellomacha.com/og-image.png'
@@ -447,6 +499,7 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    ...(data.noindex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: data.seoTitle || articleSeo?.title || data.title,
       description: data.seoDescription || articleSeo?.description || data.description,
@@ -529,6 +582,9 @@ export default async function DynamicSlugPage({
     }
   }
 
+  const imageUrl = resolveImageUrl(data.thumbnail)
+  const thumbnailSources = data.thumbnail ? getResponsiveBloggerImageSources(imageUrl) : null
+
   /* -------------------------------------------------------
      READING TIME
   ------------------------------------------------------- */
@@ -566,7 +622,7 @@ export default async function DynamicSlugPage({
   ------------------------------------------------------- */
 
   const canonicalUrl =
-    `https://hellomacha.com/${slug}`
+    data.canonicalUrl || `https://hellomacha.com/${slug}`
 
   /* -------------------------------------------------------
      ARTICLE SCHEMA
@@ -591,6 +647,7 @@ export default async function DynamicSlugPage({
             ? {
                 '@type': 'Person',
                 name: authorName,
+                ...(data.authorCredentials ? { description: data.authorCredentials } : {}),
               }
             : {
                 '@type': 'Organization',
@@ -609,6 +666,15 @@ export default async function DynamicSlugPage({
             '@type': 'WebPage',
             '@id': canonicalUrl,
           },
+          ...(data.reviewer
+            ? {
+                reviewedBy: {
+                  '@type': 'Person',
+                  name: data.reviewer,
+                  ...(data.reviewerCredentials ? { description: data.reviewerCredentials } : {}),
+                },
+              }
+            : {}),
         }
       : null
 
@@ -705,13 +771,15 @@ export default async function DynamicSlugPage({
           {data.thumbnail && (
             <figure className="mb-5">
               <img
-                src={data.thumbnail}
+                src={thumbnailSources?.src ?? imageUrl}
+                srcSet={thumbnailSources?.srcSet}
+                sizes="(min-width: 1024px) 1024px, 100vw"
                 alt={data.thumbnailAlt || data.title}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                width={1200}
-                height={630}
+                width={data.thumbnailWidth || 1200}
+                height={data.thumbnailHeight || 630}
                 className="block h-auto w-full"
               />
               {data.thumbnailCredit?.trim() && (
@@ -720,6 +788,13 @@ export default async function DynamicSlugPage({
                 </figcaption>
               )}
             </figure>
+          )}
+
+          {data.reviewer && (
+            <p className="mb-5 text-sm text-[var(--muted)]">
+              Reviewed by <strong className="text-[var(--ink)]">{data.reviewer}</strong>
+              {data.reviewerCredentials ? ` · ${data.reviewerCredentials}` : ''}
+            </p>
           )}
 
           <ShareButtons title={data.title} slug={slug} />
@@ -772,13 +847,43 @@ export default async function DynamicSlugPage({
           </section>
         )}
 
+        {data.faqs && data.faqs.length > 0 && (
+          <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: data.faqs.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.question,
+                    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                  })),
+                }),
+              }}
+            />
+            <section className="mt-10 border-t border-[var(--line)] pt-6" aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading" className="text-xl font-bold text-[var(--ink)]">Frequently asked questions</h2>
+              <div className="mt-4 space-y-4">
+                {data.faqs.map((faq) => (
+                  <details key={faq.question} className="rounded-lg border border-[var(--line)] p-4">
+                    <summary className="cursor-pointer font-semibold text-[var(--ink)]">{faq.question}</summary>
+                    <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
         <section className="mt-10 border-y border-[var(--line)] py-6" aria-label="About the author">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">About the author</p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-[var(--ink)]">{authorName}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-            {rawAuthorName
+            {data.authorCredentials || (rawAuthorName
               ? 'Read more about the author and their work at HelloMacha.'
-              : 'This guide is published by the HelloMacha editorial team. Read our editorial standards and correction policy.'}
+              : 'This guide is published by the HelloMacha editorial team. Read our editorial standards and correction policy.')}
           </p>
           <Link
             href={profileSlug ? `/authors/${profileSlug}` : '/editorial-policy'}
@@ -821,12 +926,14 @@ export default async function DynamicSlugPage({
           </nav>
         )}
 
+        {(!cmsBody || data.affiliateDisclosure) && (
         <aside className="mt-10 border-y border-[var(--line)] py-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
           Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
           <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
             Read our editorial policy.
           </Link>
         </aside>
+        )}
 
         {/* Scroll To Top */}
         <ScrollToTop />

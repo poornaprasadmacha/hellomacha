@@ -91,11 +91,25 @@ function renderNode(node: RichTextNode, key: string): ReactNode {
       return <hr key={key} className="my-8 border-[var(--line)]" />
     case 'hardBreak':
       return <br key={key} />
+    case 'table':
+      return (
+        <div key={key} className="my-6 w-full overflow-x-auto">
+          <table className="min-w-[36rem] border-collapse text-left text-sm">{children}</table>
+        </div>
+      )
+    case 'tableRow':
+      return <tr key={key}>{children}</tr>
+    case 'tableHeader':
+      return <th key={key} scope="col" className="border border-[var(--line)] bg-[var(--surface-hover)] px-3 py-2 font-semibold">{children}</th>
+    case 'tableCell':
+      return <td key={key} className="border border-[var(--line)] px-3 py-2 align-top">{children}</td>
     case 'image': {
       const src = node.attrs?.src
       const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : ''
+      const width = typeof node.attrs?.width === 'number' ? node.attrs.width : 1200
+      const height = typeof node.attrs?.height === 'number' ? node.attrs.height : 630
       return isSafeImageSource(src)
-        ? <figure key={key} className="my-8"><Image src={src} alt={alt} loading="lazy" width={1200} height={630} unoptimized className="h-auto max-w-full rounded-lg" /></figure>
+        ? <figure key={key} className="my-8"><Image src={src} alt={alt} loading="lazy" width={width} height={height} unoptimized className="h-auto max-w-full rounded-lg" /></figure>
         : null
     }
     default:

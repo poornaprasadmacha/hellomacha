@@ -158,7 +158,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <GoogleAnalytics />
         </Suspense>
 
-        <main id="main-content" className="mx-auto w-full max-w-6xl flex-grow px-4 pt-12 md:pt-16 pb-6 sm:px-5 sm:pb-8 min-h-[60vh]">
+        <main id="main-content" className="mx-auto w-full max-w-6xl flex-grow px-4 pt-16 md:pt-20 pb-6 sm:px-5 sm:pb-8 min-h-[60vh]">
           {children}
         </main>
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { CmsArticleRecord, RichTextNode } from '../functions/_shared/cms'
+import type { CmsArticleFaq, CmsArticleRecord, CmsArticleSource, RichTextNode } from '../functions/_shared/cms'
 
 const exportPath = path.join(process.cwd(), 'content', 'cms-export.json')
 
@@ -19,7 +19,7 @@ function isRichTextNode(value: unknown): value is RichTextNode {
   return true
 }
 
-function isPublishedArticle(value: unknown): value is PublishedCmsArticle {
+function isPublishedArticle(value: unknown): value is CmsArticleRecord & { status: 'published' } {
   if (typeof value !== 'object' || value === null) return false
   const article = value as Record<string, unknown>
   return (
@@ -56,7 +56,33 @@ export function getCmsArticles(): PublishedCmsArticle[] {
     if (!isPublishedArticle(value)) {
       throw new Error('The generated CMS article export contains an invalid article.')
     }
-    return value
+    const article = value as CmsArticleRecord & Record<string, unknown>
+    return {
+      ...value,
+      authorCredentials: typeof article.authorCredentials === 'string' ? article.authorCredentials : '',
+      reviewer: typeof article.reviewer === 'string' ? article.reviewer : '',
+      reviewerCredentials: typeof article.reviewerCredentials === 'string' ? article.reviewerCredentials : '',
+      lastUpdatedDate: typeof article.lastUpdatedDate === 'string' ? article.lastUpdatedDate : '',
+      sources: Array.isArray(article.sources)
+        ? article.sources.filter((source): source is CmsArticleSource =>
+            typeof source === 'object' && source !== null &&
+            'name' in source && typeof source.name === 'string' &&
+            'url' in source && typeof source.url === 'string'
+          )
+        : [],
+      affiliateDisclosure: article.affiliateDisclosure === true,
+      faqs: Array.isArray(article.faqs)
+        ? article.faqs.filter((faq): faq is CmsArticleFaq =>
+            typeof faq === 'object' && faq !== null &&
+            'question' in faq && typeof faq.question === 'string' &&
+            'answer' in faq && typeof faq.answer === 'string'
+          )
+        : [],
+      canonicalUrl: typeof article.canonicalUrl === 'string' ? article.canonicalUrl : '',
+      noindex: article.noindex === true,
+      thumbnailWidth: typeof article.thumbnailWidth === 'number' ? article.thumbnailWidth : null,
+      thumbnailHeight: typeof article.thumbnailHeight === 'number' ? article.thumbnailHeight : null,
+    }
   })
 }
 

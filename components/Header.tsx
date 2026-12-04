@@ -49,6 +49,7 @@ function AppearanceToggle({
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const isDarkTheme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -69,7 +70,10 @@ export default function Header() {
 
   // Close mobile menu when pathname changes
   useEffect(() => {
-    const timer = window.setTimeout(() => setMobileMenuOpen(false), 0)
+    const timer = window.setTimeout(() => {
+      setMobileMenuOpen(false)
+      setSearchOpen(false)
+    }, 0)
     return () => window.clearTimeout(timer)
   }, [pathname])
 
@@ -78,6 +82,7 @@ export default function Header() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false)
+        setSearchOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
@@ -153,16 +158,39 @@ export default function Header() {
           </details>
         </nav>
 
-        {/* Desktop Search Form ONLY */}
-        <form action="/" method="get" className="header-desktop-search search-pill w-[180px] sm:w-[220px] lg:w-[280px]">
-          <span className="icon"><FiSearch size={18} /></span>
-          <input
-            type="search"
-            name="q"
-            placeholder="Search..."
-            aria-label="Search"
-          />
-        </form>
+        <button
+          type="button"
+          onClick={() => setSearchOpen(!searchOpen)}
+          aria-expanded={searchOpen}
+          aria-label={searchOpen ? 'Close search' : 'Open search'}
+          aria-controls="header-search-form"
+          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
+        >
+          {searchOpen ? <FiX size={20} aria-hidden="true" /> : <FiSearch size={20} aria-hidden="true" />}
+        </button>
+
+        {searchOpen && (
+          <form
+            action="/"
+            method="get"
+            role="search"
+            id="header-search-form"
+            className="search-pill absolute right-4 top-full z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] shadow-lg sm:right-5"
+          >
+            <label htmlFor="header-search" className="sr-only">Search articles and guides</label>
+            <input
+              id="header-search"
+              type="search"
+              name="q"
+              placeholder="Search articles and guides..."
+              aria-label="Search articles and guides"
+              autoFocus
+            />
+            <button type="submit" aria-label="Submit search" className="text-[var(--muted)] hover:text-[var(--brand-red)]">
+              <FiSearch size={18} aria-hidden="true" />
+            </button>
+          </form>
+        )}
 
         {/* Mobile Menu Toggle Button */}
         <button

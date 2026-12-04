@@ -42,11 +42,27 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
   const input = validation.input
   const now = new Date().toISOString()
   try {
-    const result = await context.env.CMS_DB.prepare(
+    const currentArticle = await context.env.CMS_DB.prepare(
+      'SELECT * FROM cms_articles WHERE id = ?'
+    ).bind(context.params.id).first<DatabaseArticle>()
+    if (!currentArticle) return jsonResponse({ error: 'Article not found.' }, 404)
+
+    const statements = []
+    if (!draftRequest) {
+      statements.push(context.env.CMS_DB.prepare(
+        `INSERT INTO cms_article_revisions (id, article_id, snapshot_json, created_at)
+         VALUES (?, ?, ?, ?)`
+      ).bind(crypto.randomUUID(), context.params.id, JSON.stringify(serializeArticle(currentArticle)), now))
+    }
+
+    statements.push(context.env.CMS_DB.prepare(
       `UPDATE cms_articles SET
         slug = ?, title = ?, seo_title = ?, seo_description = ?, focus_keyword = ?,
         excerpt = ?, body_json = ?, category = ?, tags_json = ?, thumbnail_url = ?,
-        thumbnail_alt = ?, thumbnail_credit = ?, author = ?, word_count = ?, updated_at = ?
+        thumbnail_alt = ?, thumbnail_credit = ?, author = ?, author_credentials = ?,
+        reviewer = ?, reviewer_credentials = ?, last_updated_date = ?, sources_json = ?,
+        affiliate_disclosure = ?, faqs_json = ?, canonical_url = ?, noindex = ?,
+        thumbnail_width = ?, thumbnail_height = ?, word_count = ?, updated_at = ?
       WHERE id = ?`
     ).bind(
       input.slug,
@@ -62,13 +78,26 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
       input.thumbnailAlt,
       input.thumbnailCredit || null,
       input.author,
+      input.authorCredentials,
+      input.reviewer,
+      input.reviewerCredentials,
+      input.lastUpdatedDate || null,
+      JSON.stringify(input.sources),
+      input.affiliateDisclosure ? 1 : 0,
+      JSON.stringify(input.faqs),
+      input.canonicalUrl || null,
+      input.noindex ? 1 : 0,
+      input.thumbnailWidth,
+      input.thumbnailHeight,
       getWordCount(input.body),
       now,
       context.params.id
-    ).run()
-    if (!result.success) throw new Error('D1 did not update the article.')
+    ))
+    const results = await context.env.CMS_DB.batch(statements)
+    if (results.some((result) => !result.success)) throw new Error('D1 did not update the article.')
+    const result = results[results.length - 1]
 
-    return result.meta?.changes
+    return result?.meta?.changes
       ? jsonResponse({ id: context.params.id, updatedAt: now })
       : jsonResponse({ error: 'Article not found.' }, 404)
   } catch (error) {

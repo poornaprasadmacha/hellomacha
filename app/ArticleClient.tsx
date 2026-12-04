@@ -11,10 +11,12 @@ import {
   getArticleSection,
   type ArticleSection,
 } from '@/lib/article-classification'
+import { getResponsiveBloggerImageSources } from '@/lib/responsive-image-url'
 
 function ArticleCard({ article }: { article: ArticleMeta }) {
   const date = formatArticleDate(article.date)
   const section = getArticleSection(article.slug, article.category)
+  const imageSources = getResponsiveBloggerImageSources(article.thumbnail)
 
   return (
     <article className="h-full">
@@ -24,7 +26,9 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
       >
         <div className="aspect-[16/9] overflow-hidden bg-[var(--surface-hover)]">
           <img
-            src={article.thumbnail}
+            src={imageSources?.src ?? article.thumbnail}
+            srcSet={imageSources?.srcSet}
+            sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt={article.title}
             loading="lazy"
             decoding="async"
@@ -57,6 +61,7 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
 
 export default function ArticleClient({ articles }: { articles: ArticleMeta[] }) {
   const [searchQuery, setSearchQuery] = useState('')
+  const [publishedArticles, setPublishedArticles] = useState(articles)
 
   useEffect(() => {
     startTransition(() => {
@@ -64,12 +69,86 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
     })
   }, [])
 
+  useEffect(() => {
+    let active = true
+
+    async function refreshPublishedArticles() {
+      const response = await fetch('/api/public/articles?index=1', { cache: 'no-store' })
+      if (!response.ok) {
+        throw new Error(`Published article index request failed with HTTP ${response.status}.`)
+      }
+
+      const payload: unknown = await response.json()
+      if (
+        typeof payload !== 'object' ||
+        payload === null ||
+        !('articles' in payload) ||
+        !Array.isArray(payload.articles)
+      ) {
+        throw new Error('Published article index returned an invalid response.')
+      }
+
+      const cmsArticles = payload.articles.map((value): ArticleMeta => {
+        if (
+          typeof value !== 'object' ||
+          value === null ||
+          !('slug' in value) ||
+          !('title' in value) ||
+          !('excerpt' in value) ||
+          !('publishedAt' in value) ||
+          !('wordCount' in value)
+        ) {
+          throw new Error('Published article index contains an invalid article.')
+        }
+        if (
+          typeof value.slug !== 'string' ||
+          typeof value.title !== 'string' ||
+          typeof value.excerpt !== 'string' ||
+          typeof value.publishedAt !== 'string' ||
+          typeof value.wordCount !== 'number'
+        ) {
+          throw new Error('Published article index contains an invalid article.')
+        }
+
+        return {
+          slug: value.slug,
+          title: value.title,
+          description: value.excerpt,
+          date: value.publishedAt,
+          thumbnail: 'thumbnailUrl' in value && typeof value.thumbnailUrl === 'string' ? value.thumbnailUrl || '/icon.png' : '/icon.png',
+          author: 'author' in value && typeof value.author === 'string' ? value.author : undefined,
+          category: 'category' in value && typeof value.category === 'string' ? value.category : undefined,
+          readingTime: Math.max(1, Math.ceil(value.wordCount / 225)),
+        }
+      })
+
+      if (!active) return
+      setPublishedArticles((current) => {
+        const bySlug = new Map(current.map((article) => [article.slug, article]))
+        for (const article of cmsArticles) bySlug.set(article.slug, article)
+        return [...bySlug.values()].sort((a, b) => {
+          const dateA = a.date ? Date.parse(a.date) : 0
+          const dateB = b.date ? Date.parse(b.date) : 0
+          return (Number.isFinite(dateB) ? dateB : 0) - (Number.isFinite(dateA) ? dateA : 0)
+        })
+      })
+    }
+
+    refreshPublishedArticles().catch((error: unknown) => {
+      console.error('Unable to refresh published articles for the homepage.', error)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
   const filteredArticles = searchQuery
-    ? articles.filter((article) => {
+    ? publishedArticles.filter((article) => {
         const haystack = `${article.title} ${article.description} ${article.category || ''}`.toLowerCase()
         return haystack.includes(searchQuery.toLowerCase())
       })
-    : articles
+    : publishedArticles
 
   if (filteredArticles.length === 0) {
     return (
@@ -115,6 +194,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
       .filter((article) => getArticleSection(article.slug, article.category) === section)
       .slice(0, 3),
   }))
+  const featuredImageSources = getResponsiveBloggerImageSources(featured.thumbnail)
 
   return (
     <div className="pb-8">
@@ -128,8 +208,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
         </div>
       ) : (
         <section className="mb-8 border-b border-[var(--line)] pb-7">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha</p>
-          <h1 className="mt-2 max-w-3xl font-serif text-4xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
+          <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
             Clear answers for everyday decisions.
           </h1>
           <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -158,7 +237,9 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
         <div className="grid overflow-hidden border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[1.1fr_0.9fr]">
           <Link href={`/${featured.slug}`} className="relative block aspect-[16/9] bg-[var(--surface-hover)] lg:aspect-auto lg:min-h-[390px]">
             <img
-              src={featured.thumbnail}
+              src={featuredImageSources?.src ?? featured.thumbnail}
+              srcSet={featuredImageSources?.srcSet}
+              sizes="(min-width: 1024px) 55vw, 100vw"
               alt={featured.title}
               loading="eager"
               fetchPriority="high"

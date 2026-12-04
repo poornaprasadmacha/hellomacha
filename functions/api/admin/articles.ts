@@ -49,8 +49,10 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       `INSERT INTO cms_articles (
         id, slug, title, seo_title, seo_description, focus_keyword, excerpt,
         body_json, category, tags_json, thumbnail_url, thumbnail_alt, thumbnail_credit, author,
+        author_credentials, reviewer, reviewer_credentials, last_updated_date, sources_json,
+        affiliate_disclosure, faqs_json, canonical_url, noindex, thumbnail_width, thumbnail_height,
         status, word_count, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?)`
     ).bind(
       id,
       slug,
@@ -66,6 +68,17 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       input.thumbnailAlt,
       input.thumbnailCredit || null,
       input.author,
+      input.authorCredentials,
+      input.reviewer,
+      input.reviewerCredentials,
+      input.lastUpdatedDate || null,
+      JSON.stringify(input.sources),
+      input.affiliateDisclosure ? 1 : 0,
+      JSON.stringify(input.faqs),
+      input.canonicalUrl || null,
+      input.noindex ? 1 : 0,
+      input.thumbnailWidth,
+      input.thumbnailHeight,
       wordCount,
       now,
       now

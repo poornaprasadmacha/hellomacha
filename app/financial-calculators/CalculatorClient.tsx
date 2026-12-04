@@ -1618,14 +1618,14 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </div>
       </section>
 
-      <section className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
+      <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
         <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
-          <div aria-hidden="true" className="sticky top-16 z-10 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/20 bg-white/95 p-3 shadow-sm backdrop-blur lg:hidden">
+          <div aria-hidden="true" className="sticky top-16 z-10 mb-4 flex h-16 items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/20 bg-white/95 p-3 shadow-sm backdrop-blur lg:hidden">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
+              <p className="truncate text-[11px] font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
               <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Your estimate</p>
             </div>
-            <p className="max-w-[55%] break-words text-right font-mono text-base font-extrabold text-[var(--ink)] sm:text-lg">
+            <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right font-mono text-base font-extrabold text-[var(--ink)] sm:text-lg">
               {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
             </p>
           </div>
@@ -1734,17 +1734,17 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           </div>
         </div>
 
-        <aside className="h-fit rounded-2xl border border-[var(--brand-red)]/20 bg-white p-4 shadow-sm lg:sticky lg:top-24 sm:p-5">
+        <aside className="h-fit min-h-[37rem] rounded-2xl border border-[var(--brand-red)]/20 bg-white p-4 shadow-sm lg:sticky lg:top-24 lg:min-h-0 sm:p-5">
           <div className="rounded-xl bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-5 text-white sm:p-6">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/80">Your estimate</p>
             <p className="mt-4 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
-            <p aria-live="polite" aria-atomic="true" className="mt-1 break-words font-mono text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p aria-live="polite" aria-atomic="true" className="mt-1 min-h-[2.5em] break-words font-mono text-3xl font-extrabold leading-tight tracking-tight line-clamp-2 sm:text-4xl">
               {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
             </p>
           </div>
           <div className="px-2 pb-2 pt-5">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted)]">Breakdown</p>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
+            <p className="mt-2 min-h-[12rem] text-sm leading-relaxed text-[var(--ink)]">
               {hasInvalidDraft ? 'Correct the highlighted values to update this estimate.' : result.secondary}
             </p>
             <div className="mt-5 flex items-start gap-2 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
@@ -1769,7 +1769,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
 
       <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Real-life example</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+        <p className="mt-3 min-h-[16rem] text-sm leading-relaxed text-[var(--muted)] sm:min-h-[6rem]">
           {hasInvalidDraft
             ? 'Correct the highlighted values to see an example based on your current inputs.'
             : getRealLifeExample(calculator, result, values)}

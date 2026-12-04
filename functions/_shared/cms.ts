@@ -11,6 +11,16 @@ export interface RichTextNode {
   content?: RichTextNode[]
 }
 
+export interface CmsArticleSource {
+  name: string
+  url: string
+}
+
+export interface CmsArticleFaq {
+  question: string
+  answer: string
+}
+
 export interface CmsArticleInput {
   slug: string
   title: string
@@ -25,6 +35,17 @@ export interface CmsArticleInput {
   thumbnailAlt: string
   thumbnailCredit: string
   author: string
+  authorCredentials: string
+  reviewer: string
+  reviewerCredentials: string
+  lastUpdatedDate: string
+  sources: CmsArticleSource[]
+  affiliateDisclosure: boolean
+  faqs: CmsArticleFaq[]
+  canonicalUrl: string
+  noindex: boolean
+  thumbnailWidth: number | null
+  thumbnailHeight: number | null
 }
 
 export interface CmsArticleRecord extends CmsArticleInput {
@@ -58,6 +79,17 @@ interface DatabaseArticle {
   updated_at: string
   published_at: string | null
   scheduled_at: string | null
+  author_credentials: string
+  reviewer: string
+  reviewer_credentials: string
+  last_updated_date: string | null
+  sources_json: string
+  affiliate_disclosure: number
+  faqs_json: string
+  canonical_url: string | null
+  noindex: number
+  thumbnail_width: number | null
+  thumbnail_height: number | null
 }
 
 const allowedNodes = new Set([
@@ -72,6 +104,10 @@ const allowedNodes = new Set([
   'horizontalRule',
   'hardBreak',
   'image',
+  'table',
+  'tableRow',
+  'tableHeader',
+  'tableCell',
   'text',
 ])
 
@@ -136,7 +172,9 @@ function validateNode(value: unknown, depth = 0): value is RichTextNode {
       !isRecord(value.attrs) ||
       typeof value.attrs.src !== 'string' ||
       !safeImageUrl(value.attrs.src) ||
-      typeof value.attrs.alt !== 'string'
+      typeof value.attrs.alt !== 'string' ||
+      (value.attrs.width !== undefined && (!Number.isInteger(value.attrs.width) || Number(value.attrs.width) < 1)) ||
+      (value.attrs.height !== undefined && (!Number.isInteger(value.attrs.height) || Number(value.attrs.height) < 1))
     ) {
       return false
     }
@@ -158,6 +196,31 @@ export function getWordCount(node: RichTextNode): number {
 
 function cleanString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
+}
+
+function getImageErrors(node: RichTextNode): string[] {
+  const errors: string[] = []
+  if (node.type === 'image') {
+    const src = cleanString(node.attrs?.src)
+    if (!cleanString(node.attrs?.alt)) errors.push('Add alt text to every article image.')
+    if (!src.startsWith('/api/media/')) {
+      errors.push('Upload every article image to HelloMacha hosting before publishing.')
+    }
+    if (!Number.isInteger(node.attrs?.width) || !Number.isInteger(node.attrs?.height)) {
+      errors.push('Every article image must have saved width and height.')
+    }
+  }
+  for (const child of node.content || []) errors.push(...getImageErrors(child))
+  return errors
+}
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
 }
 
 export function validateArticleInput(value: unknown): {
@@ -183,6 +246,25 @@ export function validateArticleInput(value: unknown): {
     thumbnailAlt: cleanString(value.thumbnailAlt),
     thumbnailCredit: cleanString(value.thumbnailCredit),
     author: cleanString(value.author),
+    authorCredentials: cleanString(value.authorCredentials),
+    reviewer: cleanString(value.reviewer),
+    reviewerCredentials: cleanString(value.reviewerCredentials),
+    lastUpdatedDate: cleanString(value.lastUpdatedDate),
+    sources: Array.isArray(value.sources)
+      ? value.sources.map((source) => isRecord(source)
+        ? { name: cleanString(source.name), url: cleanString(source.url) }
+        : { name: '', url: '' })
+      : [],
+    affiliateDisclosure: value.affiliateDisclosure === true,
+    faqs: Array.isArray(value.faqs)
+      ? value.faqs.map((faq) => isRecord(faq)
+        ? { question: cleanString(faq.question), answer: cleanString(faq.answer) }
+        : { question: '', answer: '' })
+      : [],
+    canonicalUrl: cleanString(value.canonicalUrl),
+    noindex: value.noindex === true,
+    thumbnailWidth: Number.isInteger(value.thumbnailWidth) ? Number(value.thumbnailWidth) : null,
+    thumbnailHeight: Number.isInteger(value.thumbnailHeight) ? Number(value.thumbnailHeight) : null,
   }
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)) {
@@ -215,11 +297,64 @@ export function validateArticleInput(value: unknown): {
   if (input.thumbnailUrl && !safeImageUrl(input.thumbnailUrl)) {
     errors.push('The featured image URL must use HTTP or HTTPS, or be a site-relative path.')
   }
+  if (input.thumbnailUrl && !input.thumbnailAlt.trim()) {
+    errors.push('Add alt text for the featured image before publishing.')
+  }
+  if (input.thumbnailUrl && !input.thumbnailUrl.startsWith('/api/media/')) {
+    errors.push('Upload the featured image to HelloMacha hosting before publishing.')
+  }
+  if (input.thumbnailUrl && (!input.thumbnailWidth || !input.thumbnailHeight)) {
+    errors.push('The featured image must have saved width and height.')
+  }
   if (input.thumbnailCredit.length > 200) {
     errors.push('The featured image credit must be 200 characters or fewer.')
   }
   if (input.author.length < 2 || input.author.length > 100) {
     errors.push('Add an author name between 2 and 100 characters.')
+  }
+  if (input.authorCredentials.length < 2 || input.authorCredentials.length > 160) {
+    errors.push('Add the author’s credentials or relevant experience.')
+  }
+  if (input.reviewer.length > 100 || input.reviewerCredentials.length > 160) {
+    errors.push('Reviewer name or credentials are too long.')
+  }
+  if (input.reviewer && input.reviewerCredentials.length < 2) {
+    errors.push('Add credentials for the named reviewer.')
+  }
+  if (
+    input.lastUpdatedDate &&
+    (!/^\d{4}-\d{2}-\d{2}$/.test(input.lastUpdatedDate) ||
+      Number.isNaN(Date.parse(`${input.lastUpdatedDate}T00:00:00Z`)))
+  ) {
+    errors.push('Choose a valid last-updated date.')
+  }
+  if (input.sources.length > 50 || input.sources.some((source) =>
+    !source.name || source.name.length > 160 || !isValidHttpUrl(source.url)
+  )) {
+    errors.push('Each source needs a name and a valid HTTP or HTTPS URL.')
+  }
+  if (input.faqs.length > 20 || input.faqs.some((faq) =>
+    !faq.question || faq.question.length > 300 || !faq.answer || faq.answer.length > 3000
+  )) {
+    errors.push('Each FAQ needs a question and answer; keep to 20 FAQs maximum.')
+  }
+  if (input.canonicalUrl && !isValidHttpUrl(input.canonicalUrl)) {
+    errors.push('The canonical URL must be a valid HTTP or HTTPS URL.')
+  }
+  if (
+    (value.affiliateDisclosure !== undefined && typeof value.affiliateDisclosure !== 'boolean') ||
+    (value.noindex !== undefined && typeof value.noindex !== 'boolean')
+  ) {
+    errors.push('Disclosure and noindex settings must be enabled or disabled.')
+  }
+  if (input.thumbnailUrl && (
+    (input.thumbnailWidth !== null && input.thumbnailWidth < 1) ||
+    (input.thumbnailHeight !== null && input.thumbnailHeight < 1)
+  )) {
+    errors.push('Image width and height must be positive values.')
+  }
+  if (validateNode(input.body) && input.body.type === 'doc') {
+    errors.push(...getImageErrors(input.body))
   }
 
   return { input, errors }
@@ -240,6 +375,17 @@ export function normalizeDraftInput(value: unknown): CmsArticleInput {
     thumbnailAlt: '',
     thumbnailCredit: '',
     author: 'Macha Venkata Sivarama Krishna',
+    authorCredentials: '',
+    reviewer: '',
+    reviewerCredentials: '',
+    lastUpdatedDate: '',
+    sources: [],
+    affiliateDisclosure: false,
+    faqs: [],
+    canonicalUrl: '',
+    noindex: false,
+    thumbnailWidth: null,
+    thumbnailHeight: null,
   }
 
   const body = validateNode(value.body) && (value.body as RichTextNode).type === 'doc'
@@ -266,15 +412,40 @@ export function normalizeDraftInput(value: unknown): CmsArticleInput {
     thumbnailAlt: cleanString(value.thumbnailAlt),
     thumbnailCredit: cleanString(value.thumbnailCredit),
     author: cleanString(value.author) || 'Macha Venkata Sivarama Krishna',
+    authorCredentials: cleanString(value.authorCredentials),
+    reviewer: cleanString(value.reviewer),
+    reviewerCredentials: cleanString(value.reviewerCredentials),
+    lastUpdatedDate: cleanString(value.lastUpdatedDate),
+    sources: Array.isArray(value.sources)
+      ? value.sources.filter(isRecord).map((source) => ({
+          name: cleanString(source.name),
+          url: cleanString(source.url),
+        })).slice(0, 50)
+      : [],
+    affiliateDisclosure: value.affiliateDisclosure === true,
+    faqs: Array.isArray(value.faqs)
+      ? value.faqs.filter(isRecord).map((faq) => ({
+          question: cleanString(faq.question),
+          answer: cleanString(faq.answer),
+        })).slice(0, 20)
+      : [],
+    canonicalUrl: cleanString(value.canonicalUrl),
+    noindex: value.noindex === true,
+    thumbnailWidth: Number.isInteger(value.thumbnailWidth) ? Number(value.thumbnailWidth) : null,
+    thumbnailHeight: Number.isInteger(value.thumbnailHeight) ? Number(value.thumbnailHeight) : null,
   }
 }
 
 export function serializeArticle(row: DatabaseArticle): CmsArticleRecord {
   let body: RichTextNode
   let tags: string[]
+  let sources: CmsArticleSource[]
+  let faqs: CmsArticleFaq[]
   try {
     body = JSON.parse(row.body_json) as RichTextNode
     tags = JSON.parse(row.tags_json) as string[]
+    sources = JSON.parse(row.sources_json) as CmsArticleSource[]
+    faqs = JSON.parse(row.faqs_json) as CmsArticleFaq[]
   } catch {
     throw new Error(`CMS article ${row.id} contains invalid JSON.`)
   }
@@ -294,6 +465,17 @@ export function serializeArticle(row: DatabaseArticle): CmsArticleRecord {
     thumbnailAlt: row.thumbnail_alt,
     thumbnailCredit: row.thumbnail_credit || '',
     author: row.author,
+    authorCredentials: row.author_credentials || '',
+    reviewer: row.reviewer || '',
+    reviewerCredentials: row.reviewer_credentials || '',
+    lastUpdatedDate: row.last_updated_date || '',
+    sources,
+    affiliateDisclosure: row.affiliate_disclosure === 1,
+    faqs,
+    canonicalUrl: row.canonical_url || '',
+    noindex: row.noindex === 1,
+    thumbnailWidth: row.thumbnail_width,
+    thumbnailHeight: row.thumbnail_height,
     status: row.status,
     wordCount: row.word_count,
     createdAt: row.created_at,

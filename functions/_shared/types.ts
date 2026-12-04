@@ -13,10 +13,25 @@ export interface D1PreparedStatement {
 
 export interface D1Database {
   prepare(query: string): D1PreparedStatement
+  batch<T = unknown>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]>
+}
+
+export interface CmsImageBucket {
+  put(
+    key: string,
+    value: ArrayBuffer,
+    options: { httpMetadata: { contentType: string; cacheControl: string } }
+  ): Promise<unknown>
+  get(key: string): Promise<{
+    body: ReadableStream<Uint8Array>
+    httpMetadata?: { contentType?: string }
+    size: number
+  } | null>
 }
 
 export interface CmsEnvironment {
   CMS_DB: D1Database
+  CMS_IMAGES?: CmsImageBucket
   CF_ACCESS_ISSUER?: string
   CF_ACCESS_AUD?: string
   CMS_ADMIN_EMAIL?: string

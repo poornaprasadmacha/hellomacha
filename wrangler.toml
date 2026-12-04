@@ -9,6 +9,10 @@ database_name = "hellomacha-content"
 database_id = "c1f2f36b-c7e5-4dde-8712-b22ee054111c"
 migrations_dir = "migrations"
 
+[[r2_buckets]]
+binding = "CMS_IMAGES"
+bucket_name = "hellomacha-article-images"
+
 [env.production]
 
 [[env.production.d1_databases]]
@@ -16,3 +20,7 @@ binding = "CMS_DB"
 database_name = "hellomacha-content"
 database_id = "c1f2f36b-c7e5-4dde-8712-b22ee054111c"
 migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "CMS_IMAGES"
+bucket_name = "hellomacha-article-images"

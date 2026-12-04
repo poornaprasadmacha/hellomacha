@@ -162,7 +162,7 @@ export default function EmergencyFundClient() {
     const fundedPercent = target > 0 ? clamp((currentSavings / target) * 100, 0, 100) : 0
     const currentMonths = essentialExpenses > 0 ? currentSavings / essentialExpenses : 0
     const monthlyToTarget = gap / Math.max(1, values.targetMonths)
-    const milestones = [1, 3, 6, 9, 12].filter((months) => months <= recommendedMonths)
+    const milestones = [1, 3, 6, 9, 12]
 
     return {
       essentialExpenses,
@@ -207,7 +207,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid grid-cols-1 gap-8 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
@@ -247,7 +247,7 @@ export default function EmergencyFundClient() {
             </div>
 
             <label className="mt-6 block">
-              <span className="flex justify-between gap-4 text-sm font-semibold text-[var(--ink)]"><span>Your starting coverage preference</span><span>{values.coverageMonths} months</span></span>
+              <span className="flex justify-between gap-4 text-sm font-semibold text-[var(--ink)]"><span className="min-w-0">Your starting coverage preference</span><span className="shrink-0 whitespace-nowrap">{values.coverageMonths} months</span></span>
               <input type="range" min="3" max="12" step="1" value={values.coverageMonths} onChange={(event) => update('coverageMonths', Number(event.target.value))} className="mt-4 w-full accent-[var(--brand-red)]" />
               <span className="mt-1 flex justify-between text-xs text-[var(--muted)]"><span>3 months</span><span>12 months</span></span>
             </label>
@@ -260,7 +260,7 @@ export default function EmergencyFundClient() {
               <MoneyInput key={`monthly-saving-${inputRevision}`} label="Monthly amount you can save" value={values.monthlySaving} onChange={(next) => update('monthlySaving', next)} hint="Used to estimate how long it may take to close the gap." />
             </div>
             <label className="mt-6 block">
-              <span className="flex justify-between gap-4 text-sm font-semibold text-[var(--ink)]"><span>Target timeline for the gap</span><span>{values.targetMonths} months</span></span>
+              <span className="flex justify-between gap-4 text-sm font-semibold text-[var(--ink)]"><span className="min-w-0">Target timeline for the gap</span><span className="shrink-0 whitespace-nowrap">{values.targetMonths} months</span></span>
               <input type="range" min="3" max="24" step="1" value={values.targetMonths} onChange={(event) => update('targetMonths', Number(event.target.value))} className="mt-4 w-full accent-[var(--brand-red)]" />
               <span className="mt-1 flex justify-between text-xs text-[var(--muted)]"><span>3 months</span><span>24 months</span></span>
             </label>

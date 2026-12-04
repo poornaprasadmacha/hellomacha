@@ -250,9 +250,52 @@ img {
   margin-block: 1.5rem;
 }
 
+.article-content :where(img:not([width]):not([height])) {
+  aspect-ratio: 16 / 9;
+}
+
+.article-content :where(img:not([width]):not([height]):not([class~="object-cover"])) {
+  object-fit: contain;
+}
+
+.article-content :where(img:not([width]):not([height]):not([class~="w-full"]):not([class~="w-32"]):not([class~="h-4"]):not([class~="h-5"]):not([class~="h-6"]):not([class~="h-8"])) {
+  width: 100%;
+}
+
+.article-content :where(img[class~="max-w-[200px]"], img[class~="max-w-[220px]"], img[src*="ad.admitad.com"]) {
+  aspect-ratio: 1 / 1;
+  margin-block: 0;
+}
+
+.article-content :where(img[src*="Amazon_logo.svg"]) {
+  aspect-ratio: 1280 / 387;
+  margin-block: 0;
+}
+
+.article-content :where(img[src*="card-face-assets"]) {
+  aspect-ratio: 5 / 8;
+}
+
+.article-content :where(img[class~="h-4"]) { height: 1rem; }
+.article-content :where(img[class~="h-5"]) { height: 1.25rem; }
+.article-content :where(img[class~="h-6"]) { height: 1.5rem; }
+.article-content :where(img[class~="h-8"]) { height: 2rem; }
+.article-content :where(img[class~="h-full"]) { height: 100%; }
+.article-content :where(img[class~="h-[220px]"]) { height: 220px; }
+
 .article-content :where(pre) {
   max-width: 100%;
   overflow-x: auto;
+}
+
+.article-content :where(table) {
+  border-collapse: collapse;
+}
+
+.article-content :where(th, td) {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--surface);

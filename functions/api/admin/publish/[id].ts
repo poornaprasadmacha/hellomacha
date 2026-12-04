@@ -1,5 +1,6 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
 import { isPagesDeployHook } from '../../../_shared/deploy'
+import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../../_shared/cms'
 import { jsonResponse, requireSameOrigin } from '../../../_shared/http'
 import type { PagesContext } from '../../../_shared/types'
 
@@ -22,11 +23,18 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   try {
     const article = await context.env.CMS_DB.prepare(
-      'SELECT id, status, word_count FROM cms_articles WHERE id = ?'
-    ).bind(context.params.id).first<{ id: string; status: 'draft' | 'published'; word_count: number }>()
+      'SELECT * FROM cms_articles WHERE id = ?'
+    ).bind(context.params.id).first<DatabaseArticle>()
     if (!article) return jsonResponse({ error: 'Article not found.' }, 404)
     if (article.word_count < 500) {
       return jsonResponse({ error: 'Add at least 500 words before publishing to avoid thin content.' }, 400)
+    }
+    const validation = validateArticleInput(serializeArticle(article))
+    if (validation.errors.length) {
+      return jsonResponse({
+        error: 'Complete the publish checklist before publishing.',
+        details: validation.errors,
+      }, 400)
     }
 
     const now = new Date().toISOString()

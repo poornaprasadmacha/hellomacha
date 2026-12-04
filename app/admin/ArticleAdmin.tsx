@@ -2,9 +2,12 @@
 
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
+import { BubbleMenu } from '@tiptap/react/menus'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
+import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
+import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table'
 import type { CmsArticleInput, CmsArticleRecord, RichTextNode } from '../../functions/_shared/cms'
 
 const emptyDocument: RichTextNode = {
@@ -64,6 +67,17 @@ function emptyArticle(): CmsArticleInput {
     thumbnailAlt: '',
     thumbnailCredit: '',
     author: defaultAuthor,
+    authorCredentials: '',
+    reviewer: '',
+    reviewerCredentials: '',
+    lastUpdatedDate: '',
+    sources: [],
+    affiliateDisclosure: false,
+    faqs: [],
+    canonicalUrl: '',
+    noindex: false,
+    thumbnailWidth: null,
+    thumbnailHeight: null,
   }
 }
 
@@ -86,6 +100,29 @@ function getDocumentText(node: RichTextNode): string {
   return [text, ...(node.content || []).map(getDocumentText)].filter(Boolean).join(' ')
 }
 
+function getDocumentLinks(node: RichTextNode): string[] {
+  const links = (node.marks || [])
+    .filter((mark) => mark.type === 'link' && typeof mark.attrs?.href === 'string')
+    .map((mark) => String(mark.attrs?.href))
+  return [...links, ...(node.content || []).flatMap(getDocumentLinks)]
+}
+
+function getDocumentImages(node: RichTextNode): { alt: string; src: string }[] {
+  const image = node.type === 'image'
+    ? [{ alt: String(node.attrs?.alt || ''), src: String(node.attrs?.src || '') }]
+    : []
+  return [...image, ...(node.content || []).flatMap(getDocumentImages)]
+}
+
+function isHttpUrl(value: string) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
 export default function ArticleAdmin() {
   const [articles, setArticles] = useState<CmsArticleRecord[]>([])
   const [articleId, setArticleId] = useState<string | null>(null)
@@ -96,25 +133,170 @@ export default function ArticleAdmin() {
   const [scheduleTime, setScheduleTime] = useState('')
   const [busy, setBusy] = useState(false)
   const [preview, setPreview] = useState(false)
+  const [mobilePreview, setMobilePreview] = useState(false)
+  const [focusMode, setFocusMode] = useState(false)
+  const [seoDrawerOpen, setSeoDrawerOpen] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
+  const [revisionHistory, setRevisionHistory] = useState<{ id: string; createdAt: string }[]>([])
+  const [checkingLinks, setCheckingLinks] = useState(false)
+  const [checklistErrors, setChecklistErrors] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [bodyText, setBodyText] = useState('')
+  const editorImageInputRef = useRef<HTMLInputElement>(null)
+  const featuredImageInputRef = useRef<HTMLInputElement>(null)
   const pendingBodyRef = useRef<RichTextNode | null>(null)
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const autoSavingRef = useRef(false)
   const hasRecoveredRef = useRef(false)
 
+  async function uploadImageFile(file: File, alt: string) {
+    if (!file.type.startsWith('image/') || file.size > 20 * 1024 * 1024) {
+      throw new Error('Choose an image smaller than 20 MB.')
+    }
+
+    setUploadingImage(true)
+    try {
+      const bitmap = await createImageBitmap(file)
+      const scale = Math.min(1, 1200 / bitmap.width)
+      const width = Math.max(1, Math.round(bitmap.width * scale))
+      const height = Math.max(1, Math.round(bitmap.height * scale))
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('Your browser could not process this image.')
+      context.drawImage(bitmap, 0, 0, width, height)
+      bitmap.close()
+
+      const webp = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob)
+          else reject(new Error('Your browser could not convert this image to WebP.'))
+        }, 'image/webp', 0.82)
+      })
+      if (webp.size > 2 * 1024 * 1024) {
+        throw new Error('The optimized WebP image is larger than 2 MB. Choose a smaller image.')
+      }
+
+      const payload = new FormData()
+      payload.append('file', webp, 'article-image.webp')
+      payload.append('alt', alt.trim())
+      const response = await fetch('/api/admin/upload', { method: 'POST', body: payload })
+      const result: unknown = await response.json()
+      if (!response.ok) {
+        const detail = typeof result === 'object' && result !== null && 'error' in result && typeof result.error === 'string'
+          ? result.error
+          : 'Unable to upload the image.'
+        throw new Error(detail)
+      }
+      if (
+        typeof result !== 'object' ||
+        result === null ||
+        !('url' in result) ||
+        typeof result.url !== 'string'
+      ) {
+        throw new Error('Image upload returned an invalid response.')
+      }
+      return { url: result.url, width, height }
+    } finally {
+      setUploadingImage(false)
+    }
+  }
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
-      StarterKit.configure({ heading: { levels: [2, 3, 4, 5, 6] } }),
-      Image.configure({ allowBase64: false }),
+      StarterKit.configure({ heading: { levels: [2, 3, 4, 5, 6] }, link: false }),
+      Image.extend({
+        addAttributes() {
+          return {
+            ...this.parent?.(),
+            width: {
+              default: null,
+              parseHTML: (element) => Number(element.getAttribute('width')) || null,
+              renderHTML: (attributes) => attributes.width ? { width: attributes.width } : {},
+            },
+            height: {
+              default: null,
+              parseHTML: (element) => Number(element.getAttribute('height')) || null,
+              renderHTML: (attributes) => attributes.height ? { height: attributes.height } : {},
+            },
+          }
+        },
+      }).configure({ allowBase64: false }),
+      Link.configure({ openOnClick: false, autolink: false }),
+      Table.configure({ resizable: true }),
+      TableRow,
+      TableHeader,
+      TableCell,
       Placeholder.configure({ placeholder: 'Start writing your article. Use headings to organize it.' }),
     ],
     content: emptyDocument,
     editorProps: {
       attributes: {
-        class: 'min-h-[420px] px-5 py-4 text-base leading-8 text-[var(--article-text)] outline-none',
+        class: 'min-h-[70vh] px-5 py-6 text-base leading-8 text-[var(--article-text)] outline-none',
+      },
+      handlePaste: (view, event) => {
+        const files = Array.from(event.clipboardData?.items || [])
+          .map((item) => item.getAsFile())
+          .filter((file): file is File => Boolean(file && file.type.startsWith('image/')))
+        if (files.length > 0) {
+          event.preventDefault()
+          const position = view.state.selection.from
+          const alt = window.prompt('Describe the pasted image for accessibility', '')
+          if (!alt?.trim()) {
+            setError('Add alt text before inserting an image.')
+            return true
+          }
+          void uploadImageFile(files[0], alt).then((image) => {
+            const node = view.state.schema.nodes.image.create({
+              src: image.url,
+              width: image.width,
+              height: image.height,
+              alt: alt.trim(),
+            })
+            view.dispatch(view.state.tr.insert(Math.min(position, view.state.doc.content.size), node))
+          }).catch((uploadError: unknown) => {
+            setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload the pasted image.')
+          })
+          return true
+        }
+
+        const pastedUrl = event.clipboardData?.getData('text/plain').trim() || ''
+        const selection = view.state.selection
+        if (!selection.empty && isHttpUrl(pastedUrl)) {
+          event.preventDefault()
+          const linkMark = view.state.schema.marks.link
+          if (linkMark) view.dispatch(view.state.tr.addMark(selection.from, selection.to, linkMark.create({ href: pastedUrl })))
+          return true
+        }
+        return false
+      },
+      handleDrop: (view, event) => {
+        const files = Array.from(event.dataTransfer?.files || [])
+          .filter((file) => file.type.startsWith('image/'))
+        if (files.length === 0) return false
+
+        event.preventDefault()
+        const position = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos ?? view.state.selection.from
+        const alt = window.prompt('Describe the dropped image for accessibility', '')
+        if (!alt?.trim()) {
+          setError('Add alt text before inserting an image.')
+          return true
+        }
+        void uploadImageFile(files[0], alt).then((image) => {
+          const node = view.state.schema.nodes.image.create({
+            src: image.url,
+            width: image.width,
+            height: image.height,
+            alt: alt.trim(),
+          })
+          view.dispatch(view.state.tr.insert(Math.min(position, view.state.doc.content.size), node))
+        }).catch((uploadError: unknown) => {
+          setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload the dropped image.')
+        })
+        return true
       },
     },
     onUpdate: ({ editor: currentEditor }) => {
@@ -134,6 +316,19 @@ export default function ArticleAdmin() {
     if (!response.ok) throw new Error(result.error || 'Unable to load articles.')
     setArticles(result.articles as CmsArticleRecord[])
   }, [])
+
+  async function loadRevisionHistory(id: string) {
+    const response = await fetch(`/api/admin/articles/${id}/revisions`)
+    const result = await response.json()
+    if (!response.ok) throw new Error(result.error || 'Unable to load revision history.')
+    setRevisionHistory(Array.isArray(result.revisions)
+      ? result.revisions.filter((revision: unknown): revision is { id: string; createdAt: string } =>
+          typeof revision === 'object' && revision !== null &&
+          'id' in revision && typeof revision.id === 'string' &&
+          'createdAt' in revision && typeof revision.createdAt === 'string'
+        )
+      : [])
+  }
 
   useEffect(() => {
     let active = true
@@ -157,6 +352,18 @@ export default function ArticleAdmin() {
   useEffect(() => {
     editor?.setEditable(!preview)
   }, [editor, preview])
+
+  useEffect(() => {
+    function handleEditorShortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && editor?.isFocused) {
+        event.preventDefault()
+        const href = window.prompt('Enter the link URL')
+        if (href) editor.chain().focus().extendMarkRange('link').setLink({ href }).run()
+      }
+    }
+    window.addEventListener('keydown', handleEditorShortcut)
+    return () => window.removeEventListener('keydown', handleEditorShortcut)
+  }, [editor])
 
   useEffect(() => {
     if (!editor || !pendingBodyRef.current) return
@@ -276,6 +483,9 @@ export default function ArticleAdmin() {
     setMessage('')
     setError('')
     setPreview(false)
+    setMobilePreview(false)
+    setRevisionHistory([])
+    setSeoDrawerOpen(false)
     setEditorDocument(emptyDocument)
   }
 
@@ -289,6 +499,7 @@ export default function ArticleAdmin() {
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Unable to open the article.')
       const article = result.article as CmsArticleRecord
+      setRevisionHistory([])
       setArticleId(article.id)
       setStatus(article.status)
       setScheduledAt(article.scheduledAt)
@@ -307,10 +518,23 @@ export default function ArticleAdmin() {
         thumbnailAlt: article.thumbnailAlt,
         thumbnailCredit: article.thumbnailCredit,
         author: article.author,
+        authorCredentials: article.authorCredentials || '',
+        reviewer: article.reviewer || '',
+        reviewerCredentials: article.reviewerCredentials || '',
+        lastUpdatedDate: article.lastUpdatedDate || '',
+        sources: article.sources || [],
+        affiliateDisclosure: article.affiliateDisclosure || false,
+        faqs: article.faqs || [],
+        canonicalUrl: article.canonicalUrl || '',
+        noindex: article.noindex || false,
+        thumbnailWidth: article.thumbnailWidth || null,
+        thumbnailHeight: article.thumbnailHeight || null,
       })
       setTagsText(article.tags.join(', '))
       setEditorDocument(article.body)
       setPreview(false)
+      setMobilePreview(false)
+      await loadRevisionHistory(article.id)
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : 'Unable to open the article.')
     } finally {
@@ -370,6 +594,8 @@ export default function ArticleAdmin() {
     setError('')
     setMessage('')
     try {
+      const checklist = await checkPublishChecklist()
+      if (checklist.length > 0) throw new Error(`Complete the publish checklist: ${checklist.join(' ')}`)
       const id = await saveDraft()
       const response = await fetch(`/api/admin/publish/${id}`, { method: 'POST' })
       const result = await response.json()
@@ -460,17 +686,119 @@ export default function ArticleAdmin() {
   }
 
   function addImage() {
-    if (!editor) return
-    const src = window.prompt('Enter the image URL')
-    if (!src) return
+    editorImageInputRef.current?.click()
+  }
+
+  async function handleEditorImageUpload(file?: File) {
+    if (!editor || !file) return
     const alt = window.prompt('Describe the image for accessibility and search', '')
-    if (alt === null) return
-    editor.chain().focus().setImage({ src, alt }).run()
+    if (!alt?.trim()) {
+      setError('Add alt text before inserting an image.')
+      return
+    }
+    try {
+      const image = await uploadImageFile(file, alt)
+      editor.chain().focus().setImage({
+        src: image.url,
+        width: image.width,
+        height: image.height,
+        alt: alt.trim(),
+      }).run()
+      setError('')
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload the image.')
+    }
+  }
+
+  async function handleFeaturedImageUpload(file?: File) {
+    if (!file) return
+    const alt = window.prompt('Describe the featured image for accessibility and search', '')
+    if (!alt?.trim()) {
+      setError('Add alt text before uploading a featured image.')
+      return
+    }
+    try {
+      const image = await uploadImageFile(file, alt)
+      setForm((current) => ({
+        ...current,
+        thumbnailUrl: image.url,
+        thumbnailAlt: alt.trim(),
+        thumbnailWidth: image.width,
+        thumbnailHeight: image.height,
+      }))
+      setError('')
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload the featured image.')
+    }
+  }
+
+  function insertTable() {
+    editor?.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
+  }
+
+  async function restoreRevision(revisionId: string) {
+    if (!articleId || !window.confirm('Restore this revision? The current version will be saved as a new revision.')) return
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      const response = await fetch(`/api/admin/articles/${articleId}/revisions/${revisionId}`, { method: 'POST' })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Unable to restore the revision.')
+      await openArticle(articleId)
+      setMessage('Revision restored. The previous version is available in history.')
+    } catch (restoreError) {
+      setError(restoreError instanceof Error ? restoreError.message : 'Unable to restore the revision.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function checkPublishChecklist() {
+    const problems: string[] = []
+    const title = form.title.trim()
+    if (title.length < 20 || title.length > 120) problems.push('Title must be 20–120 characters.')
+    if (!form.author.trim() || !form.authorCredentials.trim()) problems.push('Author name and credentials are required.')
+    if (form.thumbnailUrl && !form.thumbnailAlt.trim()) problems.push('Featured image alt text is required.')
+    if (form.thumbnailUrl && !form.thumbnailUrl.startsWith('/api/media/')) problems.push('Upload the featured image to HelloMacha hosting.')
+    for (const image of getDocumentImages(editor?.getJSON() as RichTextNode || form.body)) {
+      if (!image.alt.trim()) problems.push('Every article image needs alt text.')
+      if (!image.src.startsWith('/api/media/')) problems.push('Upload every article image to HelloMacha hosting.')
+    }
+    const slug = form.slug || slugify(form.title)
+    if (articles.some((article) => article.slug === slug && article.id !== articleId)) {
+      problems.push('This URL already exists. Choose a unique page URL.')
+    }
+
+    setCheckingLinks(true)
+    try {
+      const links = [...new Set(getDocumentLinks(editor?.getJSON() as RichTextNode || form.body))]
+      for (const link of links) {
+        let url: URL
+        try {
+          url = new URL(link, window.location.origin)
+        } catch {
+          problems.push(`Invalid link: ${link}`)
+          continue
+        }
+        if (url.origin !== window.location.origin) continue
+        try {
+          const response = await fetch(url.href, { method: 'HEAD', redirect: 'follow' })
+          if (!response.ok) problems.push(`Broken internal link: ${link}`)
+        } catch {
+          problems.push(`Could not verify internal link: ${link}`)
+        }
+      }
+    } finally {
+      setCheckingLinks(false)
+    }
+    setChecklistErrors(problems)
+    return problems
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <main className={`mx-auto px-4 py-6 sm:px-6 lg:px-8 ${focusMode ? 'max-w-[1600px]' : 'max-w-[1600px]'}`}>
+      {!focusMode && <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-[var(--brand-red)]">HelloMacha</p>
           <h1 className="mt-2 text-3xl font-bold text-[var(--ink)]">Article Studio</h1>
@@ -479,10 +807,10 @@ export default function ArticleAdmin() {
         <button type="button" onClick={startNewArticle} className="rounded-lg bg-[var(--brand-red)] px-5 py-3 font-semibold text-white">
           New article
         </button>
-      </header>
+      </header>}
 
-      <div className="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+      <div className={`grid gap-6 ${focusMode ? 'grid-cols-1' : 'lg:grid-cols-[250px_minmax(0,1fr)]'}`}>
+        {!focusMode && <aside className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
           <h2 className="mb-3 font-bold text-[var(--ink)]">Your articles</h2>
           {articles.length === 0 ? (
             <p className="text-sm leading-6 text-[var(--muted)]">No drafts yet. Create an article to get started.</p>
@@ -505,53 +833,62 @@ export default function ArticleAdmin() {
               ))}
             </ul>
           )}
-        </aside>
+        </aside>}
 
-        <section className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+        <section className={`min-w-0 rounded-xl border border-[var(--line)] bg-[var(--surface)] ${focusMode ? 'border-0 p-0' : 'p-4 sm:p-6'}`}>
+          <div className={`${focusMode ? 'sticky top-0 z-30 mb-3 bg-[var(--surface)] py-2' : 'mb-5 border-b border-[var(--line)] pb-4'} flex flex-wrap items-center justify-between gap-3`}>
             <div className="text-sm text-[var(--muted)]">
-              {articleId ? `Status: ${scheduledAt ? 'scheduled' : status}` : 'Unsaved article'}
+              {focusMode ? 'Focus mode' : articleId ? `Status: ${scheduledAt ? 'scheduled' : status}` : 'Unsaved article'}
               {scheduledAt && <span className="ml-2">· {toScheduleLabel(scheduledAt)} IST</span>}
-              {articleId && status === 'published' && form.slug && (
+              {!focusMode && articleId && status === 'published' && form.slug && (
                 <a className="ml-3 text-[var(--brand-red)] underline" href={`/${form.slug}`} target="_blank" rel="noreferrer">View page</a>
               )}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setPreview((value) => !value)} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-semibold">
-                {preview ? 'Edit' : 'Preview'}
+              <button type="button" onClick={() => setFocusMode((value) => !value)} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-semibold">
+                {focusMode ? 'Exit focus' : 'Focus mode'}
               </button>
-              {articleId && status === 'draft' && (
+              {!focusMode && <button type="button" onClick={() => setMobilePreview((value) => !value)} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-semibold">
+                {mobilePreview ? 'Desktop width' : 'Phone preview'}
+              </button>}
+              {!focusMode && <button type="button" onClick={() => setSeoDrawerOpen(true)} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-semibold">
+                Article settings
+              </button>}
+              {!focusMode && <button type="button" onClick={() => setPreview((value) => !value)} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm font-semibold">
+                {preview ? 'Edit' : 'Preview'}
+              </button>}
+              {!focusMode && articleId && status === 'draft' && (
                 <button type="button" onClick={handleDelete} disabled={busy} className="rounded-md border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 disabled:opacity-50">
                   Delete draft
                 </button>
               )}
-              {status === 'draft' && (
+              {!focusMode && status === 'draft' && (
                 <button type="button" onClick={handleSave} disabled={busy} className="rounded-md border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-50">
                   {busy ? 'Saving...' : 'Save draft'}
                 </button>
               )}
-              {status === 'draft' && scheduledAt && (
+              {!focusMode && status === 'draft' && scheduledAt && (
                 <button type="button" onClick={handleCancelSchedule} disabled={busy} className="rounded-md border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-50">
                   Cancel schedule
                 </button>
               )}
-              {status === 'draft' && (
+              {!focusMode && status === 'draft' && (
                 <button type="button" onClick={handleSchedule} disabled={busy} className="rounded-md border border-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-[var(--brand-red)] disabled:opacity-50">
                   {busy ? 'Working...' : scheduledAt ? 'Update schedule' : 'Schedule publish'}
                 </button>
               )}
-              <button type="button" onClick={handlePublish} disabled={busy} className="rounded-md bg-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+              {!focusMode && <button type="button" onClick={handlePublish} disabled={busy || checkingLinks} className="rounded-md bg-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                 {busy ? 'Working...' : status === 'published' ? 'Save & rebuild' : 'Publish'}
-              </button>
+              </button>}
             </div>
           </div>
 
-          {message && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
-          {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+          {!focusMode && message && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
+          {!focusMode && error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
-          <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
-            <div className="min-w-0 space-y-4">
-              <label className="block">
+          <div className="grid gap-5">
+            <div className={`min-w-0 space-y-4 ${mobilePreview ? 'mx-auto w-full max-w-[390px]' : 'w-full'}`}>
+              {!focusMode && <label className="block">
                 <span className="mb-1 block text-sm font-semibold">Article title (H1)</span>
                 <input value={form.title} onChange={(event) => {
                   const title = event.target.value
@@ -562,19 +899,39 @@ export default function ArticleAdmin() {
                     slug: !current.slug || current.slug === previousAutoSlug ? slugify(title) : current.slug,
                   }))
                 }} className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-lg text-[var(--ink)]" />
-              </label>
+              </label>}
 
-              <label className="block">
+              {!focusMode && <label className="block">
                 <span className="mb-1 block text-sm font-semibold">Page URL</span>
                 <div className="flex items-center rounded-lg border border-[var(--line)] bg-[var(--surface)]">
                   <span className="pl-3 text-sm text-[var(--muted)]">hellomacha.com/</span>
                   <input value={form.slug} onChange={(event) => updateField('slug', slugify(event.target.value))} className="min-w-0 flex-1 rounded-r-lg bg-transparent px-2 py-2 text-[var(--ink)]" />
                 </div>
-              </label>
+              </label>}
 
+              <input
+                ref={editorImageInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => {
+                  void handleEditorImageUpload(event.target.files?.[0])
+                  event.target.value = ''
+                }}
+              />
+              <input
+                ref={featuredImageInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => {
+                  void handleFeaturedImageUpload(event.target.files?.[0])
+                  event.target.value = ''
+                }}
+              />
               <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)]">
                 {!preview && (
-                  <div className="flex flex-wrap gap-1 border-b border-[var(--line)] p-2">
+                  <div className="sticky top-0 z-20 flex flex-wrap gap-1 border-b border-[var(--line)] bg-[var(--surface)] p-2">
                     <button type="button" onClick={() => editor?.chain().focus().toggleBold().run()} className="rounded px-2 py-1 text-sm font-bold hover:bg-gray-100">B</button>
                     <button type="button" onClick={() => editor?.chain().focus().toggleItalic().run()} className="rounded px-2 py-1 text-sm italic hover:bg-gray-100">I</button>
                     <button type="button" onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">H2</button>
@@ -583,15 +940,37 @@ export default function ArticleAdmin() {
                     <button type="button" onClick={() => editor?.chain().focus().toggleOrderedList().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Numbered</button>
                     <button type="button" onClick={addLink} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Link</button>
                     <button type="button" onClick={addImage} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Image</button>
+                    <button type="button" onClick={insertTable} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Insert table</button>
+                    <button type="button" onClick={() => editor?.chain().focus().addRowAfter().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">+ Row</button>
+                    <button type="button" onClick={() => editor?.chain().focus().deleteRow().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">− Row</button>
+                    <button type="button" onClick={() => editor?.chain().focus().addColumnAfter().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">+ Column</button>
+                    <button type="button" onClick={() => editor?.chain().focus().deleteColumn().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">− Column</button>
+                    <button type="button" onClick={() => editor?.chain().focus().undo().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Undo</button>
+                    <button type="button" onClick={() => editor?.chain().focus().redo().run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Redo</button>
                   </div>
                 )}
                 {preview && <h2 className="px-5 pt-5 text-2xl font-bold text-[var(--ink)]">{form.title || 'Article preview'}</h2>}
+                {editor && !preview && (
+                  <BubbleMenu editor={editor}>
+                    <div className="flex gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-1 shadow-lg">
+                      <button type="button" onClick={addLink} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Link</button>
+                      <button type="button" onClick={() => editor.chain().focus().toggleBold().run()} className="rounded px-2 py-1 text-sm font-bold hover:bg-gray-100">Bold</button>
+                      <button type="button" onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} className="rounded px-2 py-1 text-sm hover:bg-gray-100">Heading</button>
+                    </div>
+                  </BubbleMenu>
+                )}
                 <EditorContent editor={editor} />
-                <div className="border-t border-[var(--line)] px-4 py-2 text-right text-xs text-[var(--muted)]">{wordCount} words · aim for at least 500 before publishing</div>
+                {!focusMode && <div className="border-t border-[var(--line)] px-4 py-2 text-right text-xs text-[var(--muted)]">{wordCount} words · aim for at least 500 before publishing</div>}
               </div>
             </div>
 
-            <aside className="space-y-4">
+            {!focusMode && seoDrawerOpen && <>
+              <button type="button" aria-label="Close article settings" onClick={() => setSeoDrawerOpen(false)} className="fixed inset-0 z-30 cursor-default bg-black/30" />
+              <aside className="fixed inset-y-0 right-0 z-40 w-[min(92vw,440px)] space-y-4 overflow-y-auto border-l border-[var(--line)] bg-[var(--surface)] p-5 shadow-2xl">
+              <div className="mb-4 flex items-center justify-between border-b border-[var(--line)] pb-3">
+                <h2 className="text-lg font-bold">Article settings</h2>
+                <button type="button" onClick={() => setSeoDrawerOpen(false)} className="rounded border border-[var(--line)] px-3 py-1 text-sm">Close</button>
+              </div>
               <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
                 <h2 className="mb-3 font-bold">Search preview</h2>
                 <p className="truncate text-lg text-[var(--brand-red)]">{form.seoTitle || form.title || 'SEO title'}</p>
@@ -650,17 +1029,91 @@ export default function ArticleAdmin() {
 
               <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
                 <span className="mb-2 block font-bold">Featured image URL</span>
+                <button type="button" onClick={() => featuredImageInputRef.current?.click()} disabled={uploadingImage} className="mb-3 rounded border border-[var(--line)] px-3 py-2 text-sm font-semibold disabled:opacity-50">
+                  {uploadingImage ? 'Optimizing and uploading...' : 'Upload featured image'}
+                </button>
                 <input value={form.thumbnailUrl} onChange={(event) => updateField('thumbnailUrl', event.target.value)} placeholder="https://" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
                 <span className="mb-2 mt-3 block text-sm font-semibold">Image description (alt text)</span>
                 <input value={form.thumbnailAlt} onChange={(event) => updateField('thumbnailAlt', event.target.value)} className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
                 <span className="mb-2 mt-3 block text-sm font-semibold">Image credit (optional)</span>
                 <input value={form.thumbnailCredit} onChange={(event) => updateField('thumbnailCredit', event.target.value)} maxLength={200} placeholder="Photographer or source, if known" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
+                {form.thumbnailUrl && <p className="mt-2 text-xs text-[var(--muted)]">{form.thumbnailWidth} × {form.thumbnailHeight}px</p>}
               </label>
 
-              <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
-                <span className="mb-2 block font-bold">Author</span>
-                <input value={form.author} onChange={(event) => updateField('author', event.target.value)} className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
+              <div className="space-y-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <h3 className="font-bold">Byline & review</h3>
+                <label className="block text-sm font-semibold">Author name<input value={form.author} onChange={(event) => updateField('author', event.target.value)} className="mt-1 w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 font-normal text-[var(--ink)]" /></label>
+                <label className="block text-sm font-semibold">Author credentials / experience<input value={form.authorCredentials} onChange={(event) => updateField('authorCredentials', event.target.value)} className="mt-1 w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 font-normal text-[var(--ink)]" /></label>
+                <label className="block text-sm font-semibold">Reviewer name (optional)<input value={form.reviewer} onChange={(event) => updateField('reviewer', event.target.value)} className="mt-1 w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 font-normal text-[var(--ink)]" /></label>
+                <label className="block text-sm font-semibold">Reviewer credentials<input value={form.reviewerCredentials} onChange={(event) => updateField('reviewerCredentials', event.target.value)} className="mt-1 w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 font-normal text-[var(--ink)]" /></label>
+                <label className="block text-sm font-semibold">Last updated date<input type="date" value={form.lastUpdatedDate} onChange={(event) => updateField('lastUpdatedDate', event.target.value)} className="mt-1 w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 font-normal text-[var(--ink)]" /></label>
+              </div>
+
+              <label className="flex items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm font-semibold">
+                <input type="checkbox" checked={form.affiliateDisclosure} onChange={(event) => updateField('affiliateDisclosure', event.target.checked)} />
+                Add affiliate disclosure automatically
               </label>
+
+              <div className="space-y-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold">Sources</h3>
+                  <button type="button" onClick={() => updateField('sources', [...form.sources, { name: '', url: '' }])} className="rounded border border-[var(--line)] px-2 py-1 text-xs font-semibold">Add source</button>
+                </div>
+                {form.sources.map((source, index) => (
+                  <div key={`source-${index}`} className="space-y-2 rounded border border-[var(--line)] p-2">
+                    <input aria-label="Source name" value={source.name} onChange={(event) => updateField('sources', form.sources.map((item, itemIndex) => itemIndex === index ? { ...item, name: event.target.value } : item))} placeholder="Source name" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-sm" />
+                    <input aria-label="Source URL" value={source.url} onChange={(event) => updateField('sources', form.sources.map((item, itemIndex) => itemIndex === index ? { ...item, url: event.target.value } : item))} placeholder="https://" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-sm" />
+                    <button type="button" onClick={() => updateField('sources', form.sources.filter((_, itemIndex) => itemIndex !== index))} className="text-xs text-red-700">Remove source</button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold">FAQs</h3>
+                  <button type="button" onClick={() => updateField('faqs', [...form.faqs, { question: '', answer: '' }])} className="rounded border border-[var(--line)] px-2 py-1 text-xs font-semibold">Add FAQ</button>
+                </div>
+                {form.faqs.map((faq, index) => (
+                  <div key={`faq-${index}`} className="space-y-2 rounded border border-[var(--line)] p-2">
+                    <input aria-label="FAQ question" value={faq.question} onChange={(event) => updateField('faqs', form.faqs.map((item, itemIndex) => itemIndex === index ? { ...item, question: event.target.value } : item))} placeholder="Question" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-sm" />
+                    <textarea aria-label="FAQ answer" value={faq.answer} onChange={(event) => updateField('faqs', form.faqs.map((item, itemIndex) => itemIndex === index ? { ...item, answer: event.target.value } : item))} placeholder="Answer" rows={3} className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-sm" />
+                    <button type="button" onClick={() => updateField('faqs', form.faqs.filter((_, itemIndex) => itemIndex !== index))} className="text-xs text-red-700">Remove FAQ</button>
+                  </div>
+                ))}
+              </div>
+
+              <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <span className="mb-2 block font-bold">Canonical URL (optional)</span>
+                <input value={form.canonicalUrl} onChange={(event) => updateField('canonicalUrl', event.target.value)} placeholder="https://hellomacha.com/article" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
+              </label>
+              <label className="flex items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm font-semibold">
+                <input type="checkbox" checked={form.noindex} onChange={(event) => updateField('noindex', event.target.checked)} />
+                Exclude this article from search indexing
+              </label>
+
+              <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <h3 className="mb-2 font-bold">Internal link suggestions</h3>
+                <p className="mb-2 text-xs text-[var(--muted)]">Select text in the editor, then choose a destination.</p>
+                <div className="space-y-1">
+                  {articles.filter((article) => article.id !== articleId && article.status === 'published').slice(0, 8).map((article) => (
+                    <button key={article.id} type="button" onClick={() => editor?.chain().focus().setLink({ href: `/${article.slug}` }).run()} className="block w-full truncate text-left text-sm text-[var(--brand-red)] underline">{article.title}</button>
+                  ))}
+                </div>
+              </div>
+
+              {articleId && <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <h3 className="mb-2 font-bold">Revision history</h3>
+                {revisionHistory.length === 0 ? <p className="text-sm text-[var(--muted)]">No saved revisions yet.</p> : (
+                  <ul className="space-y-2">
+                    {revisionHistory.map((revision) => (
+                      <li key={revision.id} className="flex items-center justify-between gap-2 text-sm">
+                        <time dateTime={revision.createdAt}>{new Date(revision.createdAt).toLocaleString()}</time>
+                        <button type="button" disabled={busy} onClick={() => void restoreRevision(revision.id)} className="rounded border border-[var(--line)] px-2 py-1 text-xs">Restore</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>}
 
               <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--muted)]">
                 <p className="font-bold text-[var(--ink)]">SEO checklist</p>
@@ -669,7 +1122,23 @@ export default function ArticleAdmin() {
                 <p>{wordCount >= 500 ? '✓' : '○'} Article body has at least 500 words</p>
                 <p>{keywordInTitle ? '✓' : '○'} Focus keyword appears in title</p>
               </div>
-            </aside>
+
+              <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <h3 className="mb-2 font-bold">Publish checklist</h3>
+                <ul className="space-y-1 text-sm text-[var(--muted)]">
+                  <li>{form.title.trim().length >= 20 && form.title.trim().length <= 120 ? '✓' : '○'} Title is 20–120 characters</li>
+                  <li>{form.author.trim() && form.authorCredentials.trim() ? '✓' : '○'} Author and credentials are present</li>
+                  <li>{!form.thumbnailUrl || form.thumbnailAlt.trim() ? '✓' : '○'} Featured image has alt text</li>
+                  <li>{!articles.some((article) => article.slug === (form.slug || slugify(form.title)) && article.id !== articleId) ? '✓' : '○'} URL is unique</li>
+                  {checklistErrors.map((problem) => <li key={problem} className="text-red-700">{problem}</li>)}
+                </ul>
+                <button type="button" onClick={() => void checkPublishChecklist()} disabled={checkingLinks} className="mt-3 rounded border border-[var(--line)] px-3 py-2 text-xs font-semibold disabled:opacity-50">
+                  {checkingLinks ? 'Checking links...' : 'Check before publishing'}
+                </button>
+              </div>
+
+              </aside>
+            </>}
           </div>
         </section>
       </div>
