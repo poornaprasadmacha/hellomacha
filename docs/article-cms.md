@@ -36,7 +36,14 @@ The admin API fails closed until Access issuer, audience, and authorized email a
 
 Open `/admin` after signing in through Cloudflare Access. The editor supports formatted text, headings, lists, links, tables, and uploaded images. Drafts autosave in D1 and locally in the browser. The settings drawer contains SEO fields, author and reviewer credentials, sources, FAQs, canonical/noindex controls, and image metadata. Table of contents and FAQ structured data are generated for article pages.
 
-Publishing or scheduling requires at least 500 words. Choose a future date and time in IST to schedule an article; the GitHub Actions workflow checks every five minutes, marks due articles as published, and starts a Pages rebuild. Published articles appear when that deployment completes. Schedules can be changed or cancelled while the article remains a draft. Use a unique lowercase, hyphen-separated slug. A slug that conflicts with an existing MDX article, standalone page, or app route causes the build to fail rather than replacing that page.
+### Publish an article to the live site
+
+1. Deploy this Article Studio branch to the production Pages project (normally by merging it into the configured production branch). Apply the D1 migration and create the R2 bucket before that deployment.
+2. In Cloudflare Pages, create a **Deploy hook** for the production branch and set its URL as the `PAGES_DEPLOY_HOOK_URL` secret in the Pages production environment. Also complete the Cloudflare Access and environment-variable setup above. Publishing returns an error if the deploy hook is missing or is not a Pages hook.
+3. In `/admin`, finish the publish checklist and click **Publish**. The API validates the article, marks it published in D1, then calls the deploy hook. This starts a production build; it does not change the already-built static site instantly.
+4. Check the Cloudflare Pages deployment log and wait for the deployment to succeed. The article URL and homepage listing are live after that build completes. If the hook request fails, publishing reports an error; retry **Publish** to start the build again.
+
+Publishing or scheduling requires at least 500 words. Choose a future date and time in IST to schedule an article; the GitHub Actions workflow checks every five minutes, marks due articles as published, and starts a Pages rebuild. Scheduled articles likewise appear after that deployment completes. Schedules can be changed or cancelled while the article remains a draft. Use a unique lowercase, hyphen-separated slug. A slug that conflicts with an existing MDX article, standalone page, or app route causes the build to fail rather than replacing that page.
 
 ## Local checks
 
