@@ -13,6 +13,12 @@ import ShareButtons from '@/components/ShareButtons'
 import CmsArticleBody from '@/components/CmsArticleBody'
 import { getCmsArticles, getCmsArticleSlugs } from '../../lib/cms-content'
 import type { RichTextNode } from '../../functions/_shared/cms'
+import {
+  formatArticleAuthor,
+  formatArticleDate,
+  getArticleSection,
+  getArticleTopicLinks,
+} from '../../lib/article-classification'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -28,8 +34,11 @@ type ContentData = {
   updated?: string
   lastUpdated?: string
   author?: string
+  category?: string
+  tags?: string[]
   thumbnail?: string
   thumbnailAlt?: string
+  thumbnailCredit?: string
   seoKeywords?: string[]
   geoRegion?: string
   geoPlacename?: string
@@ -48,7 +57,7 @@ type ContentItem = {
 const relatedArticleGroups = [
   [
     'new-epf-rules-2026',
-    'PM-Shram-Yogi-Maandhan-Yojana',
+    'pm-shram-yogi-maandhan-yojana',
     'personal-finance-tips',
     'financial-freedom-low-salary',
     'build-wealth-7-proven-money-laws',
@@ -87,8 +96,8 @@ const relatedArticleGroups = [
     'personal-finance-tips',
   ],
   [
-    'file-itr-self-own',
-    'PM-Shram-Yogi-Maandhan-Yojana',
+    'how-to-file-itr-online-india',
+    'pm-shram-yogi-maandhan-yojana',
     'upi-charges-2026',
     'personal-finance-tips',
   ],
@@ -121,7 +130,14 @@ function authorSlug(author?: string) {
   const normalized = (author || '').toLowerCase()
   if (normalized.includes('poorna')) return 'poorna-prasad'
   if (normalized.includes('chaitanya')) return 'chaitanya'
-  return 'sivarama-krishna'
+  if (
+    normalized === 'srkmacha' ||
+    normalized.includes('sivarama') ||
+    normalized.includes('macha venkata')
+  ) {
+    return 'sivarama-krishna'
+  }
+  return ''
 }
 
 function slugifyHeading(value: string) {
@@ -168,6 +184,39 @@ function getReactText(children: ReactNode): string {
     return getReactText(element.props?.children)
   }
   return ''
+}
+
+type MdxNode = {
+  type: string
+  name?: string | null
+  children?: MdxNode[]
+}
+
+const mdxInlineElements = new Set([
+  'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'button', 'label',
+  'strong', 'em', 'b', 'i', 'small', 'sup', 'sub', 'code', 'figcaption',
+])
+
+function flattenMdxParagraphWrappers() {
+  return (tree: MdxNode) => {
+    const visit = (node: MdxNode) => {
+      if (node.type === 'mdxJsxFlowElement' && node.name && mdxInlineElements.has(node.name)) {
+        node.children = (node.children ?? []).flatMap((child) =>
+          child.type === 'paragraph' ? child.children ?? [] : [child],
+        )
+      }
+
+      node.children?.forEach(visit)
+    }
+
+    visit(tree)
+  }
+}
+
+const mdxRenderOptions = {
+  mdxOptions: {
+    remarkPlugins: [flattenMdxParagraphWrappers],
+  },
 }
 
 const articleMdxComponents = {
@@ -284,8 +333,11 @@ function getContent(slug: string): ContentItem | null {
         date: cmsArticle.publishedAt || cmsArticle.createdAt,
         updatedDate: cmsArticle.updatedAt,
         author: cmsArticle.author,
+        category: cmsArticle.category,
+        tags: cmsArticle.tags,
         thumbnail: cmsArticle.thumbnailUrl || undefined,
         thumbnailAlt: cmsArticle.thumbnailAlt,
+        thumbnailCredit: cmsArticle.thumbnailCredit,
       },
       content: '',
       cmsBody: cmsArticle.body,
@@ -326,21 +378,7 @@ function getRelatedArticles(slug: string) {
 ------------------------------------------------------- */
 
 function formatDisplayDate(dateStr?: string): string {
-  if (!dateStr) {
-    return ''
-  }
-
-  const dateObj = new Date(dateStr)
-
-  if (Number.isNaN(dateObj.getTime())) {
-    return dateStr
-  }
-
-  return dateObj.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  return formatArticleDate(dateStr)
 }
 
 /* -------------------------------------------------------
@@ -368,7 +406,13 @@ export async function generateMetadata({
 
   const { type, data } = item
   const articleSeo = type === 'article' ? articleSeoMetadata[slug] : undefined
-  const metadataAuthorName = data.author || 'Macha Venkata Sivarama Krishna'
+  const rawMetadataAuthorName = data.author?.trim()
+  const metadataAuthorName = rawMetadataAuthorName
+    ? formatArticleAuthor(rawMetadataAuthorName)
+    : 'HelloMacha Editorial Team'
+  const metadataAuthorSlug = rawMetadataAuthorName ? authorSlug(rawMetadataAuthorName) : ''
+  const section = getArticleSection(slug, data.category)
+  const articleTags = [...new Set([...(data.tags || []), ...(data.seoKeywords || [])])].filter(Boolean)
   const canonicalUrl = `https://hellomacha.com/${slug}`
 
   const resolveImageUrl = (url?: string) => {
@@ -390,7 +434,16 @@ export async function generateMetadata({
       : articleSeo
         ? [articleSeo.primaryKeyword]
         : data.seoKeywords,
-    authors: [{ name: metadataAuthorName, url: `https://hellomacha.com/authors/${authorSlug(data.author)}` }],
+    ...(type === 'article'
+      ? {
+          authors: [{
+            name: metadataAuthorName,
+            ...(metadataAuthorSlug
+              ? { url: `https://hellomacha.com/authors/${metadataAuthorSlug}` }
+              : {}),
+          }],
+        }
+      : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -404,6 +457,15 @@ export async function generateMetadata({
       ...(type === 'article' && data.date
         ? {
             publishedTime: data.date,
+          }
+        : {}),
+      ...(type === 'article'
+        ? {
+            section,
+            tags: articleTags,
+            ...(data.updatedDate || data.updated || data.lastUpdated
+              ? { modifiedTime: data.updatedDate || data.updated || data.lastUpdated }
+              : {}),
           }
         : {}),
     },
@@ -455,6 +517,8 @@ export default async function DynamicSlugPage({
   const articleSeo = type === 'article' ? articleSeoMetadata[slug] : undefined
   const relatedArticles =
     type === 'article' ? getRelatedArticles(slug) : []
+  const articleSection = getArticleSection(slug, data.category)
+  const articleTopics = getArticleTopicLinks(slug, data.category)
 
   const resolveImageUrl = (url?: string) => {
     if (!url) return 'https://hellomacha.com/og-image.png'
@@ -482,13 +546,8 @@ export default async function DynamicSlugPage({
   ------------------------------------------------------- */
 
   const rawAuthorName = data.author?.trim()
-  const normalizedAuthorName = rawAuthorName?.toLowerCase()
-  const authorName =
-    normalizedAuthorName === 'sivarama krishna' ||
-    normalizedAuthorName === 'sivarama krishna macha' ||
-    normalizedAuthorName === 'macha venkata sivarama krishna'
-      ? 'Macha Venkata Sivarama Krishna'
-      : rawAuthorName || 'Macha Venkata Sivarama Krishna'
+  const authorName = formatArticleAuthor(rawAuthorName)
+  const profileSlug = rawAuthorName ? authorSlug(rawAuthorName) : ''
 
   /* -------------------------------------------------------
      DATE
@@ -498,6 +557,9 @@ export default async function DynamicSlugPage({
     data.updatedDate ||
     data.updated ||
     data.lastUpdated
+  const formattedPublishedDate = formatDisplayDate(data.date)
+  const formattedUpdatedDate = formatDisplayDate(rawUpdatedDate)
+  const articleCategory = data.category?.trim() || articleSection
 
   /* -------------------------------------------------------
      CANONICAL URL
@@ -524,10 +586,17 @@ export default async function DynamicSlugPage({
           datePublished: data.date,
           dateModified:
             rawUpdatedDate || data.date,
-          author: {
-            '@type': 'Person',
-            name: authorName,
-          },
+          articleSection,
+          author: rawAuthorName
+            ? {
+                '@type': 'Person',
+                name: authorName,
+              }
+            : {
+                '@type': 'Organization',
+                name: 'HelloMacha Editorial Team',
+                url: 'https://hellomacha.com/editorial-policy',
+              },
           publisher: {
             '@type': 'Organization',
             name: 'HelloMacha',
@@ -600,65 +669,41 @@ export default async function DynamicSlugPage({
           }}
         />
 
-        {/* Article Header */}
-        <header className="mb-8">
-
-          <h1 className="article-title mb-5 font-extrabold text-[var(--ink)]">
+        <header className="mb-7">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">
+            {articleCategory}
+          </p>
+          <h1 className="article-title mb-4 font-extrabold text-[var(--ink)]">
             {data.title}
           </h1>
 
-          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
-            <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--muted)]">
-              Written by
-            </span>
-            <Link href={`/authors/${authorSlug(data.author)}`} className="hover:text-[var(--brand-red)] hover:underline">
-              {authorName}
-            </Link>
-          </div>
-
-          <div className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
-            {data.date && (
-              <span className="flex items-center gap-1">
-                <span className="text-[var(--line)]">|</span>
-                <span>Published {formatDisplayDate(data.date)}</span>
-              </span>
-            )}
-
-            {rawUpdatedDate && rawUpdatedDate !== data.date && (
-              <span className="flex items-center gap-1">
-                <span className="text-[var(--line)]">|</span>
-                <span>Updated {formatDisplayDate(rawUpdatedDate)}</span>
-              </span>
-            )}
-
-            <span className="flex items-center gap-1">
-              <span className="text-[var(--line)]">|</span>
-              <span>{readingTime} min read</span>
-            </span>
-
-            <span className="flex items-center gap-1">
-              <span className="text-[var(--line)]">|</span>
-              <Link href="/editorial-policy" className="hover:text-[var(--brand-red)] hover:underline">
-                Editorial standards
+          <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
+            <span className="font-semibold text-[var(--ink)]">By </span>
+            {profileSlug ? (
+              <Link href={`/authors/${profileSlug}`} className="font-semibold text-[var(--ink)] hover:text-[var(--brand-red)] hover:underline">
+                {authorName}
               </Link>
-            </span>
+            ) : (
+              <span className="font-semibold text-[var(--ink)]">{authorName}</span>
+            )}
+            {formattedPublishedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time dateTime={data.date}>Published {formattedPublishedDate}</time>
+              </>
+            )}
+            {formattedUpdatedDate && formattedUpdatedDate !== formattedPublishedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time dateTime={rawUpdatedDate}>Updated {formattedUpdatedDate}</time>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
+            <span>{readingTime} min read</span>
           </div>
 
-          <aside className="mb-6 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
-            Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
-            <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
-              Read our editorial policy.
-            </Link>
-          </aside>
-
-          {/* Share Buttons */}
-          <div className="mb-6">
-            <ShareButtons title={data.title} />
-          </div>
-
-          {/* Featured Image */}
           {data.thumbnail && (
-            <div className="mb-8 w-full overflow-hidden">
+            <figure className="mb-5">
               <img
                 src={data.thumbnail}
                 alt={data.thumbnailAlt || data.title}
@@ -669,10 +714,30 @@ export default async function DynamicSlugPage({
                 height={630}
                 className="block h-auto w-full"
               />
-            </div>
+              {data.thumbnailCredit?.trim() && (
+                <figcaption className="mt-2 text-xs text-[var(--muted)]">
+                  Photo credit: {data.thumbnailCredit}
+                </figcaption>
+              )}
+            </figure>
           )}
 
+          <ShareButtons title={data.title} slug={slug} />
         </header>
+
+        {data.description?.trim() && (
+          <aside className="mb-6 border-l-4 border-[var(--brand-red)] bg-[var(--surface-hover)] px-5 py-4" aria-label="Article summary">
+            <h2 className="font-serif text-xl font-bold text-[var(--ink)]">Summary</h2>
+            <p className="mt-2 text-base leading-7 text-[var(--muted)]">{data.description}</p>
+          </aside>
+        )}
+
+        <aside className="mb-7 border-y border-[var(--line)] py-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
+          Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
+          <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
+            Read our editorial policy.
+          </Link>
+        </aside>
 
         {tableOfContents.length > 0 && (
           <nav className="mb-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5" aria-label="Table of contents">
@@ -694,7 +759,7 @@ export default async function DynamicSlugPage({
 
         {/* Article Content */}
         <div className="article-content prose prose-lg max-w-none text-[var(--article-text)]">
-          {cmsBody ? <CmsArticleBody document={cmsBody} /> : <MDXRemote source={content} components={articleMdxComponents} />}
+          {cmsBody ? <CmsArticleBody document={cmsBody} /> : <MDXRemote source={content} components={articleMdxComponents} options={mdxRenderOptions} />}
         </div>
 
         {data.sources && data.sources.length > 0 && (
@@ -711,6 +776,40 @@ export default async function DynamicSlugPage({
             </ul>
           </section>
         )}
+
+        <section className="mt-10 border-y border-[var(--line)] py-6" aria-label="About the author">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">About the author</p>
+          <h2 className="mt-2 font-serif text-2xl font-bold text-[var(--ink)]">{authorName}</h2>
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+            {rawAuthorName
+              ? 'Read more about the author and their work at HelloMacha.'
+              : 'This guide is published by the HelloMacha editorial team. Read our editorial standards and correction policy.'}
+          </p>
+          <Link
+            href={profileSlug ? `/authors/${profileSlug}` : '/editorial-policy'}
+            className="mt-3 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline"
+          >
+            {profileSlug ? 'View author profile' : 'Our editorial standards'}
+          </Link>
+        </section>
+
+        <nav className="mt-8 border-b border-[var(--line)] pb-7" aria-label="Related topics">
+          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">
+            Read more on {articleCategory.toLowerCase()} and related topics
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {articleTopics.map((topic) => (
+              <li key={topic.href}>
+                <Link
+                  href={topic.href}
+                  className="inline-flex border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--brand-red)] hover:border-[var(--brand-red)]"
+                >
+                  {topic.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {relatedArticles.length > 0 && (
           <nav className="mt-10 border-t border-[var(--line)] pt-6" aria-label="Related guides">
@@ -752,7 +851,7 @@ export default async function DynamicSlugPage({
       />
 
       <div className="article-content prose prose-lg prose-stone max-w-none text-[var(--article-text)]">
-        <MDXRemote source={content} />
+        <MDXRemote source={content} options={mdxRenderOptions} />
       </div>
 
     </main>

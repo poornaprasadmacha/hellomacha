@@ -21,18 +21,18 @@
   --brand-red: #a52e28;
   --brand-red-dark: #84251f;
   --paper: #ffffff;
-  --page: #f8f9f7;
+  --page: #ffffff;
   --surface: #ffffff;
   --surface-hover: #f1f4f1;
-  --ink: #202923;
-  --muted: #5d6961;
-  --line: #dfe5e0;
+  --ink: #1a1a1a;
+  --muted: #595959;
+  --line: #e5e5e5;
   --olive-deep: #53644b;
-  --article-text: #303a33;
+  --article-text: #1a1a1a;
   --selection: rgba(165, 46, 40, 0.16);
   --shadow-soft: none;
   --font-sans: var(--font-inter), 'Segoe UI', Tahoma, sans-serif;
-  --font-heading: var(--font-inter), 'Segoe UI', Tahoma, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
 }
 
 html[data-theme='dark'] {
@@ -134,11 +134,12 @@ img {
 }
 
 .article-content {
-  max-width: 70ch;
+  max-width: 680px;
   margin-inline: auto;
   color: var(--article-text);
-  font-size: clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem);
-  line-height: 1.78;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -156,7 +157,7 @@ img {
 .article-content ol,
 .article-content ul {
   font-size: inherit;
-  line-height: 1.78;
+  line-height: 1.65;
 }
 
 .article-content p {
@@ -353,8 +354,8 @@ html[data-theme='dark'] .prose th {
 
 @media (max-width: 640px) {
   .article-content {
-    font-size: 1.0625rem;
-    line-height: 1.76;
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
   .article-content p {
@@ -368,6 +369,49 @@ html[data-theme='dark'] .prose th {
   .article-content h5,
   .article-content h6 {
     margin-top: 2rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+  }
+
+  header[role='banner'],
+  footer,
+  .article-actions,
+  nav[aria-label='Breadcrumb'] {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  article {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .article-content {
+    max-width: 680px;
+    color: #1a1a1a !important;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12pt;
+  }
+
+  img,
+  figure,
+  table {
+    break-inside: avoid;
   }
 }
 

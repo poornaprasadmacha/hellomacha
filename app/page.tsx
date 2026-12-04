@@ -4,7 +4,7 @@ import matter from 'gray-matter'
 import type { Metadata } from 'next'
 import ArticleClient from './ArticleClient'
 import Link from 'next/link'
-import { FiShield, FiBookOpen, FiUsers, FiSearch } from 'react-icons/fi'
+import { FiShield, FiBookOpen, FiUsers } from 'react-icons/fi'
 import { getCmsArticles } from '../lib/cms-content'
 
 export const dynamic = 'force-static'
@@ -41,8 +41,10 @@ export interface ArticleMeta {
   slug: string
   title: string
   thumbnail: string
-  date: string
+  date?: string
   description: string
+  author?: string
+  category?: string
   readingTime?: number
 }
 
@@ -69,8 +71,10 @@ function getArticles(): ArticleMeta[] {
         slug,
         title: data.title || 'Untitled Article',
         thumbnail: data.thumbnail || '/icon.png',
-        date: data.date || 'No Date',
+        date: typeof data.date === 'string' ? data.date : undefined,
         description: data.description || '',
+        author: typeof data.author === 'string' ? data.author : undefined,
+        category: typeof data.category === 'string' ? data.category : undefined,
         readingTime,
       }
     })
@@ -79,19 +83,22 @@ function getArticles(): ArticleMeta[] {
     slug: article.slug,
     title: article.title,
     thumbnail: article.thumbnailUrl || '/icon.png',
-    date: article.publishedAt || article.updatedAt,
+    date: article.publishedAt || undefined,
     description: article.excerpt,
+    author: article.author,
+    category: article.category,
     readingTime: Math.max(1, Math.ceil(article.wordCount / 225)),
   }))
 
-  return [...articles, ...cmsArticles].sort((a, b) =>
-    new Date(a.date) < new Date(b.date) ? 1 : -1
-  )
+  return [...articles, ...cmsArticles].sort((a, b) => {
+    const dateA = a.date ? Date.parse(a.date) : 0
+    const dateB = b.date ? Date.parse(b.date) : 0
+    return (Number.isFinite(dateB) ? dateB : 0) - (Number.isFinite(dateA) ? dateA : 0)
+  })
 }
 
 export default function HomePage() {
-  // This now runs securely at build-time, safely extracting your articles
-  const articles = getArticles().slice(0, 12)
+  const articles = getArticles()
 
   return (
     <div className="pb-16">

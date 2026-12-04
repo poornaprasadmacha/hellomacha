@@ -95,7 +95,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     description: 'Calculate an emergency fund target from essential costs, income stability and dependants. Use these steps to set a personal goal.',
     primaryKeyword: 'emergency fund',
   },
-  'file-itr-self-own': {
+  'how-to-file-itr-online-india': {
     title: 'File ITR online in India: step-by-step guide | HelloMacha',
     description: 'Learn how to file ITR online in India, prepare documents and check your return before submission. Follow the steps for your case.',
     primaryKeyword: 'file ITR online in India',
@@ -155,7 +155,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     description: 'Put personal finance tips into practice with a 90-day plan for budgeting, debt and savings. Choose a first step you can sustain.',
     primaryKeyword: 'personal finance tips',
   },
-  'PM-Shram-Yogi-Maandhan-Yojana': {
+  'pm-shram-yogi-maandhan-yojana': {
     title: 'PM Shram Yogi Maandhan Yojana: eligibility | HelloMacha',
     description: 'Check PM Shram Yogi Maandhan Yojana eligibility, contributions and enrolment steps. Verify current scheme details before applying.',
     primaryKeyword: 'PM Shram Yogi Maandhan Yojana',
@@ -172,7 +172,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
   },
   'slice-bank-review': {
     title: 'Slice Bank Review (2026): Account Features & Fees | HelloMacha',
-    description: 'Read a first-person Slice Bank account review covering the app experience, savings features, fees and safety checks. Confirm current terms before opening an account.',
+    description: 'Read a first-person Slice Bank review of the app, savings features, fees and safety checks. Confirm current terms before opening an account.',
     primaryKeyword: 'Slice Bank review',
   },
   'tide-bank': {

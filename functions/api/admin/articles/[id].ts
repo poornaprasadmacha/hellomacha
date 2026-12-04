@@ -46,7 +46,7 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
       `UPDATE cms_articles SET
         slug = ?, title = ?, seo_title = ?, seo_description = ?, focus_keyword = ?,
         excerpt = ?, body_json = ?, category = ?, tags_json = ?, thumbnail_url = ?,
-        thumbnail_alt = ?, author = ?, word_count = ?, updated_at = ?
+        thumbnail_alt = ?, thumbnail_credit = ?, author = ?, word_count = ?, updated_at = ?
       WHERE id = ?`
     ).bind(
       input.slug,
@@ -60,6 +60,7 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
       JSON.stringify(input.tags),
       input.thumbnailUrl || null,
       input.thumbnailAlt,
+      input.thumbnailCredit || null,
       input.author,
       getWordCount(input.body),
       now,

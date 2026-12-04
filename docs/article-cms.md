@@ -23,11 +23,11 @@ The `/admin` Article Studio stores drafts and published article data in Cloudfla
 7. In GitHub repository settings, add an Actions secret named `CMS_SCHEDULE_TOKEN` with the same value configured in the Pages production environment. The `Publish scheduled articles` workflow checks for due articles every five minutes. Keep `/api/cron/publish-scheduled` outside Cloudflare Access; it is protected by the bearer token. The workflow can also be run manually from the Actions tab.
 8. Set the Pages build command to `npm run build` and the output directory to `out`, so each deploy-hook build exports the latest CMS articles before generating the static site.
 
-The admin API fails closed until Access issuer, audience, and authorized email are configured. Never expose the deploy-hook URL in client code or commit it to the repository.
+The admin API fails closed until Access issuer, audience, and authorized email are configured. Never expose the deploy-hook URL in client code or commit it to the repository. Apply pending D1 migrations before deploying code that uses newly added CMS fields.
 
 ## Writing and publishing
 
-Open `/admin` after signing in through Cloudflare Access. The editor supports formatted text, headings, lists, links, and images. Drafts are saved in D1. The SEO panel includes page title, meta description, focus keyword, summary, category, tags, featured image, author, and a search-result preview.
+Open `/admin` after signing in through Cloudflare Access. The editor supports formatted text, headings, lists, links, and images. Drafts are saved in D1. The SEO panel includes page title, meta description, focus keyword, summary, category, tags, featured image, optional image credit, author, and a search-result preview.
 
 Publishing or scheduling requires at least 500 words. Choose a future date and time in IST to schedule an article; the GitHub Actions workflow checks every five minutes, marks due articles as published, and starts a Pages rebuild. Published articles appear when that deployment completes. Schedules can be changed or cancelled while the article remains a draft. Use a unique lowercase, hyphen-separated slug. A slug that conflicts with an existing MDX article, standalone page, or app route causes the build to fail rather than replacing that page.
 

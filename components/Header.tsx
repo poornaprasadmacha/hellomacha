@@ -82,30 +82,42 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation - Names Only (No Icons) */}
-        <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
+        <nav className="hidden items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.08em] lg:flex">
           <Link
-            href="/"
+            href="/#latest"
             className={`transition hover:text-[var(--brand-red)] ${
               pathname === '/' ? 'text-[var(--brand-red)]' : 'text-[var(--ink)]'
             }`}
           >
-            Home
+            Latest
           </Link>
           <Link
-            href="/learn"
+            href="/topics/finance"
             className={`transition hover:text-[var(--brand-red)] ${
-              pathname?.startsWith('/learn') ? 'text-[var(--brand-red)]' : 'text-[var(--ink)]'
+              pathname?.startsWith('/topics') ? 'text-[var(--brand-red)]' : 'text-[var(--ink)]'
             }`}
           >
-            Learn
+            Money
           </Link>
           <Link
-            href="/about"
+            href="/#business"
+            className="text-[var(--ink)] transition hover:text-[var(--brand-red)]"
+          >
+            Business
+          </Link>
+          <Link
+            href="/#tech-reviews"
+            className="text-[var(--ink)] transition hover:text-[var(--brand-red)]"
+          >
+            Tech Reviews
+          </Link>
+          <Link
+            href="/financial-calculators"
             className={`transition hover:text-[var(--brand-red)] ${
-              pathname === '/about' ? 'text-[var(--brand-red)]' : 'text-[var(--ink)]'
+              pathname?.startsWith('/financial-calculators') ? 'text-[var(--brand-red)]' : 'text-[var(--ink)]'
             }`}
           >
-            About
+            Calculators
           </Link>
         </nav>
 
@@ -136,7 +148,7 @@ export default function Header() {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
-          className="flex h-12 w-12 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none md:hidden"
+          className="flex h-12 w-12 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none lg:hidden"
         >
           {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </button>
@@ -147,16 +159,16 @@ export default function Header() {
 
       {/* Mobile Navigation Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden">
+        <div className="lg:hidden">
           {/* Overlay backdrop */}
           <div
-            className="fixed inset-0 top-12 bg-black/40 z-40 transition-opacity"
+            className="fixed inset-0 top-12 bg-black/40 z-40 transition-opacity md:top-16"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Mobile Drawer */}
-          <div className="fixed top-12 left-0 right-0 z-50 bg-[var(--surface)] border-b border-[var(--line)] shadow-lg">
+          <div className="fixed top-12 left-0 right-0 z-50 bg-[var(--surface)] border-b border-[var(--line)] shadow-lg md:top-16">
             <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-3">
               {/* Mobile Search Input - Search ONLY inside mobile menu */}
               <form action="/" method="get" className="search-pill w-full">
@@ -172,31 +184,45 @@ export default function Header() {
               {/* Mobile Navigation Links - Names Only */}
               <nav className="flex flex-col text-base font-semibold">
                 <Link
-                  href="/"
+                  href="/#latest"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
                     pathname === '/' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
-                  Home
+                  Latest
                 </Link>
                 <Link
-                  href="/learn"
+                  href="/topics/finance"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
-                    pathname?.startsWith('/learn') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
+                    pathname?.startsWith('/topics') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
-                  Learn
+                  Money
                 </Link>
                 <Link
-                  href="/about"
+                  href="/#business"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2.5 px-3 border-b border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                >
+                  Business
+                </Link>
+                <Link
+                  href="/#tech-reviews"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2.5 px-3 border-b border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                >
+                  Tech Reviews
+                </Link>
+                <Link
+                  href="/financial-calculators"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
-                    pathname === '/about' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
+                    pathname?.startsWith('/financial-calculators') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
-                  About
+                  Calculators
                 </Link>
               </nav>
             </div>

@@ -1,14 +1,60 @@
-"use client"
+'use client'
 
-import React, { useState } from 'react'
+import React, { useCallback, useState, useSyncExternalStore } from 'react'
+
+const savedArticleListeners = new Map<string, Set<() => void>>()
+
+function subscribeToSavedArticle(key: string, callback: () => void) {
+  if (!key) return () => {}
+  const listeners = savedArticleListeners.get(key) || new Set<() => void>()
+  listeners.add(callback)
+  savedArticleListeners.set(key, listeners)
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === key || event.key === null) callback()
+  }
+  window.addEventListener('storage', handleStorage)
+
+  return () => {
+    listeners.delete(callback)
+    window.removeEventListener('storage', handleStorage)
+    if (listeners.size === 0) savedArticleListeners.delete(key)
+  }
+}
+
+function getSavedArticleSnapshot(key: string) {
+  if (!key) return false
+  try {
+    return window.localStorage.getItem(key) === 'true'
+  } catch {
+    return false
+  }
+}
+
+function notifySavedArticleListeners(key: string) {
+  savedArticleListeners.get(key)?.forEach((callback) => callback())
+}
 
 interface ShareButtonsProps {
   title?: string
   url?: string
+  slug?: string
 }
 
-export default function ShareButtons({ title, url }: ShareButtonsProps) {
+export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false)
+  const [notice, setNotice] = useState('')
+
+  const savedArticleKey = slug ? `hellomacha-saved-article:${slug}` : ''
+  const subscribe = useCallback(
+    (callback: () => void) => subscribeToSavedArticle(savedArticleKey, callback),
+    [savedArticleKey],
+  )
+  const getSnapshot = useCallback(
+    () => getSavedArticleSnapshot(savedArticleKey),
+    [savedArticleKey],
+  )
+  const saved = useSyncExternalStore(subscribe, getSnapshot, () => false)
 
   const getShareUrl = () => {
     if (url) return url
@@ -33,26 +79,53 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
           url: shareUrl,
         })
         return
-      } catch {
-        // User cancelled or share failed, fallback to copy link
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        console.error('Unable to share the article.', error)
+        setNotice('Sharing failed. You can copy the link instead.')
+        return
       }
     }
-    handleCopyLink()
+    await handleCopyLink()
   }
 
   const handleCopyLink = async () => {
     const shareUrl = getShareUrl()
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(shareUrl)
+      if (typeof navigator === 'undefined' || !navigator.clipboard) {
+        throw new Error('Clipboard access is unavailable.')
       }
+      await navigator.clipboard.writeText(shareUrl)
       setCopied(true)
+      setNotice('Link copied.')
       setTimeout(() => setCopied(false), 2500)
-    } catch {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2500)
+    } catch (error) {
+      console.error('Unable to copy the article link.', error)
+      setNotice('Unable to copy the link. Copy the address from your browser.')
     }
   }
+
+  const handleSave = () => {
+    if (!savedArticleKey) {
+      setNotice('This article cannot be saved from this page.')
+      return
+    }
+    try {
+      if (getSavedArticleSnapshot(savedArticleKey)) {
+        window.localStorage.removeItem(savedArticleKey)
+        setNotice('Removed from saved articles on this device.')
+      } else {
+        window.localStorage.setItem(savedArticleKey, 'true')
+        setNotice('Saved on this device.')
+      }
+      notifySavedArticleListeners(savedArticleKey)
+    } catch (error) {
+      console.error('Unable to save the article on this device.', error)
+      setNotice('Unable to save this article in this browser.')
+    }
+  }
+
+  const handlePrint = () => window.print()
 
   const handleWhatsAppShare = () => {
     const shareUrl = encodeURIComponent(getShareUrl())
@@ -82,10 +155,12 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
     window.open(`https://pinterest.com/pin/create/button/?url=${shareUrl}&description=${shareTitle}`, '_blank')
   }
 
-  const buttonStyle = "relative inline-flex items-center justify-center p-2 text-gray-800 transition-all duration-200 hover:text-black hover:scale-110 active:scale-95"
+  const buttonStyle = 'relative inline-flex items-center justify-center p-2 text-[var(--ink)] transition-colors hover:text-[var(--brand-red)]'
 
   return (
-    <div className="my-2 flex flex-wrap items-center justify-start gap-2">
+    <div className="article-actions my-2 border-y border-[var(--line)] py-2 print:hidden">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Share</span>
       {/* Share / Copy Link Icon */}
       <button
         type="button"
@@ -169,6 +244,32 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
           <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
         </svg>
       </button>
+
+        <button
+          type="button"
+          onClick={handleSave}
+          aria-pressed={saved}
+          className="ml-auto inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+        >
+          <span aria-hidden="true">{saved ? '✓' : '+'}</span>
+          {saved ? 'Saved' : 'Save'}
+        </button>
+        <button
+          type="button"
+          onClick={handlePrint}
+          className="inline-flex items-center px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+        >
+          Save PDF
+        </button>
+        <button
+          type="button"
+          onClick={handlePrint}
+          className="inline-flex items-center px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+        >
+          Print
+        </button>
+      </div>
+      {notice && <p className="mt-1 px-2 text-xs text-[var(--muted)]" role="status">{notice}</p>}
     </div>
   )
 }

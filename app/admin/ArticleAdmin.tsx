@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
@@ -62,6 +62,7 @@ function emptyArticle(): CmsArticleInput {
     tags: [],
     thumbnailUrl: '',
     thumbnailAlt: '',
+    thumbnailCredit: '',
     author: defaultAuthor,
   }
 }
@@ -178,15 +179,18 @@ export default function ArticleAdmin() {
         scheduledAt?: string | null
         scheduleTime?: string
       }
-      setArticleId(recovered.articleId)
-      setForm(recovered.form)
-      setTagsText(recovered.tagsText)
-      setStatus(recovered.status)
-      setScheduledAt(recovered.scheduledAt || null)
-      setScheduleTime(recovered.scheduleTime || toScheduleInput(recovered.scheduledAt))
-      setBodyText(getDocumentText(recovered.form.body))
-      setEditorDocument(recovered.form.body)
-      setMessage('Recovered unsaved draft from this browser.')
+      const recoveredForm = { ...emptyArticle(), ...recovered.form }
+      startTransition(() => {
+        setArticleId(recovered.articleId)
+        setForm(recoveredForm)
+        setTagsText(recovered.tagsText)
+        setStatus(recovered.status)
+        setScheduledAt(recovered.scheduledAt || null)
+        setScheduleTime(recovered.scheduleTime || toScheduleInput(recovered.scheduledAt))
+        setBodyText(getDocumentText(recoveredForm.body))
+        setEditorDocument(recoveredForm.body)
+        setMessage('Recovered unsaved draft from this browser.')
+      })
     } catch {
       localStorage.removeItem(localDraftKey)
     }
@@ -301,6 +305,7 @@ export default function ArticleAdmin() {
         tags: article.tags,
         thumbnailUrl: article.thumbnailUrl,
         thumbnailAlt: article.thumbnailAlt,
+        thumbnailCredit: article.thumbnailCredit,
         author: article.author,
       })
       setTagsText(article.tags.join(', '))
@@ -648,6 +653,8 @@ export default function ArticleAdmin() {
                 <input value={form.thumbnailUrl} onChange={(event) => updateField('thumbnailUrl', event.target.value)} placeholder="https://" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
                 <span className="mb-2 mt-3 block text-sm font-semibold">Image description (alt text)</span>
                 <input value={form.thumbnailAlt} onChange={(event) => updateField('thumbnailAlt', event.target.value)} className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
+                <span className="mb-2 mt-3 block text-sm font-semibold">Image credit (optional)</span>
+                <input value={form.thumbnailCredit} onChange={(event) => updateField('thumbnailCredit', event.target.value)} maxLength={200} placeholder="Photographer or source, if known" className="w-full rounded border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-[var(--ink)]" />
               </label>
 
               <label className="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">

@@ -23,6 +23,7 @@ export interface CmsArticleInput {
   tags: string[]
   thumbnailUrl: string
   thumbnailAlt: string
+  thumbnailCredit: string
   author: string
 }
 
@@ -49,6 +50,7 @@ interface DatabaseArticle {
   tags_json: string
   thumbnail_url: string | null
   thumbnail_alt: string
+  thumbnail_credit: string | null
   author: string
   status: 'draft' | 'published'
   word_count: number
@@ -179,6 +181,7 @@ export function validateArticleInput(value: unknown): {
       : [],
     thumbnailUrl: cleanString(value.thumbnailUrl),
     thumbnailAlt: cleanString(value.thumbnailAlt),
+    thumbnailCredit: cleanString(value.thumbnailCredit),
     author: cleanString(value.author),
   }
 
@@ -212,6 +215,9 @@ export function validateArticleInput(value: unknown): {
   if (input.thumbnailUrl && !safeImageUrl(input.thumbnailUrl)) {
     errors.push('The featured image URL must use HTTP or HTTPS, or be a site-relative path.')
   }
+  if (input.thumbnailCredit.length > 200) {
+    errors.push('The featured image credit must be 200 characters or fewer.')
+  }
   if (input.author.length < 2 || input.author.length > 100) {
     errors.push('Add an author name between 2 and 100 characters.')
   }
@@ -232,6 +238,7 @@ export function normalizeDraftInput(value: unknown): CmsArticleInput {
     tags: [],
     thumbnailUrl: '',
     thumbnailAlt: '',
+    thumbnailCredit: '',
     author: 'Macha Venkata Sivarama Krishna',
   }
 
@@ -257,6 +264,7 @@ export function normalizeDraftInput(value: unknown): CmsArticleInput {
       : [],
     thumbnailUrl: cleanString(value.thumbnailUrl),
     thumbnailAlt: cleanString(value.thumbnailAlt),
+    thumbnailCredit: cleanString(value.thumbnailCredit),
     author: cleanString(value.author) || 'Macha Venkata Sivarama Krishna',
   }
 }
@@ -284,6 +292,7 @@ export function serializeArticle(row: DatabaseArticle): CmsArticleRecord {
     tags,
     thumbnailUrl: row.thumbnail_url || '',
     thumbnailAlt: row.thumbnail_alt,
+    thumbnailCredit: row.thumbnail_credit || '',
     author: row.author,
     status: row.status,
     wordCount: row.word_count,

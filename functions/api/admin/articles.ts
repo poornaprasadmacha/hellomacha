@@ -48,9 +48,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     const result = await context.env.CMS_DB.prepare(
       `INSERT INTO cms_articles (
         id, slug, title, seo_title, seo_description, focus_keyword, excerpt,
-        body_json, category, tags_json, thumbnail_url, thumbnail_alt, author,
+        body_json, category, tags_json, thumbnail_url, thumbnail_alt, thumbnail_credit, author,
         status, word_count, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?)`
     ).bind(
       id,
       slug,
@@ -64,6 +64,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       JSON.stringify(input.tags),
       input.thumbnailUrl || null,
       input.thumbnailAlt,
+      input.thumbnailCredit || null,
       input.author,
       wordCount,
       now,
