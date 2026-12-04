@@ -732,17 +732,12 @@ export default async function DynamicSlugPage({
           </aside>
         )}
 
-        <aside className="mb-7 border-y border-[var(--line)] py-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
-          Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
-          <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
-            Read our editorial policy.
-          </Link>
-        </aside>
-
         {tableOfContents.length > 0 && (
-          <nav className="mb-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5" aria-label="Table of contents">
-            <h2 className="text-lg font-bold text-[var(--ink)]">Table of contents</h2>
-            <ol className="mt-3 space-y-2 text-sm">
+          <details className="mb-8 rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+            <summary className="cursor-pointer px-5 py-4 text-base font-semibold text-[var(--ink)] marker:text-[var(--brand-red)]">
+              Table of contents
+            </summary>
+            <ol className="space-y-2 border-t border-[var(--line)] px-5 py-4 text-sm">
               {tableOfContents.map((item, index) => (
                 <li key={`${item.id}-${index}`}>
                   <a
@@ -754,7 +749,7 @@ export default async function DynamicSlugPage({
                 </li>
               ))}
             </ol>
-          </nav>
+          </details>
         )}
 
         {/* Article Content */}
@@ -825,6 +820,13 @@ export default async function DynamicSlugPage({
             </ul>
           </nav>
         )}
+
+        <aside className="mt-10 border-y border-[var(--line)] py-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
+          Some articles contain affiliate or referral links. HelloMacha or an author may earn a commission or reward if you use them, at no extra cost to you. Commercial relationships do not determine our conclusions. Offers can change, so confirm current terms with the provider.{' '}
+          <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">
+            Read our editorial policy.
+          </Link>
+        </aside>
 
         {/* Scroll To Top */}
         <ScrollToTop />

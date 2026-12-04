@@ -3,7 +3,7 @@
 import { useState, useEffect, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FiSearch, FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi'
+import { FiSearch, FiMenu, FiX, FiMoon, FiSun, FiChevronDown } from 'react-icons/fi'
 import HelloMachaLogo from './HelloMachaLogo'
 import ReadingProgressBar from './ReadingProgressBar'
 
@@ -22,6 +22,29 @@ function getThemeSnapshot() {
 
 function getServerThemeSnapshot() {
   return false
+}
+
+function AppearanceToggle({
+  isDarkTheme,
+  onToggle,
+}: {
+  isDarkTheme: boolean
+  onToggle: () => void
+}) {
+  const actionLabel = isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'
+
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={actionLabel}
+      aria-pressed={isDarkTheme}
+      className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm font-medium normal-case tracking-normal text-[var(--ink)] transition hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
+    >
+      <span>{actionLabel}</span>
+      {isDarkTheme ? <FiSun size={16} aria-hidden="true" /> : <FiMoon size={16} aria-hidden="true" />}
+    </button>
+  )
 }
 
 export default function Header() {
@@ -119,6 +142,15 @@ export default function Header() {
           >
             Calculators
           </Link>
+          <details className="relative">
+            <summary className="flex cursor-pointer list-none items-center gap-1 transition hover:text-[var(--brand-red)]">
+              Appearance
+              <FiChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <div className="absolute right-0 top-full z-[60] mt-2 w-52 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-1 normal-case tracking-normal shadow-lg">
+              <AppearanceToggle isDarkTheme={isDarkTheme} onToggle={toggleTheme} />
+            </div>
+          </details>
         </nav>
 
         {/* Desktop Search Form ONLY */}
@@ -131,16 +163,6 @@ export default function Header() {
             aria-label="Search"
           />
         </form>
-
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode'}
-          aria-pressed={isDarkTheme}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
-        >
-          {isDarkTheme ? <FiSun size={18} aria-hidden="true" /> : <FiMoon size={18} aria-hidden="true" />}
-        </button>
 
         {/* Mobile Menu Toggle Button */}
         <button
@@ -225,6 +247,12 @@ export default function Header() {
                   Calculators
                 </Link>
               </nav>
+              <div className="border-t border-[var(--line)] pt-3">
+                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
+                  Appearance
+                </p>
+                <AppearanceToggle isDarkTheme={isDarkTheme} onToggle={toggleTheme} />
+              </div>
             </div>
           </div>
         </div>
