@@ -158,50 +158,59 @@ export default function Header() {
           </details>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setSearchOpen(!searchOpen)}
-          aria-expanded={searchOpen}
-          aria-label={searchOpen ? 'Close search' : 'Open search'}
-          aria-controls="header-search-form"
-          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
-        >
-          {searchOpen ? <FiX size={20} aria-hidden="true" /> : <FiSearch size={20} aria-hidden="true" />}
-        </button>
-
-        {searchOpen && (
-          <form
-            action="/"
-            method="get"
-            role="search"
-            id="header-search-form"
-            className="search-pill absolute right-4 top-full z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] shadow-lg sm:right-5"
+        {/* Header Actions: Search and Mobile Menu */}
+        <div className="relative flex flex-shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(!searchOpen)}
+            aria-expanded={searchOpen}
+            aria-label={searchOpen ? 'Close search' : 'Open search'}
+            aria-controls="header-search-form"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
           >
-            <label htmlFor="header-search" className="sr-only">Search articles and guides</label>
-            <input
-              id="header-search"
-              type="search"
-              name="q"
-              placeholder="Search articles and guides..."
-              aria-label="Search articles and guides"
-              autoFocus
-            />
-            <button type="submit" aria-label="Submit search" className="text-[var(--muted)] hover:text-[var(--brand-red)]">
-              <FiSearch size={18} aria-hidden="true" />
-            </button>
-          </form>
-        )}
+            {searchOpen ? <FiX size={20} aria-hidden="true" /> : <FiSearch size={20} aria-hidden="true" />}
+          </button>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-expanded={mobileMenuOpen}
-          aria-label="Toggle navigation menu"
-          className="flex h-12 w-12 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none lg:hidden"
-        >
-          {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-        </button>
+          {searchOpen && (
+            <form
+              action="/"
+              method="get"
+              role="search"
+              id="header-search-form"
+              className="search-pill absolute right-0 top-full z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] shadow-lg"
+            >
+              <label htmlFor="header-search" className="sr-only">
+                Search articles and guides
+              </label>
+              <input
+                id="header-search"
+                type="search"
+                name="q"
+                placeholder="Search articles and guides..."
+                aria-label="Search articles and guides"
+                autoFocus
+              />
+              <button
+                type="submit"
+                aria-label="Submit search"
+                className="text-[var(--muted)] hover:text-[var(--brand-red)]"
+              >
+                <FiSearch size={18} aria-hidden="true" />
+              </button>
+            </form>
+          )}
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle navigation menu"
+            className="flex h-10 w-10 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none lg:hidden"
+          >
+            {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Reading Progress Indicator */}
@@ -276,9 +285,6 @@ export default function Header() {
                 </Link>
               </nav>
               <div className="border-t border-[var(--line)] pt-3">
-                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-                  Appearance
-                </p>
                 <AppearanceToggle isDarkTheme={isDarkTheme} onToggle={toggleTheme} />
               </div>
             </div>

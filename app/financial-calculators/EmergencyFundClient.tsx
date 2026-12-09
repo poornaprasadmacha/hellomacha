@@ -195,7 +195,6 @@ export default function EmergencyFundClient() {
       </nav>
 
       <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-white to-[#fff1ed] p-5 sm:p-8 lg:p-10">
-        <p className="mb-4 inline-flex rounded-full border border-[var(--brand-red)]/20 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-red)]">HelloMacha financial tool</p>
         <h1 className="font-heading text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
           Build a practical cash buffer from your essential monthly expenses, income stability, dependants, health costs, and current savings.
