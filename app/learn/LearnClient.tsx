@@ -125,12 +125,12 @@ export default function LearnClient({ articles }: LearnClientProps) {
                 Master the 5-4-3-2-1 rule, compounding wealth, mutual funds, and smart budgeting.
               </p>
             </div>
-            <button
-              onClick={() => setSelectedCategory('Finance')}
+            <Link
+              href="/topics/finance"
               className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
             >
               Explore Finance Guides <FiArrowRight size={12} />
-            </button>
+            </Link>
           </div>
 
           {/* Pathway 2 */}
@@ -144,12 +144,12 @@ export default function LearnClient({ articles }: LearnClientProps) {
                 Buying land on low salary, interest reduction hacks, and debt strategies.
               </p>
             </div>
-            <button
-              onClick={() => setSelectedCategory('Real Estate')}
+            <Link
+              href="/topics/loans"
               className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
             >
-              Explore Real Estate <FiArrowRight size={12} />
-            </button>
+              Explore Loans & Debt <FiArrowRight size={12} />
+            </Link>
           </div>
 
           {/* Pathway 3 */}
@@ -192,6 +192,23 @@ export default function LearnClient({ articles }: LearnClientProps) {
         </div>
       </section>
 
+      {/* --- CRAWLABLE TOPIC DIRECTORY --- */}
+      <section className="mb-14" aria-labelledby="learn-topics-heading">
+        <h2 id="learn-topics-heading" className="text-xl sm:text-2xl font-bold mb-3 text-[var(--ink)]">
+          Explore More Learning Topics
+        </h2>
+        <p className="text-sm text-[var(--muted)] leading-relaxed mb-5 max-w-3xl">
+          Explore practical guides on mutual funds, retirement planning, tax compliance and Indian government schemes.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <Link href="/topics/finance" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Personal Finance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/mutual-funds" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Mutual Funds & SIPs <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/retirement" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Retirement Planning <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/loans" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Loans & Debt <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/tax" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Tax & Compliance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/government-schemes" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Government Schemes <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+        </div>
+      </section>
       {/* --- INTERACTIVE SIP CALCULATOR --- */}
       <section className="mb-14 border border-[#e6e6e6] bg-white p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-[#f0f0f0] pb-4">
@@ -370,6 +387,8 @@ export default function LearnClient({ articles }: LearnClientProps) {
                     <div className="w-full h-40 overflow-hidden mb-4 bg-gray-100 border border-[#f0f0f0]">
                       <img
                         src={article.thumbnail}
+                        width={640}
+                        height={320}
                         alt={article.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
