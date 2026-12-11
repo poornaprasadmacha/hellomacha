@@ -66,7 +66,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       JSON.stringify(input.tags),
       input.thumbnailUrl || null,
       input.thumbnailAlt,
-      input.thumbnailCredit || null,
+      input.thumbnailCredit,
       input.author,
       input.authorCredentials,
       input.reviewer,
