@@ -8,6 +8,7 @@ import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table'
+import { DOMParser as ProseMirrorDOMParser } from '@tiptap/pm/model'
 import type { CmsArticleInput, CmsArticleRecord, RichTextNode } from '../../functions/_shared/cms'
 
 const emptyDocument: RichTextNode = {
@@ -261,6 +262,19 @@ export default function ArticleAdmin() {
             setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload the pasted image.')
           })
           return true
+        }
+
+        const pastedHtml = event.clipboardData?.getData('text/html') || ''
+        if (pastedHtml && /<table[\s>]/i.test(pastedHtml)) {
+          const htmlDocument = new window.DOMParser().parseFromString(pastedHtml, 'text/html')
+          if (htmlDocument.body.querySelector('table')) {
+            const slice = ProseMirrorDOMParser.fromSchema(view.state.schema).parseSlice(htmlDocument.body)
+            if (slice.content.size > 0) {
+              event.preventDefault()
+              view.dispatch(view.state.tr.replaceSelection(slice).scrollIntoView())
+              return true
+            }
+          }
         }
 
         const pastedUrl = event.clipboardData?.getData('text/plain').trim() || ''

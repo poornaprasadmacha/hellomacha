@@ -603,3 +603,81 @@ html[data-theme='dark'] .prose th {
   max-width: 100%;
   height: auto;
 }
+/* Article Studio Tiptap table styling */
+.tiptap .tableWrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+
+.tiptap table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line, #d1d5db);
+  text-align: left;
+}
+
+.tiptap th,
+.tiptap td {
+  min-width: 100px;
+  border: 1px solid var(--line, #d1d5db);
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+.tiptap th {
+  background: var(--surface-hover, #f3f4f6);
+  color: var(--ink, #202923);
+  font-weight: 700;
+}
+/* HelloMacha dark mode readability fixes */
+html[data-theme='dark'] .article-content {
+  color: var(--article-text) !important;
+}
+
+html[data-theme='dark'] .article-content :is(
+  p, li, h1, h2, h3, h4, h5, h6, strong, em, blockquote
+) {
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .article-content a {
+  color: var(--brand-red) !important;
+}
+
+html[data-theme='dark'] [class~="bg-[#fdfcfb]"],
+html[data-theme='dark'] [class~="bg-[#fff8f6]"],
+html[data-theme='dark'] [class~="bg-[#fff1ed]"],
+html[data-theme='dark'] [class~="bg-[#fffaf8]"],
+html[data-theme='dark'] [class~="bg-[#fffdfc]"],
+html[data-theme='dark'] [class~="bg-[#fff7f5]"] {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme='dark'] [class*="from-[#fff8f6]"] {
+  background-image: none !important;
+  background-color: var(--surface) !important;
+}
+
+html[data-theme='dark'] [class~="hover:bg-[#fffaf8]"]:hover,
+html[data-theme='dark'] [class~="hover:bg-[#fffdfc]"]:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+html[data-theme='dark'] .article-content :is(table, th, td) {
+  border-color: var(--line) !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--muted);
+}
