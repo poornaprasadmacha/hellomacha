@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
+import Script from 'next/script'
 
 const COOKIE_KEY = 'hellomacha-cookie-consent'
 const CONSENT_EVENT = 'hellomacha:cookie-consent'
@@ -9,6 +10,7 @@ const GA_ID = 'G-33PLLZZW52'
 
 declare global {
   interface Window {
+    dataLayer?: unknown[]
     gtag?: (...args: unknown[]) => void
   }
 }
@@ -21,47 +23,39 @@ export default function GoogleAnalytics() {
   const previousUrl = useRef<string | null>(null)
 
   useEffect(() => {
-    const initializeAnalytics = () => {
-      if (localStorage.getItem(COOKIE_KEY) !== 'accepted') {
-        return
+    const syncConsent = () => {
+      try {
+        const consent = window.localStorage.getItem(COOKIE_KEY)
+        if (consent === 'accepted' && window.gtag) {
+          window.gtag('consent', 'update', {
+            analytics_storage: 'granted',
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+          })
+        } else if (consent === 'rejected' && window.gtag) {
+          window.gtag('consent', 'update', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          })
+        }
+      } catch {
+        // Keep default denied consent when storage is unavailable.
       }
-
-      if (document.getElementById('gtag-script')) {
-        return
-      }
-
-      const inlineScript = document.createElement('script')
-      inlineScript.id = 'gtag-init'
-      inlineScript.textContent = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '${GA_ID}', { anonymize_ip: true });
-      `
-      document.head.appendChild(inlineScript)
-
-      const script = document.createElement('script')
-      script.id = 'gtag-script'
-      script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
-      document.head.appendChild(script)
     }
 
-    window.addEventListener(CONSENT_EVENT, initializeAnalytics)
-    initializeAnalytics()
-    return () => window.removeEventListener(CONSENT_EVENT, initializeAnalytics)
+    window.addEventListener(CONSENT_EVENT, syncConsent)
+    syncConsent()
+    return () => window.removeEventListener(CONSENT_EVENT, syncConsent)
   }, [])
 
   useEffect(() => {
     const previous = previousUrl.current
     previousUrl.current = currentUrl
 
-    if (
-      previous === null ||
-      previous === currentUrl ||
-      localStorage.getItem(COOKIE_KEY) !== 'accepted' ||
-      !window.gtag
-    ) {
+    if (previous === null || previous === currentUrl || !window.gtag) {
       return
     }
 
@@ -72,5 +66,39 @@ export default function GoogleAnalytics() {
     })
   }, [currentUrl])
 
-  return null
+  return (
+    <>
+      <Script id="gtag-init" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
+          try {
+            if (window.localStorage.getItem('${COOKIE_KEY}') === 'accepted') {
+              gtag('consent', 'update', {
+                analytics_storage: 'granted',
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'granted'
+              });
+            }
+          } catch {}
+          gtag('js', new Date());
+          gtag('config', '${GA_ID}', { anonymize_ip: true });
+        `}
+      </Script>
+      <Script
+        id="gtag-script"
+        strategy="afterInteractive"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+      />
+    </>
+  )
 }

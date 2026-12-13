@@ -322,6 +322,11 @@ img {
   padding: 0.8rem 1rem;
 }
 
+html[data-cookie-consent='accepted'] #cookie-consent-banner,
+html[data-cookie-consent='rejected'] #cookie-consent-banner {
+  display: none;
+}
+
 html[data-theme='dark'] body {
   background: var(--page);
   color: var(--ink);

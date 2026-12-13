@@ -134,6 +134,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
                   ? savedTheme
                   : prefersDark ? 'dark' : 'light'
+                const savedConsent = window.localStorage.getItem('hellomacha-cookie-consent')
+                if (savedConsent === 'accepted' || savedConsent === 'rejected') {
+                  root.dataset.cookieConsent = savedConsent
+                }
               } catch (error) {
                 console.error('Unable to read the saved color theme.', error)
                 root.dataset.theme = prefersDark ? 'dark' : 'light'

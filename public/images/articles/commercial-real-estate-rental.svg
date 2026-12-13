@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Commercial property gross vs net rental yield illustration on ₹1 crore property">
+  <rect width="1200" height="675" fill="#faf9f6"/>
+  <rect x="48" y="48" width="1104" height="579" rx="24" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="96" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#b3261e">COMMERCIAL PROPERTY CASH FLOW</text>
+  <text x="96" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#1f2937">Gross Rental Yield vs Net Rental Return (Illustrative)</text>
+
+  <rect x="96" y="216" width="310" height="290" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="128" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#475569">PROPERTY VALUE</text>
+  <text x="128" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#111827">₹1 Crore</text>
+  <text x="128" y="388" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Office / shop purchase</text>
+  <text x="128" y="424" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">High upfront capital &amp;</text>
+  <text x="128" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">lower liquidity</text>
+
+  <rect x="444" y="216" width="310" height="290" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text x="476" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f766e">GROSS ANNUAL RENT</text>
+  <text x="476" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#0f766e">₹6,00,000</text>
+  <text x="476" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1f2937">6.0% Gross Yield</text>
+  <text x="476" y="426" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#374151">Before maintenance,</text>
+  <text x="476" y="454" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#374151">vacancies &amp; property tax</text>
+
+  <rect x="792" y="216" width="312" height="290" rx="18" fill="#fef2f2" stroke="#fecaca" stroke-width="2"/>
+  <text x="824" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#b3261e">AFTER ₹1L EXPENSES</text>
+  <text x="824" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#b3261e">₹5,00,000</text>
+  <text x="824" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1f2937">5.0% Net (pre-tax)</text>
+  <text x="824" y="426" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#374151">Still excludes income tax,</text>
+  <text x="824" y="454" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#374151">loan EMI &amp; vacancy months</text>
+
+  <text x="96" y="570" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#64748b">Always compare net rental yield after repairs, taxes, and expected vacancy—not just headline rent.</text>
+</svg>

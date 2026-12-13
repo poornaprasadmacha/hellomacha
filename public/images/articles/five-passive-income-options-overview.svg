@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Comparison of five passive income investments in India across cash flow, liquidity, and risk">
+  <rect width="1200" height="675" fill="#faf9f6"/>
+  <rect x="48" y="48" width="1104" height="579" rx="24" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="96" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#b3261e">ASSET COMPARISON</text>
+  <text x="96" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#1f2937">5 Passive Income Options: Liquidity vs Risk</text>
+
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="96" y="200" width="188" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="114" y="242" font-size="19" font-weight="800" fill="#111827">Dividend</text>
+    <text x="114" y="266" font-size="19" font-weight="800" fill="#111827">Stocks</text>
+    <text x="114" y="314" font-size="15" font-weight="700" fill="#64748b">LIQUIDITY</text>
+    <rect x="114" y="328" width="150" height="10" rx="5" fill="#0f766e"/>
+    <text x="114" y="378" font-size="15" font-weight="700" fill="#64748b">MARKET RISK</text>
+    <rect x="114" y="392" width="130" height="10" rx="5" fill="#b3261e"/>
+    <text x="114" y="446" font-size="15" fill="#374151">Payouts vary;</text>
+    <text x="114" y="470" font-size="15" fill="#374151">share prices move</text>
+
+    <rect x="301" y="200" width="188" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="319" y="242" font-size="19" font-weight="800" fill="#111827">Corporate</text>
+    <text x="319" y="266" font-size="19" font-weight="800" fill="#111827">Bonds</text>
+    <text x="319" y="314" font-size="15" font-weight="700" fill="#64748b">LIQUIDITY</text>
+    <rect x="319" y="328" width="90" height="10" rx="5" fill="#0f766e"/>
+    <text x="319" y="378" font-size="15" font-weight="700" fill="#64748b">CREDIT RISK</text>
+    <rect x="319" y="392" width="100" height="10" rx="5" fill="#b3261e"/>
+    <text x="319" y="446" font-size="15" fill="#374151">Fixed coupon;</text>
+    <text x="319" y="470" font-size="15" fill="#374151">default risk exists</text>
+
+    <rect x="506" y="200" width="188" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="524" y="242" font-size="19" font-weight="800" fill="#111827">IDCW Mutual</text>
+    <text x="524" y="266" font-size="19" font-weight="800" fill="#111827">Funds</text>
+    <text x="524" y="314" font-size="15" font-weight="700" fill="#64748b">LIQUIDITY</text>
+    <rect x="524" y="328" width="135" height="10" rx="5" fill="#0f766e"/>
+    <text x="524" y="378" font-size="15" font-weight="700" fill="#64748b">PAYOUT CERTAINTY</text>
+    <rect x="524" y="392" width="75" height="10" rx="5" fill="#d97706"/>
+    <text x="524" y="446" font-size="15" fill="#374151">NAV drops after</text>
+    <text x="524" y="470" font-size="15" fill="#374151">each payout</text>
+
+    <rect x="711" y="200" width="188" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="729" y="242" font-size="19" font-weight="800" fill="#111827">Commercial</text>
+    <text x="729" y="266" font-size="19" font-weight="800" fill="#111827">Property</text>
+    <text x="729" y="314" font-size="15" font-weight="700" fill="#64748b">LIQUIDITY</text>
+    <rect x="729" y="328" width="40" height="10" rx="5" fill="#d97706"/>
+    <text x="729" y="378" font-size="15" font-weight="700" fill="#64748b">CAPITAL NEEDED</text>
+    <rect x="729" y="392" width="150" height="10" rx="5" fill="#b3261e"/>
+    <text x="729" y="446" font-size="15" fill="#374151">High ticket size;</text>
+    <text x="729" y="470" font-size="15" fill="#374151">vacancy &amp; upkeep</text>
+
+    <rect x="916" y="200" width="188" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="934" y="242" font-size="19" font-weight="800" fill="#111827">Listed</text>
+    <text x="934" y="266" font-size="19" font-weight="800" fill="#111827">REITs</text>
+    <text x="934" y="314" font-size="15" font-weight="700" fill="#64748b">LIQUIDITY</text>
+    <rect x="934" y="328" width="120" height="10" rx="5" fill="#0f766e"/>
+    <text x="934" y="378" font-size="15" font-weight="700" fill="#64748b">UNIT VOLATILITY</text>
+    <rect x="934" y="392" width="105" height="10" rx="5" fill="#d97706"/>
+    <text x="934" y="446" font-size="15" fill="#374151">Exchange-traded;</text>
+    <text x="934" y="470" font-size="15" fill="#374151">variable payout</text>
+  </g>
+
+  <text x="96" y="588" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#64748b">No single option guarantees fixed monthly cash flow—diversify based on goals, tax slab, and liquidity needs.</text>
+</svg>
