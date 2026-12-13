@@ -15,13 +15,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!calculator) return {}
   const canonicalUrl = `https://hellomacha.com/financial-calculators/${slug}`
   const locale = calculator.region === 'United States' ? 'en_US' : 'en_IN'
+  const isCoreCalculator = calculator.formula === undefined
 
   return {
     title: `${calculator.title} | HelloMacha`,
     description: calculator.seoDescription,
     keywords: calculator.keywords,
     alternates: { canonical: canonicalUrl },
-    robots: { index: true, follow: true },
+    robots: { index: isCoreCalculator, follow: true },
     openGraph: {
       title: `${calculator.title} | HelloMacha`,
       description: calculator.seoDescription,
@@ -77,26 +78,6 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hellomacha.com' },
           { '@type': 'ListItem', position: 2, name: 'Financial Calculators', item: 'https://hellomacha.com/financial-calculators' },
           { '@type': 'ListItem', position: 3, name: calculator.title, item: canonicalUrl },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Are these calculator results guaranteed?',
-            acceptedAnswer: { '@type': 'Answer', text: 'No. They are educational estimates based on the inputs and assumptions shown on the page.' },
-          },
-          {
-            '@type': 'Question',
-            name: 'Do the results include tax and fees?',
-            acceptedAnswer: { '@type': 'Answer', text: 'No. Unless stated otherwise, taxes, fees, charges, and product-specific rules are not included.' },
-          },
-          {
-            '@type': 'Question',
-            name: 'How should I use the result?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Use it to compare scenarios, then verify current product documents and seek qualified advice before making a decision.' },
-          },
         ],
       },
     ],

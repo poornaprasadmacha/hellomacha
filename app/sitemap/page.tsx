@@ -114,11 +114,13 @@ export default function SitemapPage() {
             <li className="sitemap-item">
               <Link href="/financial-calculators/emergency-fund" className="sitemap-link">Emergency Fund Calculator</Link>
             </li>
-            {calculators.map((calculator) => (
-              <li key={calculator.slug} className="sitemap-item">
-                <Link href={`/financial-calculators/${calculator.slug}`} className="sitemap-link">{calculator.title}</Link>
-              </li>
-            ))}
+            {calculators
+              .filter((c) => c.formula === undefined)
+              .map((calculator) => (
+                <li key={calculator.slug} className="sitemap-item">
+                  <Link href={`/financial-calculators/${calculator.slug}`} className="sitemap-link">{calculator.title}</Link>
+                </li>
+              ))}
           </ul>
         </aside>
         <aside className="sitemap-card">

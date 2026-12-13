@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Consistent Benchmark Outperformance (4 of 5 Years)">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <rect x="30" y="30" width="1140" height="615" rx="20" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="70" y="68" width="6" height="92" rx="3" fill="#b91c1c"/>
+  <text x="94" y="88" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#b91c1c" letter-spacing="0.12em">5-4-3-2-1 RULE • STEP 2</text>
+  <text x="94" y="130" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="800" fill="#111827">Consistent Benchmark Outperformance (4 of 5 Years)</text>
+  <text x="94" y="164" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="400" fill="#4b5563">Compare each calendar year net of expenses against the scheme&#x27;s TRI benchmark.</text>
+  
+  <rect x="70" y="220" width="335" height="310" rx="14" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="94" y="248" width="150" height="30" rx="6" fill="#111827"/>
+  <text x="106" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="0.04em">CHECKPOINT</text>
+  <text x="94" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#111827">Year-by-Year Alpha</text>
+  <line x1="94" y1="340" x2="381" y2="340" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="94" y="382" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="600" fill="#374151">Compare vs NIFTY / BSE TRI</text>
+  <text x="94" y="420" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="400" fill="#6b7280">Avoid one-hit wonders</text>
+  <circle cx="371" cy="263" r="6" fill="#111827" opacity="0.25"/>
+
+  <rect x="433" y="220" width="335" height="310" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="2"/>
+  <rect x="457" y="248" width="150" height="30" rx="6" fill="#b91c1c"/>
+  <text x="469" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="0.04em">TARGET RULE</text>
+  <text x="457" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#111827">4+ Out of 5 Years</text>
+  <line x1="457" y1="340" x2="743" y2="340" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="457" y="382" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="600" fill="#374151">Beats benchmark repeatedly</text>
+  <text x="457" y="420" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="400" fill="#6b7280">Signals repeatable process</text>
+  <circle cx="733" cy="263" r="6" fill="#b91c1c" opacity="0.25"/>
+
+  <rect x="795" y="220" width="335" height="310" rx="14" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="819" y="248" width="150" height="30" rx="6" fill="#111827"/>
+  <text x="831" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="0.04em">NEXT STEP</text>
+  <text x="819" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#111827">Adjust for Risk</text>
+  <line x1="819" y1="340" x2="1106" y2="340" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="819" y="382" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="600" fill="#374151">Compare standard deviation</text>
+  <text x="819" y="420" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="400" fill="#6b7280">Match goal horizon</text>
+  <circle cx="1096" cy="263" r="6" fill="#111827" opacity="0.25"/>
+
+  <line x1="70" y1="566" x2="1130" y2="566" stroke="#f3f4f6" stroke-width="2"/>
+  <text x="70" y="602" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="600" fill="#6b7280">SEBI requires mutual funds to disclose performance against Total Return Index (TRI) benchmarks.</text>
+  <text x="1130" y="602" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#111827">HELLOMACHA.COM</text>
+</svg>

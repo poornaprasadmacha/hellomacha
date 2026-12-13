@@ -141,11 +141,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...calculators.map(({ slug }) => ({
-      url: `${baseUrl}/financial-calculators/${slug}`,
-      lastModified: calculatorsMtime,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    ...calculators
+      .filter((c) => c.formula === undefined)
+      .map(({ slug }) => ({
+        url: `${baseUrl}/financial-calculators/${slug}`,
+        lastModified: calculatorsMtime,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      })),
   ]
 }
