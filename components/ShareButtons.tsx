@@ -130,29 +130,29 @@ export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
   const handleWhatsAppShare = () => {
     const shareUrl = encodeURIComponent(getShareUrl())
     const shareTitle = encodeURIComponent(getShareTitle())
-    window.open(`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`, '_blank', 'noopener,noreferrer')
   }
 
   const handleInstagramShare = () => {
     handleCopyLink()
-    window.open('https://www.instagram.com', '_blank')
+    window.open('https://www.instagram.com', '_blank', 'noopener,noreferrer')
   }
 
   const handleXShare = () => {
     const shareUrl = encodeURIComponent(getShareUrl())
     const shareTitle = encodeURIComponent(getShareTitle())
-    window.open(`https://x.com/intent/post?text=${shareTitle}&url=${shareUrl}`, '_blank')
+    window.open(`https://x.com/intent/post?text=${shareTitle}&url=${shareUrl}`, '_blank', 'noopener,noreferrer')
   }
 
   const handleFacebookShare = () => {
     const shareUrl = encodeURIComponent(getShareUrl())
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, '_blank')
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, '_blank', 'noopener,noreferrer')
   }
 
   const handlePinterestShare = () => {
     const shareUrl = encodeURIComponent(getShareUrl())
     const shareTitle = encodeURIComponent(getShareTitle())
-    window.open(`https://pinterest.com/pin/create/button/?url=${shareUrl}&description=${shareTitle}`, '_blank')
+    window.open(`https://pinterest.com/pin/create/button/?url=${shareUrl}&description=${shareTitle}`, '_blank', 'noopener,noreferrer')
   }
 
   const buttonStyle = 'relative inline-flex items-center justify-center p-2 text-[var(--ink)] transition-colors hover:text-[var(--brand-red)]'

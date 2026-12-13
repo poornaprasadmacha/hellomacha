@@ -41,13 +41,22 @@ function getLinks(directory: string, prefix: string) {
 export default function SitemapPage() {
   const articles = [
     ...getLinks('articles', ''),
-    ...getCmsArticles().map((article) => ({
-      slug: article.slug,
-      title: article.title,
-      url: `/${article.slug}`,
-    })),
+    ...getCmsArticles()
+      .filter((article) => !article.noindex)
+      .map((article) => ({
+        slug: article.slug,
+        title: article.title,
+        url: `/${article.slug}`,
+      })),
   ]
-  const pages = getLinks('pages', '')
+  const pages = [
+    { slug: 'about', title: 'About HelloMacha', url: '/about' },
+    { slug: 'privacy-policy', title: 'Privacy Policy', url: '/privacy-policy' },
+    { slug: 'cookie-policy', title: 'Cookie Policy', url: '/cookie-policy' },
+    { slug: 'terms-and-conditions', title: 'Terms and Conditions', url: '/terms-and-conditions' },
+    { slug: 'disclaimer', title: 'Disclaimer', url: '/disclaimer' },
+    { slug: 'editorial-policy', title: 'Editorial Policy', url: '/editorial-policy' },
+  ]
 
   return (
     <div className="max-w-6xl mx-auto py-12 px-4 md:px-0">
@@ -58,7 +67,7 @@ export default function SitemapPage() {
 
       <div className="sitemap-grid mt-8">
         <aside className="sitemap-card">
-          <h3>Articles & Reviews</h3>
+          <h2>Articles & Reviews</h2>
           <p className="sitemap-meta mb-4">Latest and evergreen guides.</p>
           {articles.length === 0 ? (
             <div className="sitemap-item text-sm text-gray-500 italic">No articles published yet.</div>
@@ -74,7 +83,7 @@ export default function SitemapPage() {
         </aside>
 
         <aside className="sitemap-card">
-          <h3>Company Pages</h3>
+          <h2>Company Pages</h2>
           <p className="sitemap-meta mb-4">Key site pages and legal resources.</p>
           <ul className="sitemap-list">
             <li className="sitemap-item" ><Link href="/" className="sitemap-link">Home</Link></li>

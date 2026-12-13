@@ -45,22 +45,28 @@ function getArticles(): ArticleMeta[] {
         slug,
         title: data.title || 'Untitled Guide',
         thumbnail: data.thumbnail || '/icon.png',
-        date: data.date || 'No Date',
+        date: typeof data.date === 'string' ? data.date : '',
         description: data.description || '',
+        category: typeof data.category === 'string' ? data.category : undefined,
       }
     })
 
-  const cmsArticles = getCmsArticles().map((article) => ({
-    slug: article.slug,
-    title: article.title,
-    thumbnail: article.thumbnailUrl || '/icon.png',
-    date: article.publishedAt || article.updatedAt,
-    description: article.excerpt,
-  }))
+  const cmsArticles = getCmsArticles()
+    .filter((article) => !article.noindex)
+    .map((article) => ({
+      slug: article.slug,
+      title: article.title,
+      thumbnail: article.thumbnailUrl || '/icon.png',
+      date: article.publishedAt || article.updatedAt,
+      description: article.excerpt,
+      category: article.category,
+    }))
 
-  return [...articles, ...cmsArticles].sort((a, b) =>
-    new Date(a.date) < new Date(b.date) ? 1 : -1
-  )
+  return [...articles, ...cmsArticles].sort((a, b) => {
+    const msA = a.date ? Date.parse(a.date) : 0
+    const msB = b.date ? Date.parse(b.date) : 0
+    return (Number.isFinite(msB) ? msB : 0) - (Number.isFinite(msA) ? msA : 0)
+  })
 }
 
 export default function LearnPage() {

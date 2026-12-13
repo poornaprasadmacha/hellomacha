@@ -105,8 +105,8 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }} />
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha author</p>
       <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">{profile.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{profile.focus}</p>
@@ -177,6 +177,6 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
           Email our editorial team
         </a>.
       </p>
-    </main>
+    </div>
   )
 }

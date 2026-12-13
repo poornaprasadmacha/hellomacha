@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useSyncExternalStore } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FiSearch, FiMenu, FiX, FiMoon, FiSun, FiChevronDown } from 'react-icons/fi'
@@ -50,6 +50,7 @@ function AppearanceToggle({
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const appearanceRef = useRef<HTMLDetailsElement>(null)
   const isDarkTheme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -73,20 +74,31 @@ export default function Header() {
     const timer = window.setTimeout(() => {
       setMobileMenuOpen(false)
       setSearchOpen(false)
+      if (appearanceRef.current) appearanceRef.current.open = false
     }, 0)
     return () => window.clearTimeout(timer)
   }, [pathname])
 
-  // Close mobile menu on Escape key press
+  // Close menus on Escape key press or outside click
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false)
         setSearchOpen(false)
+        if (appearanceRef.current) appearanceRef.current.open = false
+      }
+    }
+    const handlePointerDown = (e: MouseEvent) => {
+      if (appearanceRef.current?.open && !appearanceRef.current.contains(e.target as Node)) {
+        appearanceRef.current.open = false
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('mousedown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('mousedown', handlePointerDown)
+    }
   }, [])
 
   // Prevent background scrolling when mobile menu is open
@@ -147,7 +159,7 @@ export default function Header() {
           >
             Calculators
           </Link>
-          <details className="relative">
+          <details ref={appearanceRef} className="relative">
             <summary className="flex cursor-pointer list-none items-center gap-1 transition hover:text-[var(--brand-red)]">
               Appearance
               <FiChevronDown size={14} aria-hidden="true" />

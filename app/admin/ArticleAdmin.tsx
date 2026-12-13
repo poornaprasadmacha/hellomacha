@@ -124,6 +124,51 @@ function isHttpUrl(value: string) {
   }
 }
 
+function normalizeEditorHref(raw: string): string | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  if ((trimmed.startsWith('/') && !trimmed.startsWith('//')) || trimmed.startsWith('#')) {
+    return trimmed
+  }
+  const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)
+    ? trimmed
+    : /^[^/\s]+\.[^/\s]+/.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed
+  try {
+    const url = new URL(candidate)
+    return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+async function parseJsonResponse<T extends Record<string, unknown>>(
+  response: Response,
+  fallbackError: string
+): Promise<T> {
+  const contentType = response.headers.get('content-type') || ''
+  if (!contentType.toLowerCase().includes('application/json')) {
+    if (response.redirected || response.status === 401 || response.status === 403) {
+      throw new Error('Your admin session may have expired. Reload the page to sign in again.')
+    }
+    throw new Error(`${fallbackError} (HTTP ${response.status}).`)
+  }
+  return (await response.json()) as T
+}
+
+function buildDraftSnapshot(
+  currentForm: CmsArticleInput,
+  currentTagsText: string,
+  currentBody: RichTextNode
+): string {
+  return JSON.stringify({
+    ...currentForm,
+    body: currentBody,
+    tags: currentTagsText.split(',').map((tag) => tag.trim()).filter(Boolean),
+  })
+}
+
 export default function ArticleAdmin() {
   const [articles, setArticles] = useState<CmsArticleRecord[]>([])
   const [articleId, setArticleId] = useState<string | null>(null)
@@ -149,7 +194,14 @@ export default function ArticleAdmin() {
   const pendingBodyRef = useRef<RichTextNode | null>(null)
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const autoSavingRef = useRef(false)
+  const inFlightSaveRef = useRef<Promise<string> | null>(null)
+  const lastSavedSnapshotRef = useRef<string>(buildDraftSnapshot(emptyArticle(), '', emptyDocument))
+  const articleIdRef = useRef<string | null>(null)
   const hasRecoveredRef = useRef(false)
+
+  useEffect(() => {
+    articleIdRef.current = articleId
+  }, [articleId])
 
   async function uploadImageFile(file: File, alt: string) {
     if (!file.type.startsWith('image/') || file.size > 20 * 1024 * 1024) {
@@ -184,19 +236,14 @@ export default function ArticleAdmin() {
       payload.append('file', webp, 'article-image.webp')
       payload.append('alt', alt.trim())
       const response = await fetch('/api/admin/upload', { method: 'POST', body: payload })
-      const result: unknown = await response.json()
+      const result = await parseJsonResponse<Record<string, unknown>>(response, 'Unable to upload the image')
       if (!response.ok) {
-        const detail = typeof result === 'object' && result !== null && 'error' in result && typeof result.error === 'string'
+        const detail = typeof result.error === 'string'
           ? result.error
           : 'Unable to upload the image.'
         throw new Error(detail)
       }
-      if (
-        typeof result !== 'object' ||
-        result === null ||
-        !('url' in result) ||
-        typeof result.url !== 'string'
-      ) {
+      if (typeof result.url !== 'string') {
         throw new Error('Image upload returned an invalid response.')
       }
       return { url: result.url, width, height }
@@ -326,14 +373,20 @@ export default function ArticleAdmin() {
 
   const loadArticles = useCallback(async () => {
     const response = await fetch('/api/admin/articles')
-    const result = await response.json()
+    const result = await parseJsonResponse<{ error?: string; articles?: CmsArticleRecord[] }>(
+      response,
+      'Unable to load articles'
+    )
     if (!response.ok) throw new Error(result.error || 'Unable to load articles.')
-    setArticles(result.articles as CmsArticleRecord[])
+    setArticles((result.articles || []) as CmsArticleRecord[])
   }, [])
 
   async function loadRevisionHistory(id: string) {
     const response = await fetch(`/api/admin/articles/${id}/revisions`)
-    const result = await response.json()
+    const result = await parseJsonResponse<{ error?: string; revisions?: unknown }>(
+      response,
+      'Unable to load revision history'
+    )
     if (!response.ok) throw new Error(result.error || 'Unable to load revision history.')
     setRevisionHistory(Array.isArray(result.revisions)
       ? result.revisions.filter((revision: unknown): revision is { id: string; createdAt: string } =>
@@ -348,9 +401,12 @@ export default function ArticleAdmin() {
     let active = true
     fetch('/api/admin/articles')
       .then(async (response) => {
-        const result = await response.json()
+        const result = await parseJsonResponse<{ error?: string; articles?: CmsArticleRecord[] }>(
+          response,
+          'Unable to load articles'
+        )
         if (!response.ok) throw new Error(result.error || 'Unable to load articles.')
-        return result.articles as CmsArticleRecord[]
+        return (result.articles || []) as CmsArticleRecord[]
       })
       .then((loadedArticles) => {
         if (active) setArticles(loadedArticles)
@@ -371,8 +427,14 @@ export default function ArticleAdmin() {
     function handleEditorShortcut(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && editor?.isFocused) {
         event.preventDefault()
-        const href = window.prompt('Enter the link URL')
-        if (href) editor.chain().focus().extendMarkRange('link').setLink({ href }).run()
+        const rawHref = window.prompt('Enter the link URL')
+        if (!rawHref) return
+        const href = normalizeEditorHref(rawHref)
+        if (!href) {
+          setError('Use a valid http://, https://, mailto:, /, or # link URL.')
+          return
+        }
+        editor.chain().focus().extendMarkRange('link').setLink({ href }).run()
       }
     }
     window.addEventListener('keydown', handleEditorShortcut)
@@ -383,6 +445,12 @@ export default function ArticleAdmin() {
     if (!editor || !pendingBodyRef.current) return
     editor.commands.setContent(pendingBodyRef.current)
     pendingBodyRef.current = null
+  }, [editor])
+
+  const setEditorDocument = useCallback((document: RichTextNode) => {
+    setBodyText(getDocumentText(document))
+    if (editor) editor.commands.setContent(document)
+    else pendingBodyRef.current = document
   }, [editor])
 
   useEffect(() => {
@@ -402,6 +470,7 @@ export default function ArticleAdmin() {
       }
       const recoveredForm = { ...emptyArticle(), ...recovered.form }
       startTransition(() => {
+        articleIdRef.current = recovered.articleId
         setArticleId(recovered.articleId)
         setForm(recoveredForm)
         setTagsText(recovered.tagsText)
@@ -415,7 +484,7 @@ export default function ArticleAdmin() {
     } catch {
       localStorage.removeItem(localDraftKey)
     }
-  }, [editor])
+  }, [editor, setEditorDocument])
 
   useEffect(() => {
     const saveLocalDraft = () => {
@@ -449,10 +518,74 @@ export default function ArticleAdmin() {
     }
   }, [form, tagsText, bodyText, articleId, status, scheduledAt, scheduleTime])
 
+  const saveDraft = useCallback(async (allowIncomplete = false, refreshList = true): Promise<string> => {
+    if (!editor) throw new Error('The writing editor is still loading.')
+
+    if (inFlightSaveRef.current) {
+      await inFlightSaveRef.current.catch(() => undefined)
+    }
+
+    const runSave = async (): Promise<string> => {
+      const currentBody = editor.getJSON() as RichTextNode
+      const currentTags = tagsText.split(',').map((tag) => tag.trim()).filter(Boolean)
+      const activeId = articleIdRef.current
+      const payload = {
+        ...form,
+        slug: form.slug || slugify(form.title) || `draft-${Date.now()}`,
+        body: currentBody,
+        tags: currentTags,
+      }
+      const response = await fetch(
+        activeId ? `/api/admin/articles/${activeId}` : '/api/admin/articles',
+        {
+          method: activeId ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(allowIncomplete ? { 'X-Article-Draft': 'true' } : {}),
+          },
+          body: JSON.stringify(payload),
+        }
+      )
+      const result = await parseJsonResponse<{ error?: string; details?: unknown; id?: string }>(
+        response,
+        'Unable to save the article'
+      )
+      if (!response.ok) {
+        const details = Array.isArray(result.details) ? ` ${result.details.join(' ')}` : ''
+        throw new Error(`${result.error || 'Unable to save the article.'}${details}`)
+      }
+
+      const savedId = activeId || (typeof result.id === 'string' ? result.id : '')
+      if (!savedId) throw new Error('The server did not return an article ID.')
+
+      articleIdRef.current = savedId
+      lastSavedSnapshotRef.current = buildDraftSnapshot(form, tagsText, currentBody)
+      if (savedId !== articleId) setArticleId(savedId)
+      if (!allowIncomplete) {
+        setForm((current) => ({ ...current, slug: payload.slug, body: currentBody, tags: currentTags }))
+      }
+      if (refreshList) await loadArticles()
+      return savedId
+    }
+
+    const promise = runSave()
+    inFlightSaveRef.current = promise
+    try {
+      return await promise
+    } finally {
+      if (inFlightSaveRef.current === promise) {
+        inFlightSaveRef.current = null
+      }
+    }
+  }, [articleId, editor, form, loadArticles, tagsText])
+
   useEffect(() => {
-    if (status === 'published' || autoSavingRef.current) return
+    if (status === 'published' || !editor || autoSavingRef.current) return
     const hasContent = Boolean(form.title || form.slug || bodyText.trim() || tagsText)
     if (!hasContent) return
+
+    const currentSnapshot = buildDraftSnapshot(form, tagsText, form.body)
+    if (currentSnapshot === lastSavedSnapshotRef.current) return
 
     if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current)
     autoSaveTimerRef.current = setTimeout(async () => {
@@ -473,22 +606,19 @@ export default function ArticleAdmin() {
     return () => {
       if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current)
     }
-  }, [form, tagsText, bodyText, status, articleId])
+  }, [form, tagsText, bodyText, status, articleId, editor, saveDraft])
 
   function updateField<K extends keyof CmsArticleInput>(key: K, value: CmsArticleInput[K]) {
     setForm((current) => ({ ...current, [key]: value }))
   }
 
-  function setEditorDocument(document: RichTextNode) {
-    setBodyText(getDocumentText(document))
-    if (editor) editor.commands.setContent(document)
-    else pendingBodyRef.current = document
-  }
-
   function startNewArticle() {
     localStorage.removeItem(localDraftKey)
+    const fresh = emptyArticle()
+    articleIdRef.current = null
+    lastSavedSnapshotRef.current = buildDraftSnapshot(fresh, '', emptyDocument)
     setArticleId(null)
-    setForm(emptyArticle())
+    setForm(fresh)
     setTagsText('')
     setStatus('draft')
     setScheduledAt(null)
@@ -510,15 +640,13 @@ export default function ArticleAdmin() {
     setMessage('')
     try {
       const response = await fetch(`/api/admin/articles/${id}`)
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Unable to open the article.')
-      const article = result.article as CmsArticleRecord
-      setRevisionHistory([])
-      setArticleId(article.id)
-      setStatus(article.status)
-      setScheduledAt(article.scheduledAt)
-      setScheduleTime(toScheduleInput(article.scheduledAt))
-      setForm({
+      const result = await parseJsonResponse<{ error?: string; article?: CmsArticleRecord }>(
+        response,
+        'Unable to open the article'
+      )
+      if (!response.ok || !result.article) throw new Error(result.error || 'Unable to open the article.')
+      const article = result.article
+      const loadedForm: CmsArticleInput = {
         slug: article.slug,
         title: article.title,
         seoTitle: article.seoTitle,
@@ -543,8 +671,17 @@ export default function ArticleAdmin() {
         noindex: article.noindex || false,
         thumbnailWidth: article.thumbnailWidth || null,
         thumbnailHeight: article.thumbnailHeight || null,
-      })
-      setTagsText(article.tags.join(', '))
+      }
+      const loadedTagsText = article.tags.join(', ')
+      articleIdRef.current = article.id
+      lastSavedSnapshotRef.current = buildDraftSnapshot(loadedForm, loadedTagsText, article.body)
+      setRevisionHistory([])
+      setArticleId(article.id)
+      setStatus(article.status)
+      setScheduledAt(article.scheduledAt)
+      setScheduleTime(toScheduleInput(article.scheduledAt))
+      setForm(loadedForm)
+      setTagsText(loadedTagsText)
       setEditorDocument(article.body)
       setPreview(false)
       setMobilePreview(false)
@@ -554,39 +691,6 @@ export default function ArticleAdmin() {
     } finally {
       setBusy(false)
     }
-  }
-
-  async function saveDraft(allowIncomplete = false, refreshList = true): Promise<string> {
-    if (!editor) throw new Error('The writing editor is still loading.')
-
-    const payload = {
-      ...form,
-      slug: form.slug || slugify(form.title) || `draft-${Date.now()}`,
-      body: editor.getJSON(),
-      tags: tagsText.split(',').map((tag) => tag.trim()).filter(Boolean),
-    }
-    const response = await fetch(
-      articleId ? `/api/admin/articles/${articleId}` : '/api/admin/articles',
-      {
-        method: articleId ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(allowIncomplete ? { 'X-Article-Draft': 'true' } : {}),
-        },
-        body: JSON.stringify(payload),
-      }
-    )
-    const result = await response.json()
-    if (!response.ok) {
-      const details = Array.isArray(result.details) ? ` ${result.details.join(' ')}` : ''
-      throw new Error(`${result.error || 'Unable to save the article.'}${details}`)
-    }
-
-    const savedId = articleId || result.id
-    setArticleId(savedId)
-    setForm((current) => ({ ...current, body: editor.getJSON() as RichTextNode, tags: payload.tags }))
-    if (refreshList) await loadArticles()
-    return savedId
   }
 
   async function handleSave() {
@@ -612,8 +716,14 @@ export default function ArticleAdmin() {
       if (checklist.length > 0) throw new Error(`Complete the publish checklist: ${checklist.join(' ')}`)
       const id = await saveDraft()
       const response = await fetch(`/api/admin/publish/${id}`, { method: 'POST' })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Unable to publish the article.')
+      const result = await parseJsonResponse<{ error?: string; details?: unknown }>(
+        response,
+        'Unable to publish the article'
+      )
+      if (!response.ok) {
+        const details = Array.isArray(result.details) ? ` ${result.details.join(' ')}` : ''
+        throw new Error(`${result.error || 'Unable to publish the article.'}${details}`)
+      }
       setStatus('published')
       setScheduledAt(null)
       setScheduleTime('')
@@ -638,8 +748,14 @@ export default function ArticleAdmin() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scheduledAt: requestedTime }),
       })
-      const result = await response.json() as { error?: string; scheduledAt?: unknown }
-      if (!response.ok) throw new Error(result.error || 'Unable to schedule the article.')
+      const result = await parseJsonResponse<{ error?: string; details?: unknown; scheduledAt?: unknown }>(
+        response,
+        'Unable to schedule the article'
+      )
+      if (!response.ok) {
+        const details = Array.isArray(result.details) ? ` ${result.details.join(' ')}` : ''
+        throw new Error(`${result.error || 'Unable to schedule the article.'}${details}`)
+      }
       if (typeof result.scheduledAt !== 'string') {
         throw new Error('The schedule was saved, but its date could not be confirmed. Reload the article to verify it.')
       }
@@ -661,7 +777,10 @@ export default function ArticleAdmin() {
     setMessage('')
     try {
       const response = await fetch(`/api/admin/schedule/${articleId}`, { method: 'DELETE' })
-      const result = await response.json()
+      const result = await parseJsonResponse<{ error?: string }>(
+        response,
+        'Unable to cancel the schedule'
+      )
       if (!response.ok) throw new Error(result.error || 'Unable to cancel the schedule.')
       setScheduledAt(null)
       setScheduleTime('')
@@ -680,7 +799,10 @@ export default function ArticleAdmin() {
     setError('')
     try {
       const response = await fetch(`/api/admin/articles/${articleId}`, { method: 'DELETE' })
-      const result = await response.json()
+      const result = await parseJsonResponse<{ error?: string }>(
+        response,
+        'Unable to delete the draft'
+      )
       if (!response.ok) throw new Error(result.error || 'Unable to delete the draft.')
       startNewArticle()
       await loadArticles()
@@ -694,8 +816,13 @@ export default function ArticleAdmin() {
 
   function addLink() {
     if (!editor) return
-    const href = window.prompt('Enter the link URL')
-    if (!href) return
+    const rawHref = window.prompt('Enter the link URL')
+    if (!rawHref) return
+    const href = normalizeEditorHref(rawHref)
+    if (!href) {
+      setError('Use a valid http://, https://, mailto:, /, or # link URL.')
+      return
+    }
     editor.chain().focus().extendMarkRange('link').setLink({ href }).run()
   }
 
@@ -757,10 +884,20 @@ export default function ArticleAdmin() {
     setMessage('')
     try {
       const response = await fetch(`/api/admin/articles/${articleId}/revisions/${revisionId}`, { method: 'POST' })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Unable to restore the revision.')
+      const result = await parseJsonResponse<{ error?: string; details?: unknown; rebuildStarted?: boolean }>(
+        response,
+        'Unable to restore the revision'
+      )
+      if (!response.ok) {
+        const details = Array.isArray(result.details) ? ` ${result.details.join(' ')}` : ''
+        throw new Error(`${result.error || 'Unable to restore the revision.'}${details}`)
+      }
       await openArticle(articleId)
-      setMessage('Revision restored. The previous version is available in history.')
+      setMessage(
+        result.rebuildStarted
+          ? 'Revision restored and site rebuild started. The previous version is available in history.'
+          : 'Revision restored. The previous version is available in history.'
+      )
     } catch (restoreError) {
       setError(restoreError instanceof Error ? restoreError.message : 'Unable to restore the revision.')
     } finally {
@@ -811,7 +948,7 @@ export default function ArticleAdmin() {
   }
 
   return (
-    <main className={`mx-auto px-4 py-6 sm:px-6 lg:px-8 ${focusMode ? 'max-w-[1600px]' : 'max-w-[1600px]'}`}>
+    <div className={`mx-auto px-4 py-6 sm:px-6 lg:px-8 ${focusMode ? 'max-w-[1600px]' : 'max-w-[1600px]'}`}>
       {!focusMode && <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-[var(--brand-red)]">HelloMacha</p>
@@ -1156,6 +1293,6 @@ export default function ArticleAdmin() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { topicBySlug, topics } from '../topicData'
+import { formatArticleDate } from '../../../lib/article-classification'
 import { getCmsArticles } from '../../../lib/cms-content'
 
 export const dynamic = 'force-static'
@@ -35,7 +36,9 @@ function getTopicArticles(terms: string[]) {
       }
     }) : []
   const matchingFileArticles = fileArticles.filter((article) => article.matches)
-  const cmsArticles = getCmsArticles().map((article) => {
+  const cmsArticles = getCmsArticles()
+    .filter((article) => !article.noindex)
+    .map((article) => {
     const searchable = [
       article.title,
       article.seoDescription,
@@ -52,8 +55,11 @@ function getTopicArticles(terms: string[]) {
     }
   }).filter((article) => article.matches)
 
-  return [...matchingFileArticles, ...cmsArticles]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return [...matchingFileArticles, ...cmsArticles].sort((a, b) => {
+    const msA = a.date ? Date.parse(a.date) : 0
+    const msB = b.date ? Date.parse(b.date) : 0
+    return (Number.isFinite(msB) ? msB : 0) - (Number.isFinite(msA) ? msA : 0)
+  })
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
@@ -174,7 +180,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
       <nav className="mb-8 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link> <span className="px-2">/</span> {definition.name}
       </nav>
@@ -219,7 +225,9 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
           <div className="grid gap-5 md:grid-cols-2">
             {articles.map((article) => (
               <article key={article.slug} className="border border-[var(--line)] bg-white p-5">
-                <p className="text-xs text-[var(--muted)]">{article.date}</p>
+                {formatArticleDate(article.date) && (
+                  <p className="text-xs text-[var(--muted)]">{formatArticleDate(article.date)}</p>
+                )}
                 <h3 className="mt-2 text-xl font-bold text-[var(--ink)]">
                   <Link href={`/${article.slug}`} className="hover:text-[var(--brand-red)]">{article.title}</Link>
                 </h3>
@@ -242,6 +250,6 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

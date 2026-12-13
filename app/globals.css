@@ -223,10 +223,9 @@ img {
 
 .article-content hr,
 .prose hr {
-  display: none !important;
-  border: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 2rem;
 }
 
 .prose a {
@@ -294,12 +293,9 @@ img {
 
 .article-content :where(th, td) {
   border: 1px solid var(--line);
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
   vertical-align: top;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
   background: var(--surface);
-  padding: 1rem;
 }
 
 .article-content :where(code) {
@@ -347,8 +343,14 @@ html[data-theme='dark'] [class~="bg-[#f3e7e4]"] {
 html[data-theme='dark'] [class~="bg-white/80"],
 html[data-theme='dark'] [class~="bg-white/95"],
 html[data-theme='dark'] [class~="hover:bg-gray-50"]:hover,
-html[data-theme='dark'] [class~="hover:bg-gray-100"]:hover {
+html[data-theme='dark'] [class~="hover:bg-gray-100"]:hover,
+html[data-theme='dark'] [class~="hover:bg-red-50"]:hover {
   background-color: var(--surface-hover) !important;
+}
+
+html[data-theme='dark'] :is(.bg-red-50, .bg-green-50) {
+  background-color: var(--surface-hover) !important;
+  color: var(--ink) !important;
 }
 
 html[data-theme='dark'] [class~="bg-[var(--brand-red)]"],

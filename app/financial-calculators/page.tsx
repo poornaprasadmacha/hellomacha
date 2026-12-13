@@ -85,7 +85,7 @@ export default function CalculatorsPage() {
       <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Why use financial calculators?</h2>
         <div className="prose prose-sm mt-4 max-w-none text-[var(--muted)]">
-          <p>Financial calculators turn vague goals into concrete numbers. They help you answer questions like: How much should I invest monthly to reach ₹1 crore in 15 years-What will my expenses look like after 20 years of inflation-How long will my retirement corpus last if I withdraw ₹50,000 monthly?</p>
+          <p>Financial calculators turn vague goals into concrete numbers. They help you answer questions like: How much should I invest monthly to reach ₹1 crore in 15 years? What will my expenses look like after 20 years of inflation? How long will my retirement corpus last if I withdraw ₹50,000 monthly?</p>
           <p>Each calculator uses a financial formula and clearly shows the inputs behind its estimate. Change one variable at a time to compare scenarios such as different returns, timelines, or monthly contributions.</p>
           <p><strong>Use results as estimates, not promises.</strong> Taxes, fees, product terms, and market conditions may change what happens in practice. Review the assumptions and seek qualified advice for decisions specific to you.</p>
         </div>

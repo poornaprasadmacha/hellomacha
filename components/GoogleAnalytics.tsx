@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 
 const COOKIE_KEY = 'hellomacha-cookie-consent'
 const CONSENT_EVENT = 'hellomacha:cookie-consent'
@@ -15,7 +15,10 @@ declare global {
 
 export default function GoogleAnalytics() {
   const pathname = usePathname()
-  const previousPathname = useRef<string | null>(null)
+  const searchParams = useSearchParams()
+  const search = searchParams?.toString()
+  const currentUrl = search ? `${pathname}?${search}` : pathname
+  const previousUrl = useRef<string | null>(null)
 
   useEffect(() => {
     const initializeAnalytics = () => {
@@ -50,12 +53,12 @@ export default function GoogleAnalytics() {
   }, [])
 
   useEffect(() => {
-    const previousPath = previousPathname.current
-    previousPathname.current = pathname
+    const previous = previousUrl.current
+    previousUrl.current = currentUrl
 
     if (
-      previousPath === null ||
-      previousPath === pathname ||
+      previous === null ||
+      previous === currentUrl ||
       localStorage.getItem(COOKIE_KEY) !== 'accepted' ||
       !window.gtag
     ) {
@@ -63,11 +66,11 @@ export default function GoogleAnalytics() {
     }
 
     window.gtag('event', 'page_view', {
-      page_path: pathname,
-      page_location: `${window.location.origin}${pathname}`,
+      page_path: currentUrl,
+      page_location: `${window.location.origin}${currentUrl}`,
       page_title: document.title,
     })
-  }, [pathname])
+  }, [currentUrl])
 
   return null
 }

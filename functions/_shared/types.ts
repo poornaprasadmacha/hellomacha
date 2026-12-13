@@ -27,6 +27,7 @@ export interface CmsImageBucket {
     httpMetadata?: { contentType?: string }
     size: number
   } | null>
+  delete?: (key: string | string[]) => Promise<void>
 }
 
 export interface CmsEnvironment {

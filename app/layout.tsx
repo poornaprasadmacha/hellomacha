@@ -21,7 +21,6 @@ export const viewport: Viewport = {
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
-const FAVICON_URL = 'https://blogger.googleusercontent.com/img/a/AVvXsEi_qTT1QbSC9r3oXthk950ikDo1z6bBdeygo1iXS5TSQ8XOVWEz8gcNcbsXT1CJB75kYeSbv3Le3dfJ99rCDDa0THFlkdy0XS_cxhVCDNzKNb7aGrN3gFQ26kqV-3KCHpeOXH63ifxOrh-DSaFEb7gqStt_HtLnrnhGY38rEJJ469EoZOeGUwHQdYqTAhk'
 const OG_IMAGE_URL = 'https://hellomacha.com/og-image.png'
 
 const websiteSchema = {
@@ -77,10 +76,6 @@ export const metadata: Metadata = {
   applicationName: 'HelloMacha',
   authors: [{ name: 'HelloMacha' }],
   keywords: ['financial tips', 'tech reviews', 'money advice', 'product guides'],
-  robots: {
-    index: true,
-    follow: true,
-  },
   alternates: {
     canonical: 'https://hellomacha.com',
     languages: {
@@ -108,12 +103,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: FAVICON_URL },
       { url: '/favicon.ico' },
       { url: '/favicon.png', type: 'image/png' },
     ],
-    shortcut: FAVICON_URL,
-    apple: FAVICON_URL,
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
   appleWebApp: {
     capable: true,
@@ -148,7 +142,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--page)] text-[var(--ink)]" suppressHydrationWarning>

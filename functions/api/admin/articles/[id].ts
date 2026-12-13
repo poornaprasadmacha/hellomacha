@@ -1,5 +1,11 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
-import { validateArticleInput, normalizeDraftInput, getWordCount, serializeArticle } from '../../../_shared/cms'
+import {
+  extractMediaKeysFromArticle,
+  getWordCount,
+  normalizeDraftInput,
+  serializeArticle,
+  validateArticleInput,
+} from '../../../_shared/cms'
 import { jsonResponse, parseJsonRequest, requireSameOrigin } from '../../../_shared/http'
 import type { DatabaseArticle } from '../../../_shared/cms'
 import type { PagesContext } from '../../../_shared/types'
@@ -46,6 +52,13 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
       'SELECT * FROM cms_articles WHERE id = ?'
     ).bind(context.params.id).first<DatabaseArticle>()
     if (!currentArticle) return jsonResponse({ error: 'Article not found.' }, 404)
+    if (draftRequest && currentArticle.status !== 'draft') {
+      return jsonResponse({ error: 'Published articles must pass full validation when saving.' }, 409)
+    }
+
+    const effectiveSlug = draftRequest
+      ? (input.slug || currentArticle.slug || `draft-${currentArticle.id}`)
+      : input.slug
 
     const statements = []
     if (!draftRequest) {
@@ -65,7 +78,7 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
         thumbnail_width = ?, thumbnail_height = ?, word_count = ?, updated_at = ?
       WHERE id = ?`
     ).bind(
-      input.slug,
+      effectiveSlug,
       input.title,
       input.seoTitle,
       input.seoDescription,
@@ -117,13 +130,42 @@ export async function onRequestDelete(context: PagesContext): Promise<Response> 
   if (isAdminResponse(admin)) return admin
 
   try {
+    const draft = await context.env.CMS_DB.prepare(
+      'SELECT * FROM cms_articles WHERE id = ? AND status = ?'
+    ).bind(context.params.id, 'draft').first<DatabaseArticle>()
+    if (!draft) {
+      return jsonResponse({ error: 'Draft not found. Published articles cannot be deleted here.' }, 404)
+    }
+
     const result = await context.env.CMS_DB.prepare(
       'DELETE FROM cms_articles WHERE id = ? AND status = ?'
     ).bind(context.params.id, 'draft').run()
     if (!result.success) throw new Error('D1 did not delete the draft.')
-    return result.meta?.changes
-      ? jsonResponse({ deleted: true })
-      : jsonResponse({ error: 'Draft not found. Published articles cannot be deleted here.' }, 404)
+    if (!result.meta?.changes) {
+      return jsonResponse({ error: 'Draft not found. Published articles cannot be deleted here.' }, 404)
+    }
+
+    if (context.env.CMS_IMAGES?.delete) {
+      const candidateKeys = extractMediaKeysFromArticle(draft.thumbnail_url, serializeArticle(draft).body)
+      for (const key of candidateKeys) {
+        const mediaPath = `/api/media/${key}`
+        const [articleRef, revisionRef] = await Promise.all([
+          context.env.CMS_DB.prepare(
+            'SELECT id FROM cms_articles WHERE thumbnail_url = ? OR body_json LIKE ? LIMIT 1'
+          ).bind(mediaPath, `%${mediaPath}%`).first<{ id: string }>(),
+          context.env.CMS_DB.prepare(
+            'SELECT id FROM cms_article_revisions WHERE snapshot_json LIKE ? LIMIT 1'
+          ).bind(`%${mediaPath}%`).first<{ id: string }>(),
+        ])
+        if (!articleRef && !revisionRef) {
+          await context.env.CMS_IMAGES.delete(key).catch((cleanupError) => {
+            console.warn(`Failed to clean up orphaned media ${key}.`, cleanupError)
+          })
+        }
+      }
+    }
+
+    return jsonResponse({ deleted: true })
   } catch (error) {
     console.error('Failed to delete CMS draft.', error)
     return jsonResponse({ error: 'Unable to delete the draft right now.' }, 500)

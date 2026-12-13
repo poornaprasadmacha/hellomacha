@@ -177,15 +177,34 @@ function getTableOfContents(cmsBody: RichTextNode | undefined, mdxContent: strin
       .filter((item) => item.title && item.id)
   }
 
-  return mdxContent
-    .split(/\r?\n/)
-    .map((line) => line.match(/^##\s+(.+)$/))
-    .filter((match): match is RegExpMatchArray => Boolean(match))
-    .map((match) => {
-      const title = match[1].replace(/\*\*/g, '').replace(/[#*_`]/g, '').trim()
-      return { title, id: slugifyHeading(title), level: 2 }
-    })
-    .filter((item) => item.title && item.id)
+  const items: { title: string; id: string; level: number }[] = []
+  let inCodeFence = false
+  for (const line of mdxContent.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      inCodeFence = !inCodeFence
+      continue
+    }
+    if (inCodeFence) continue
+    const match = line.match(/^##\s+(.+)$/)
+    if (!match) continue
+    const title = match[1]
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/\*\*/g, '')
+      .replace(/[#*_`]/g, '')
+      .trim()
+    const id = slugifyHeading(title)
+    if (title && id) items.push({ title, id, level: 2 })
+  }
+  return items
+}
+
+function isSafeSourceUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+  } catch {
+    return false
+  }
 }
 
 function getReactText(children: ReactNode): string {
@@ -311,7 +330,17 @@ function getSlugsFromDirectory(directory: string): string[] {
 
 export function generateStaticParams(): { slug: string }[] {
   const articleSlugs = getSlugsFromDirectory(articlesDir)
-  const pageSlugs = getSlugsFromDirectory(pagesDir)
+  const shadowedStaticRoutes = new Set([
+    'about',
+    'cookie-policy',
+    'disclaimer',
+    'editorial-policy',
+    'privacy-policy',
+    'terms-and-conditions',
+  ])
+  const pageSlugs = getSlugsFromDirectory(pagesDir).filter(
+    (slug) => !shadowedStaticRoutes.has(slug)
+  )
 
   const allSlugs = [...articleSlugs, ...pageSlugs, ...getCmsArticleSlugs()]
 
@@ -720,7 +749,7 @@ export default async function DynamicSlugPage({
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(articleSchema),
+              __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
             }}
           />
         )}
@@ -729,9 +758,7 @@ export default async function DynamicSlugPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              breadcrumbSchema
-            ),
+            __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
           }}
         />
 
@@ -836,11 +863,15 @@ export default async function DynamicSlugPage({
           <section className="mt-10 border-t border-[var(--line)] pt-6">
             <h2 className="text-xl font-bold text-[var(--ink)]">Sources and references</h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
-              {data.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] underline-offset-2 hover:underline">
-                    {source.name}
-                  </a>
+              {data.sources.map((source, index) => (
+                <li key={`${source.url}-${index}`}>
+                  {isSafeSourceUrl(source.url) ? (
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[var(--brand-red)] underline-offset-2 hover:underline">
+                      {source.name}
+                    </a>
+                  ) : (
+                    <span>{source.name}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -860,7 +891,7 @@ export default async function DynamicSlugPage({
                     name: faq.question,
                     acceptedAnswer: { '@type': 'Answer', text: faq.answer },
                   })),
-                }),
+                }).replace(/</g, '\\u003c'),
               }}
             />
             <section className="mt-10 border-t border-[var(--line)] pt-6" aria-labelledby="article-faq-heading">
@@ -947,15 +978,13 @@ export default async function DynamicSlugPage({
   ------------------------------------------------------- */
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:px-6">
+    <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:px-6">
 
       {/* Breadcrumb Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema
-          ),
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
         }}
       />
 
@@ -963,6 +992,6 @@ export default async function DynamicSlugPage({
         <MDXRemote source={content} options={mdxRenderOptions} />
       </div>
 
-    </main>
+    </div>
   )
 }

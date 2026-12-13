@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
           About
@@ -83,6 +83,6 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

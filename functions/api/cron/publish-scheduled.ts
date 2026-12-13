@@ -1,3 +1,4 @@
+import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../_shared/cms'
 import { isPagesDeployHook } from '../../_shared/deploy'
 import { jsonResponse } from '../../_shared/http'
 import type { PagesContext } from '../../_shared/types'
@@ -6,12 +7,28 @@ interface ArticleId {
   id: string
 }
 
+async function constantTimeEquals(a: string, b: string): Promise<boolean> {
+  const encoder = new TextEncoder()
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ])
+  const bytesA = new Uint8Array(hashA)
+  const bytesB = new Uint8Array(hashB)
+  let diff = a.length === b.length ? 0 : 1
+  for (let index = 0; index < bytesA.length; index++) {
+    diff |= bytesA[index] ^ bytesB[index]
+  }
+  return diff === 0
+}
+
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const scheduleToken = context.env.CMS_SCHEDULE_TOKEN
   if (!scheduleToken) {
     return jsonResponse({ error: 'Scheduled publishing is not configured.' }, 503)
   }
-  if (context.request.headers.get('Authorization') !== `Bearer ${scheduleToken}`) {
+  const authorization = context.request.headers.get('Authorization') || ''
+  if (!(await constantTimeEquals(authorization, `Bearer ${scheduleToken}`))) {
     return jsonResponse({ error: 'Unauthorized.' }, 401)
   }
 
@@ -19,13 +36,19 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   try {
     const dueResult = await context.env.CMS_DB.prepare(
-      `SELECT id FROM cms_articles
+      `SELECT * FROM cms_articles
        WHERE status = 'draft' AND scheduled_at <= ? AND word_count >= 500`
-    ).bind(now).all<ArticleId>()
+    ).bind(now).all<DatabaseArticle>()
     if (!dueResult.success) throw new Error('D1 did not return scheduled articles.')
 
     let publishedCount = 0
     for (const article of dueResult.results || []) {
+      const validation = validateArticleInput(serializeArticle(article))
+      if (validation.errors.length) {
+        console.error(`Skipping scheduled publish for invalid article ${article.id}:`, validation.errors)
+        continue
+      }
+
       const result = await context.env.CMS_DB.prepare(
         `UPDATE cms_articles SET status = 'published',
           published_at = COALESCE(published_at, scheduled_at),

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TopicsPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha finance library</p>
       <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">Finance Topics</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">Browse focused guides and explanations by the decision you are trying to make.</p>
@@ -79,6 +79,6 @@ export default function TopicsPage() {
           Read our editorial policy
         </Link>
       </section>
-    </main>
+    </div>
   )
 }

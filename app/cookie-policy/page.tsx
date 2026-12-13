@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
           Cookie policy
@@ -60,6 +60,6 @@ export default function CookiePolicyPage() {
           If you have questions about this cookie policy, contact us at team.hellomacha@gmail.com.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
           Privacy policy
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">3. Cookies and tracking</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          The Site may use cookies or similar technologies to remember preferences and analyze traffic. You can control cookies through your browser settings. See our <Link href="/cookie-policy">Cookie Policy</Link> for details.
+          The Site may use cookies or similar technologies to remember preferences and analyze traffic. You can control cookies through your browser settings. See our <Link href="/cookie-policy" className="font-semibold text-[var(--brand-red)] hover:underline">Cookie Policy</Link> for details.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">4. Third-party links</h2>
@@ -64,6 +64,6 @@ export default function PrivacyPolicyPage() {
           If you have questions about this privacy policy, contact us at team.hellomacha@gmail.com.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

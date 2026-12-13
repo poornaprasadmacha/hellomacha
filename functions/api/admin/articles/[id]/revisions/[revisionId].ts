@@ -1,5 +1,12 @@
 import { isAdminResponse, requireAdmin } from '../../../../../_shared/auth'
-import { getWordCount, normalizeDraftInput, serializeArticle, type DatabaseArticle } from '../../../../../_shared/cms'
+import {
+  getWordCount,
+  normalizeDraftInput,
+  serializeArticle,
+  validateArticleInput,
+  type DatabaseArticle,
+} from '../../../../../_shared/cms'
+import { isPagesDeployHook } from '../../../../../_shared/deploy'
 import { jsonResponse, requireSameOrigin } from '../../../../../_shared/http'
 import type { PagesContext } from '../../../../../_shared/types'
 
@@ -26,8 +33,21 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     if (!current) return jsonResponse({ error: 'Article not found.' }, 404)
     if (!revision) return jsonResponse({ error: 'Revision not found.' }, 404)
 
-    const restored = normalizeDraftInput(JSON.parse(revision.snapshot_json))
+    const parsedSnapshot: unknown = JSON.parse(revision.snapshot_json)
+    let restored = normalizeDraftInput(parsedSnapshot)
+    if (current.status === 'published') {
+      const validation = validateArticleInput(parsedSnapshot)
+      if (validation.errors.length || !validation.input) {
+        return jsonResponse({
+          error: 'This revision does not meet current publish requirements.',
+          details: validation.errors,
+        }, 400)
+      }
+      restored = validation.input
+    }
+
     const now = new Date().toISOString()
+    const effectiveSlug = restored.slug || current.slug || `draft-${current.id}`
     const statements = [
       context.env.CMS_DB.prepare(
         `INSERT INTO cms_article_revisions (id, article_id, snapshot_json, created_at)
@@ -40,10 +60,10 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
           thumbnail_alt = ?, thumbnail_credit = ?, author = ?, author_credentials = ?,
           reviewer = ?, reviewer_credentials = ?, last_updated_date = ?, sources_json = ?,
           affiliate_disclosure = ?, faqs_json = ?, canonical_url = ?, noindex = ?,
-          thumbnail_width = ?, thumbnail_height = ?, word_count = ?, updated_at = ?
+          thumbnail_width = ?, thumbnail_height = ?, word_count = ?, rebuild_pending = ?, updated_at = ?
          WHERE id = ?`
       ).bind(
-        restored.slug || current.slug,
+        effectiveSlug,
         restored.title,
         restored.seoTitle,
         restored.seoDescription,
@@ -68,6 +88,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         restored.thumbnailWidth,
         restored.thumbnailHeight,
         getWordCount(restored.body),
+        current.status === 'published' ? 1 : 0,
         now,
         context.params.id
       ),
@@ -75,7 +96,19 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     const results = await context.env.CMS_DB.batch(statements)
     if (results.some((result) => !result.success)) throw new Error('D1 did not restore the article revision.')
 
-    return jsonResponse({ id: context.params.id, updatedAt: now })
+    let rebuildStarted = false
+    const deployHook = context.env.PAGES_DEPLOY_HOOK_URL
+    if (current.status === 'published' && deployHook && isPagesDeployHook(deployHook)) {
+      const deployResponse = await fetch(deployHook, { method: 'POST' })
+      if (deployResponse.ok) {
+        rebuildStarted = true
+        await context.env.CMS_DB.prepare(
+          `UPDATE cms_articles SET rebuild_pending = 0 WHERE id = ? AND status = 'published'`
+        ).bind(context.params.id).run()
+      }
+    }
+
+    return jsonResponse({ id: context.params.id, updatedAt: now, rebuildStarted })
   } catch (error) {
     console.error('Failed to restore CMS article revision.', error)
     return jsonResponse({ error: 'Unable to restore that revision right now.' }, 500)

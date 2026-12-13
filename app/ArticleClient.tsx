@@ -198,44 +198,62 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
 
   return (
     <div className="pb-8">
-      {searchQuery ? (
-        <div className="mb-5">
-          <h1 className="font-serif text-3xl font-bold text-[var(--ink)]">Search results</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'result' : 'results'} for{' '}
-            <strong className="text-[var(--ink)]">“{searchQuery}”</strong>
-          </p>
-        </div>
-      ) : (
-        <section className="mb-8 border-b border-[var(--line)] pb-7">
-          <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
-            Clear answers for everyday decisions.
-          </h1>
-          <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-2xl text-base leading-7 text-[var(--muted)]">
-              Practical guides for money, business and buying decisions in India.
-            </p>
-            <form action="/" method="get" className="w-full sm:max-w-sm">
-              <label htmlFor="homepage-search" className="sr-only">Search guides</label>
-              <div className="search-pill">
-                <FiSearch size={16} aria-hidden="true" />
-                <input
-                  id="homepage-search"
-                  type="search"
-                  name="q"
-                  value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="Search guides..."
-                />
-              </div>
-            </form>
-          </div>
-        </section>
-      )}
+      <section className="mb-8 border-b border-[var(--line)] pb-7">
+        {searchQuery ? (
+          <>
+            <h1 className="font-serif text-3xl font-bold text-[var(--ink)]">Search results</h1>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-[var(--muted)]">
+                Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'result' : 'results'} for{' '}
+                <strong className="text-[var(--ink)]">“{searchQuery}”</strong>
+              </p>
+              <form action="/" method="get" className="w-full sm:max-w-sm">
+                <label htmlFor="homepage-search" className="sr-only">Search guides</label>
+                <div className="search-pill">
+                  <FiSearch size={16} aria-hidden="true" />
+                  <input
+                    id="homepage-search"
+                    type="search"
+                    name="q"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Search guides..."
+                  />
+                </div>
+              </form>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
+              Clear answers for everyday decisions.
+            </h1>
+            <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-2xl text-base leading-7 text-[var(--muted)]">
+                Practical guides for money, business and buying decisions in India.
+              </p>
+              <form action="/" method="get" className="w-full sm:max-w-sm">
+                <label htmlFor="homepage-search" className="sr-only">Search guides</label>
+                <div className="search-pill">
+                  <FiSearch size={16} aria-hidden="true" />
+                  <input
+                    id="homepage-search"
+                    type="search"
+                    name="q"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Search guides..."
+                  />
+                </div>
+              </form>
+            </div>
+          </>
+        )}
+      </section>
 
       <section className="mb-12" aria-labelledby="featured-heading">
         <div className="grid overflow-hidden border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[1.1fr_0.9fr]">
-          <Link href={`/${featured.slug}`} className="relative block aspect-[16/9] bg-[var(--surface-hover)] lg:aspect-auto lg:min-h-[390px]">
+          <Link href={`/${featured.slug}`} className="relative block aspect-[16/9] self-center bg-[var(--surface-hover)]">
             <img
               src={featuredImageSources?.src ?? featured.thumbnail}
               srcSet={featuredImageSources?.srcSet}
@@ -246,7 +264,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
               decoding="async"
               width={1200}
               height={675}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="h-full w-full object-cover"
             />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
@@ -281,7 +299,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
             <h2 id="latest-heading" className="font-serif text-2xl font-bold text-[var(--ink)]">
               {searchQuery ? 'More results' : 'The Latest'}
             </h2>
-            <span className="text-sm text-[var(--muted)]">{otherArticles.length} guides</span>
+            <span className="text-sm text-[var(--muted)]">{filteredArticles.length} guides</span>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {latestArticles.map((article) => <ArticleCard key={article.slug} article={article} />)}

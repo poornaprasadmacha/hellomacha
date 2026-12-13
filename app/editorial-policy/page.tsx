@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Editorial Policy -HelloMacha',
+  title: 'Editorial Policy | HelloMacha',
   description: 'HelloMacha editorial policy: how we research, write, source, and update every guide. Source-first, India context, kept current.',
   alternates: {
     canonical: 'https://hellomacha.com/editorial-policy',
   },
   openGraph: {
-    title: 'Editorial Policy -HelloMacha',
+    title: 'Editorial Policy | HelloMacha',
     description: 'How HelloMacha researches, writes, sources, and updates every finance and consumer guide.',
     url: 'https://hellomacha.com/editorial-policy',
     siteName: 'HelloMacha',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function EditorialPolicyPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
           Editorial policy
@@ -65,7 +65,7 @@ export default function EditorialPolicyPage() {
           Every article carries a visible byline linking to the author&apos;s profile page, which describes their background, focus areas, and writing philosophy. Readers can contact the editorial team at{' '}
           <a href="mailto:team.hellomacha@gmail.com" className="text-[var(--brand-red)] hover:underline">
             team.hellomacha@gmail.com
-          </a>
+          </a>{' '}
           with questions, corrections, or topic suggestions.
         </p>
 
@@ -74,6 +74,6 @@ export default function EditorialPolicyPage() {
           If you spot an error or outdated information, email us with the article URL and the correction needed. We review credible reports and publish corrections with a note on what changed and when.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

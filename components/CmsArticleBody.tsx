@@ -4,7 +4,7 @@ import type { RichTextNode } from '../functions/_shared/cms'
 
 function isSafeHref(value: unknown): value is string {
   if (typeof value !== 'string') return false
-  if (value.startsWith('/') && !value.startsWith('//')) return true
+  if ((value.startsWith('/') && !value.startsWith('//')) || value.startsWith('#')) return true
 
   try {
     const url = new URL(value)
@@ -53,6 +53,11 @@ function renderText(node: RichTextNode, key: string): ReactNode {
   return <span key={key}>{content}</span>
 }
 
+function extractNodeText(node: RichTextNode): string {
+  if (node.type === 'text') return node.text || ''
+  return (node.content || []).map(extractNodeText).join('')
+}
+
 function renderNode(node: RichTextNode, key: string): ReactNode {
   const children = (node.content || []).map((child, index) => renderNode(child, `${key}-${index}`))
 
@@ -64,13 +69,14 @@ function renderNode(node: RichTextNode, key: string): ReactNode {
     case 'heading': {
       const level = Number(node.attrs?.level)
       const className = 'mb-4 mt-8 font-heading font-bold leading-tight text-[var(--ink)]'
-      const plainText = ((node.content || []).map((child) => child.text || '').join('').trim())
-      const id = plainText
+      const plainText = extractNodeText(node).trim()
+      const slug = plainText
         .toLowerCase()
         .normalize('NFKD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '')
+      const id = slug || undefined
       if (level === 2) return <h2 id={id} key={key} className={`${className} scroll-mt-24 text-2xl sm:text-3xl`}>{children}</h2>
       if (level === 3) return <h3 id={id} key={key} className={`${className} scroll-mt-24 text-xl sm:text-2xl`}>{children}</h3>
       if (level === 4) return <h4 id={id} key={key} className={`${className} scroll-mt-24 text-lg sm:text-xl`}>{children}</h4>

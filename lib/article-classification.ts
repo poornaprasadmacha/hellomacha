@@ -99,9 +99,11 @@ const topicLinks: Record<string, ArticleTopicLink[]> = {
 }
 
 export function getArticleSection(slug: string, category = ''): ArticleSection {
-  if (businessArticles.has(slug) || category.toLowerCase().includes('business')) return 'Business'
+  const normalizedSlug = slug.toLowerCase()
+  const normalizedCategory = category.toLowerCase()
+  if (businessArticles.has(normalizedSlug) || normalizedCategory.includes('business')) return 'Business'
   if (
-    techReviewArticles.has(slug) ||
+    techReviewArticles.has(normalizedSlug) ||
     /technology|tech review|appliance|consumer product/i.test(category)
   ) {
     return 'Tech Reviews'
@@ -110,39 +112,38 @@ export function getArticleSection(slug: string, category = ''): ArticleSection {
 }
 
 export function getArticleTopicLinks(slug: string, category = ''): ArticleTopicLink[] {
-  if (getArticleSection(slug, category) === 'Business') return topicLinks.business
-  if (getArticleSection(slug, category) === 'Tech Reviews') return topicLinks.tech
+  const normalizedSlug = slug.toLowerCase()
+  const normalizedCategory = category.toLowerCase()
+  if (getArticleSection(normalizedSlug, category) === 'Business') return topicLinks.business
+  if (getArticleSection(normalizedSlug, category) === 'Tech Reviews') return topicLinks.tech
 
-  if (
-    slug === 'PM-Shram-Yogi-Maandhan-Yojana' ||
-    slug === 'pm-shram-yogi-maandhan-yojana'
-  ) {
+  if (normalizedSlug === 'pm-shram-yogi-maandhan-yojana') {
     return topicLinks.government
   }
   if (
-    slug === 'file-itr-self-own' ||
-    slug === 'how-to-file-itr-online-india' ||
-    slug === 'upi-charges-2026'
+    normalizedSlug === 'file-itr-self-own' ||
+    normalizedSlug === 'how-to-file-itr-online-india' ||
+    normalizedSlug === 'upi-charges-2026'
   ) {
     return topicLinks.tax
   }
   if (
-    slug.includes('mutual-fund') ||
-    slug.includes('gold-etf') ||
-    slug.includes('dividend-reinvestment') ||
-    slug.includes('passive-income')
+    normalizedSlug.includes('mutual-fund') ||
+    normalizedSlug.includes('gold-etf') ||
+    normalizedSlug.includes('dividend-reinvestment') ||
+    normalizedSlug.includes('passive-income')
   ) {
     return topicLinks.investing
   }
-  if (slug.includes('epf') || slug.includes('retirement') || slug.includes('pension')) {
+  if (normalizedSlug.includes('epf') || normalizedSlug.includes('retirement') || normalizedSlug.includes('pension')) {
     return topicLinks.retirement
   }
-  if (slug.includes('loan') || slug.includes('debt') || slug.includes('credit')) {
+  if (normalizedSlug.includes('loan') || normalizedSlug.includes('debt') || normalizedSlug.includes('credit')) {
     return topicLinks.debt
   }
-  if (/tax|itr/.test(category.toLowerCase())) return topicLinks.tax
-  if (/invest|fund|sip/.test(category.toLowerCase())) return topicLinks.investing
-  if (/retire|pension|epf/.test(category.toLowerCase())) return topicLinks.retirement
-  if (/loan|debt|credit/.test(category.toLowerCase())) return topicLinks.debt
+  if (/tax|itr/.test(normalizedCategory)) return topicLinks.tax
+  if (/invest|fund|sip/.test(normalizedCategory)) return topicLinks.investing
+  if (/retire|pension|epf/.test(normalizedCategory)) return topicLinks.retirement
+  if (/loan|debt|credit/.test(normalizedCategory)) return topicLinks.debt
   return topicLinks.money
 }

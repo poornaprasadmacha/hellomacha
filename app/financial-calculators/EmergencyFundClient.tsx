@@ -122,6 +122,30 @@ function MoneyInput({
   )
 }
 
+function parseStoredEmergencyFund(raw: string): Partial<EmergencyFundValues> {
+  const parsed: unknown = JSON.parse(raw)
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
+  const record = parsed as Record<string, unknown>
+  const validated: Partial<EmergencyFundValues> = {}
+  const numericKeys: (keyof Omit<EmergencyFundValues, 'employment' | 'healthCosts'>)[] = [
+    'housing', 'utilities', 'groceries', 'insurance', 'transport', 'childcare',
+    'debt', 'other', 'currentSavings', 'monthlySaving', 'coverageMonths', 'dependents', 'targetMonths',
+  ]
+  for (const key of numericKeys) {
+    const val = record[key]
+    if (typeof val === 'number' && Number.isFinite(val) && val >= 0) {
+      validated[key] = val
+    }
+  }
+  if (typeof record.healthCosts === 'boolean') {
+    validated.healthCosts = record.healthCosts
+  }
+  if (typeof record.employment === 'string' && record.employment in employmentLabels) {
+    validated.employment = record.employment as EmploymentType
+  }
+  return validated
+}
+
 export default function EmergencyFundClient() {
   const [values, setValues] = useState<EmergencyFundValues>(defaults)
   const [isLoaded, setIsLoaded] = useState(false)
@@ -131,7 +155,7 @@ export default function EmergencyFundClient() {
     const timer = window.setTimeout(() => {
       try {
         const stored = window.localStorage.getItem(STORAGE_KEY)
-        if (stored) setValues({ ...defaults, ...JSON.parse(stored) })
+        if (stored) setValues({ ...defaults, ...parseStoredEmergencyFund(stored) })
       } catch {
         // Keep the default inputs if browser storage is unavailable or invalid.
       } finally {

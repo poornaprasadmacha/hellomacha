@@ -125,7 +125,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function safeUrl(value: string): boolean {
-  if (value.startsWith('/') && !value.startsWith('//')) return true
+  if ((value.startsWith('/') && !value.startsWith('//')) || value.startsWith('#')) return true
 
   try {
     const url = new URL(value)
@@ -360,6 +360,92 @@ export function validateArticleInput(value: unknown): {
   return { input, errors }
 }
 
+function sanitizeDraftNode(value: unknown, depth = 0): RichTextNode | null {
+  if (!isRecord(value) || depth > 20 || typeof value.type !== 'string') return null
+  if (!allowedNodes.has(value.type)) return null
+
+  if (value.type === 'text') {
+    if (typeof value.text !== 'string') return null
+    const marks = Array.isArray(value.marks)
+      ? value.marks.filter((mark): mark is RichTextMark => {
+          if (!isRecord(mark) || typeof mark.type !== 'string' || !allowedMarks.has(mark.type)) return false
+          if (mark.type === 'link') {
+            return isRecord(mark.attrs) && typeof mark.attrs.href === 'string' && safeUrl(mark.attrs.href)
+          }
+          return true
+        })
+      : undefined
+
+    return {
+      type: 'text',
+      text: value.text,
+      ...(marks && marks.length > 0 ? { marks } : {}),
+    }
+  }
+
+  if (value.type === 'image') {
+    if (
+      !isRecord(value.attrs) ||
+      typeof value.attrs.src !== 'string' ||
+      !safeImageUrl(value.attrs.src) ||
+      typeof value.attrs.alt !== 'string'
+    ) {
+      return null
+    }
+    const attrs: Record<string, unknown> = {
+      src: value.attrs.src,
+      alt: value.attrs.alt,
+    }
+    if (Number.isInteger(value.attrs.width) && Number(value.attrs.width) >= 1) {
+      attrs.width = Number(value.attrs.width)
+    }
+    if (Number.isInteger(value.attrs.height) && Number(value.attrs.height) >= 1) {
+      attrs.height = Number(value.attrs.height)
+    }
+    return { type: 'image', attrs }
+  }
+
+  if (value.type === 'heading') {
+    const level = isRecord(value.attrs) && [2, 3, 4, 5, 6].includes(Number(value.attrs.level))
+      ? Number(value.attrs.level)
+      : 2
+    const content = Array.isArray(value.content)
+      ? value.content
+          .map((child) => sanitizeDraftNode(child, depth + 1))
+          .filter((child): child is RichTextNode => child !== null)
+      : undefined
+    return { type: 'heading', attrs: { level }, ...(content ? { content } : {}) }
+  }
+
+  const content = Array.isArray(value.content)
+    ? value.content
+        .map((child) => sanitizeDraftNode(child, depth + 1))
+        .filter((child): child is RichTextNode => child !== null)
+    : undefined
+
+  return {
+    type: value.type,
+    ...(isRecord(value.attrs) ? { attrs: value.attrs } : {}),
+    ...(content ? { content } : {}),
+  }
+}
+
+export function extractMediaKeysFromArticle(thumbnailUrl: string | null | undefined, body: RichTextNode): string[] {
+  const keys = new Set<string>()
+  const addUrl = (url: unknown) => {
+    if (typeof url !== 'string' || !url.startsWith('/api/media/')) return
+    const key = url.slice('/api/media/'.length).split('?')[0]
+    if (/^[a-zA-Z0-9._-]+$/.test(key)) keys.add(key)
+  }
+  const walk = (node: RichTextNode) => {
+    if (node.type === 'image') addUrl(node.attrs?.src)
+    for (const child of node.content || []) walk(child)
+  }
+  addUrl(thumbnailUrl)
+  walk(body)
+  return [...keys]
+}
+
 export function normalizeDraftInput(value: unknown): CmsArticleInput {
   if (!isRecord(value)) return {
     slug: '',
@@ -388,8 +474,11 @@ export function normalizeDraftInput(value: unknown): CmsArticleInput {
     thumbnailHeight: null,
   }
 
-  const body = validateNode(value.body) && (value.body as RichTextNode).type === 'doc'
-    ? value.body as RichTextNode
+  const sanitizedBody = sanitizeDraftNode(value.body)
+  const body = sanitizedBody && sanitizedBody.type === 'doc'
+    ? (sanitizedBody.content && sanitizedBody.content.length > 0
+        ? sanitizedBody
+        : { type: 'doc', content: [{ type: 'paragraph' }] })
     : { type: 'doc', content: [{ type: 'paragraph' }] }
 
   const slug = cleanString(value.slug)

@@ -1,4 +1,5 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
+import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../../_shared/cms'
 import { jsonResponse, parseJsonRequest, requireSameOrigin } from '../../../_shared/http'
 import type { PagesContext } from '../../../_shared/types'
 
@@ -37,14 +38,21 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   try {
     const article = await context.env.CMS_DB.prepare(
-      'SELECT status, word_count FROM cms_articles WHERE id = ?'
-    ).bind(context.params.id).first<{ status: 'draft' | 'published'; word_count: number }>()
+      'SELECT * FROM cms_articles WHERE id = ?'
+    ).bind(context.params.id).first<DatabaseArticle>()
     if (!article) return jsonResponse({ error: 'Article not found.' }, 404)
     if (article.status !== 'draft') {
       return jsonResponse({ error: 'Only drafts can be scheduled.' }, 409)
     }
     if (article.word_count < 500) {
       return jsonResponse({ error: 'Add at least 500 words before scheduling this article.' }, 400)
+    }
+    const validation = validateArticleInput(serializeArticle(article))
+    if (validation.errors.length) {
+      return jsonResponse({
+        error: 'Complete the publish checklist before scheduling.',
+        details: validation.errors,
+      }, 400)
     }
 
     const scheduledAt = scheduledDate.toISOString()

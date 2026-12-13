@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
+import { formatArticleDate, getArticleSection } from '@/lib/article-classification'
 import {
   FiBookOpen,
   FiTrendingUp,
@@ -56,16 +57,23 @@ export default function LearnClient({ articles }: LearnClientProps) {
     }
   }, [monthlyInvest, returnRate, years])
 
-  // Infer category for each article based on title/slug keywords
+  // Classify each article consistently using section rules + real estate keywords
   const categorizedArticles = useMemo(() => {
     return articles.map((article) => {
+      const section = getArticleSection(article.slug, article.category)
       const text = `${article.slug} ${article.title} ${article.description}`.toLowerCase()
       let cat = 'Finance'
-      if (text.includes('laptop') || text.includes('tech') || text.includes('dishwasher') || text.includes('oil')) {
+      if (section === 'Tech Reviews') {
         cat = 'Tech & Lifestyle'
-      } else if (text.includes('business') || text.includes('job') || text.includes('pricing') || text.includes('story') || text.includes('vdumpling')) {
+      } else if (section === 'Business') {
         cat = 'Business'
-      } else if (text.includes('land') || text.includes('real estate') || text.includes('loan') || text.includes('house')) {
+      } else if (
+        text.includes('land') ||
+        text.includes('real estate') ||
+        text.includes('home loan') ||
+        text.includes('rent vs buy') ||
+        text.includes('house')
+      ) {
         cat = 'Real Estate'
       }
       return { ...article, category: cat }
@@ -230,10 +238,11 @@ export default function LearnClient({ articles }: LearnClientProps) {
             {/* Monthly Investment Slider */}
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
-                <label className="text-[var(--ink)]">Monthly Investment</label>
+                <label htmlFor="sip-monthly" className="text-[var(--ink)]">Monthly Investment</label>
                 <span className="font-bold text-[var(--brand-red)] font-mono">{formatCurrency(monthlyInvest)}</span>
               </div>
               <input
+                id="sip-monthly"
                 type="range"
                 min={500}
                 max={100000}
@@ -252,10 +261,11 @@ export default function LearnClient({ articles }: LearnClientProps) {
             {/* Expected Annual Return % Slider */}
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
-                <label className="text-[var(--ink)]">Expected Return Rate (p.a.)</label>
+                <label htmlFor="sip-return" className="text-[var(--ink)]">Expected Return Rate (p.a.)</label>
                 <span className="font-bold text-[var(--brand-red)] font-mono">{returnRate}%</span>
               </div>
               <input
+                id="sip-return"
                 type="range"
                 min={1}
                 max={30}
@@ -274,10 +284,11 @@ export default function LearnClient({ articles }: LearnClientProps) {
             {/* Investment Duration Slider */}
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
-                <label className="text-[var(--ink)]">Time Horizon</label>
+                <label htmlFor="sip-years" className="text-[var(--ink)]">Time Horizon</label>
                 <span className="font-bold text-[var(--brand-red)] font-mono">{years} Years</span>
               </div>
               <input
+                id="sip-years"
                 type="range"
                 min={1}
                 max={30}
@@ -365,9 +376,10 @@ export default function LearnClient({ articles }: LearnClientProps) {
 
         {/* Search Bar Input */}
         <div className="search-pill mb-8 w-full max-w-md">
-          <span className="icon"><FiSearch size={16} /></span>
+          <span className="icon"><FiSearch size={16} aria-hidden="true" /></span>
           <input
             type="text"
+            aria-label="Search guides by title or keyword"
             placeholder="Search guides by title or keyword..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -400,7 +412,9 @@ export default function LearnClient({ articles }: LearnClientProps) {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-red)] bg-[#fdf2f2] px-2 py-0.5">
                       {article.category}
                     </span>
-                    <span className="text-xs text-[var(--muted)]">{article.date}</span>
+                    {formatArticleDate(article.date) && (
+                      <span className="text-xs text-[var(--muted)]">{formatArticleDate(article.date)}</span>
+                    )}
                   </div>
 
                   <h3 className="font-bold text-base text-[var(--ink)] group-hover:text-[var(--brand-red)] transition mb-2 line-clamp-2">

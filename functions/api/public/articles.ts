@@ -9,7 +9,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
         `SELECT slug, title, excerpt, category, thumbnail_url, author,
           published_at, updated_at, word_count
          FROM cms_articles
-         WHERE status = 'published'
+         WHERE status = 'published' AND noindex = 0
          ORDER BY published_at DESC`
       ).all<{
         slug: string

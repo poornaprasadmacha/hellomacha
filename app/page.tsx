@@ -79,7 +79,9 @@ function getArticles(): ArticleMeta[] {
       }
     })
 
-  const cmsArticles = getCmsArticles().map((article) => ({
+  const cmsArticles = getCmsArticles()
+    .filter((article) => !article.noindex)
+    .map((article) => ({
     slug: article.slug,
     title: article.title,
     thumbnail: article.thumbnailUrl || '/icon.png',
@@ -108,7 +110,7 @@ export default function HomePage() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold text-[var(--ink)] sm:text-4xl">Why HelloMacha</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-            We exist to help Indian households make better financial and purchase decisions with confidence. Every guide is researched from primary sources -RBI circulars, SEBI regulations, Income Tax Act, government gazettes, and manufacturer specifications -and written in plain language anyone can use.
+            We exist to help Indian households make better financial and purchase decisions with confidence. Every guide is researched from primary sources — RBI circulars, SEBI regulations, Income Tax Act, government gazettes, and manufacturer specifications — and written in plain language anyone can use.
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
             From EPF withdrawal rules and mutual fund taxation to TV buying guides and laptop comparisons, we cover the everyday money and consumer decisions that affect your household budget. Our editorial approach prioritizes evidence over opinion, and we update content whenever rules, rates, or prices change.
@@ -118,7 +120,7 @@ export default function HomePage() {
               <FiShield className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Evidence-first editorial</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                Every guide cites primary sources -RBI circulars, SEBI regulations, Income Tax Act, government gazettes, manufacturer specifications. We link to official documents so you can verify.
+                Every guide cites primary sources — RBI circulars, SEBI regulations, Income Tax Act, government gazettes, manufacturer specifications. We link to official documents so you can verify.
               </p>
             </article>
             <article className="border border-[var(--line)] bg-white p-6">
@@ -132,7 +134,7 @@ export default function HomePage() {
               <FiUsers className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Built for Indian realities</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                Tax slabs, EPF rules, mutual fund taxation, government schemes, home loan math -all specific to India. We update when rules, rates, or prices change.
+                Tax slabs, EPF rules, mutual fund taxation, government schemes, home loan math — all specific to India. We update when rules, rates, or prices change.
               </p>
             </article>
           </div>

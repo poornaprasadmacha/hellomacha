@@ -41,7 +41,7 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
       <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
           Contact
@@ -100,6 +100,6 @@ export default function ContactPage() {
           <Link href="/authors/sivarama-krishna" className="font-semibold text-[var(--brand-red)] hover:underline">Our authors</Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
