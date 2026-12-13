@@ -218,20 +218,20 @@ export default function EmergencyFundClient() {
         <span>Emergency Fund Calculator</span>
       </nav>
 
-      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-white to-[#fff1ed] p-5 sm:p-8 lg:p-10">
-        <h1 className="font-heading text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
+      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+        <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
           Build a practical cash buffer from your essential monthly expenses, income stability, dependants, health costs, and current savings.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> Runs in your browser</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> Saves only on this device</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5"><FiCheck className="text-[var(--brand-red)]" /> India-focused estimates</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> Runs in your browser</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> Saves only on this device</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> India-focused estimates</span>
         </div>
       </section>
 
       <section className="grid grid-cols-1 gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold text-[var(--ink)]">Your essential monthly expenses</h2>
@@ -290,37 +290,39 @@ export default function EmergencyFundClient() {
           </div>
         </div>
 
-        <aside className="h-fit rounded-2xl border border-[var(--brand-red)]/20 bg-white p-4 shadow-sm xl:sticky xl:top-24 sm:p-5">
-          <div className="rounded-xl bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-5 text-white sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/80">Recommended target</p>
-            <p aria-live="polite" aria-atomic="true" className="mt-3 break-words font-mono text-4xl font-extrabold sm:text-5xl">{formatCurrency(result.target)}</p>
+        <aside className="h-fit overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] xl:sticky xl:top-24">
+          <div className="bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-6 text-white sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/85">Recommended target</p>
+            <p aria-live="polite" aria-atomic="true" className="mt-3 break-words text-4xl font-extrabold tabular-nums sm:text-5xl">{formatCurrency(result.target)}</p>
             <p className="mt-2 text-sm text-white/85">{result.recommendedMonths} months of essential expenses</p>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Monthly essentials</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.essentialExpenses)}</p></div>
-            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Current coverage</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{result.currentMonths.toFixed(1)} mo</p></div>
-            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Savings gap</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(result.gap)}</p></div>
-            <div className="rounded-lg border border-[var(--line)] bg-white p-4"><p className="text-xs text-[var(--muted)]">Planned monthly save</p><p className="mt-1 font-mono text-lg font-bold text-[var(--ink)]">{formatCurrency(values.monthlySaving)}</p></div>
-          </div>
+          <div className="p-5 sm:p-6">
+            <div className="grid grid-cols-2 gap-4 border-b border-[var(--line)] pb-5">
+              <div><p className="text-xs text-[var(--muted)]">Monthly essentials</p><p className="mt-1 text-lg font-bold tabular-nums text-[var(--ink)]">{formatCurrency(result.essentialExpenses)}</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Current coverage</p><p className="mt-1 text-lg font-bold tabular-nums text-[var(--ink)]">{result.currentMonths.toFixed(1)} mo</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Savings gap</p><p className="mt-1 text-lg font-bold tabular-nums text-[var(--ink)]">{formatCurrency(result.gap)}</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Planned monthly save</p><p className="mt-1 text-lg font-bold tabular-nums text-[var(--ink)]">{formatCurrency(values.monthlySaving)}</p></div>
+            </div>
 
-          <div className="mt-7">
-            <div className="flex justify-between text-xs font-bold text-[var(--muted)]"><span>Funded</span><span>{Math.round(result.fundedPercent)}%</span></div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#f3e7e4]"><div className="h-full rounded-full bg-[var(--brand-red)] transition-all" style={{ width: `${result.fundedPercent}%` }} /></div>
-            <p className="mt-2 text-xs text-[var(--muted)]">{formatCurrency(result.currentSavings)} of {formatCurrency(result.target)} target</p>
-          </div>
+            <div className="mt-6">
+              <div className="flex justify-between text-xs font-bold text-[var(--muted)]"><span>Funded</span><span className="tabular-nums">{Math.round(result.fundedPercent)}%</span></div>
+              <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#f3e7e4]"><div className="h-full rounded-full bg-[var(--brand-red)] transition-all" style={{ width: `${result.fundedPercent}%` }} /></div>
+              <p className="mt-2 text-xs tabular-nums text-[var(--muted)]">{formatCurrency(result.currentSavings)} of {formatCurrency(result.target)} target</p>
+            </div>
 
-          <div className="mt-7 border-t border-[var(--line)] pt-5">
-            <p className="text-sm font-bold text-[var(--ink)]">Gap plan</p>
-            {result.gap === 0 ? <p className="mt-2 text-sm text-[var(--muted)]">You have reached the calculated target. Review it after major changes to your income or essential costs.</p> : <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">To close the gap in {values.targetMonths} months, plan about <strong className="text-[var(--ink)]">{formatCurrency(result.monthlyToTarget)} per month</strong>. Your current plan would take about <strong className="text-[var(--ink)]">{values.monthlySaving > 0 ? Math.ceil(result.gap / values.monthlySaving) : 'an indefinite'} months</strong>.</p>}
-          </div>
+            <div className="mt-6 border-t border-[var(--line)] pt-5">
+              <p className="text-sm font-bold text-[var(--ink)]">Gap plan</p>
+              {result.gap === 0 ? <p className="mt-2 text-sm text-[var(--muted)]">You have reached the calculated target. Review it after major changes to your income or essential costs.</p> : <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">To close the gap in {values.targetMonths} months, plan about <strong className="text-[var(--ink)] tabular-nums">{formatCurrency(result.monthlyToTarget)} per month</strong>. Your current plan would take about <strong className="text-[var(--ink)] tabular-nums">{values.monthlySaving > 0 ? Math.ceil(result.gap / values.monthlySaving) : 'an indefinite'} months</strong>.</p>}
+            </div>
 
-          <div className="mt-7 flex items-start gap-2 border-t border-[var(--line)] pt-5 text-xs leading-relaxed text-[var(--muted)]"><FiInfo className="mt-0.5 shrink-0 text-[var(--brand-red)]" size={15} />This is an educational estimate. Coverage needs vary with job security, dependants, insurance, debt, and access to other support.</div>
+            <div className="mt-6 flex items-start gap-2 border-t border-[var(--line)] pt-5 text-xs leading-relaxed text-[var(--muted)]"><FiInfo className="mt-0.5 shrink-0 text-[var(--brand-red)]" size={15} />This is an educational estimate. Coverage needs vary with job security, dependants, insurance, debt, and access to other support.</div>
+          </div>
         </aside>
       </section>
 
       <section className="mt-5 grid gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
           <h2 className="text-xl font-bold text-[var(--ink)]">Milestones</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Build the reserve in stages instead of waiting for the full target before starting.</p>
           <div className="mt-5 space-y-3">
@@ -331,7 +333,7 @@ export default function EmergencyFundClient() {
             })}
           </div>
         </div>
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
           <h2 className="text-xl font-bold text-[var(--ink)]">Where to keep it</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Prioritise safety and access over chasing returns. Products, insurance limits, taxes, and withdrawal times vary.</p>
           <div className="mt-5 space-y-4 text-sm">
@@ -342,7 +344,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">How this calculator works</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">It adds the essential costs you enter, applies your preferred coverage period, and raises that period when your employment type, dependants, or health risk suggests a larger buffer. The result is capped at 12 months and should be treated as a planning range, not a universal rule.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -352,7 +354,7 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Emergency fund FAQs</h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2 text-sm leading-relaxed text-[var(--muted)]">
           <div><h3 className="font-semibold text-[var(--ink)]">Should I include investments?</h3><p className="mt-1">Use money you can access without relying on a market sale. Shares and equity funds can fall when you need them most.</p></div>

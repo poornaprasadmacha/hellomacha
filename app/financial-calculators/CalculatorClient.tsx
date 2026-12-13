@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { FiArrowRight, FiGrid, FiInfo, FiAlertTriangle, FiHelpCircle, FiTrendingUp, FiRefreshCw, FiClock, FiTarget, FiMinus, FiDollarSign, FiThermometer, FiActivity, FiShield, FiUsers, FiBriefcase, FiHome, FiPercent, FiCreditCard, FiZap, FiPieChart, FiRotateCcw } from 'react-icons/fi'
+import { FiArrowRight, FiInfo, FiAlertTriangle, FiHelpCircle, FiTrendingUp, FiRefreshCw, FiClock, FiTarget, FiMinus, FiDollarSign, FiThermometer, FiActivity, FiShield, FiUsers, FiBriefcase, FiHome, FiPercent, FiCreditCard, FiZap, FiPieChart, FiRotateCcw } from 'react-icons/fi'
 import { MdOutlineSchool, MdCompareArrows, MdStore, MdDirectionsCar } from 'react-icons/md'
 import { calculators, type CalculatorDefinition, type CalculatorFormula } from './calculatorData'
 import {
@@ -1596,54 +1596,52 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         <span className="px-2">/</span>
         <span>{calculator.title}</span>
       </nav>
-      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-white to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--brand-red)]/20 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-red)]">
-              <FiGrid size={14} /> Free financial tool
-            </div>
-            <h1 className="font-heading text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">{calculator.title}</h1>
+            <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">{calculator.title}</h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">{calculator.description}</p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
-              <span className="rounded-full bg-white/80 px-3 py-1.5">Adjust inputs instantly</span>
-              <span className="rounded-full bg-white/80 px-3 py-1.5">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">Adjust inputs instantly</span>
+              <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">
                 {calculator.region === 'United States' ? 'U.S. scenario estimate' : 'India-focused estimate'}
               </span>
-              <span className="rounded-full bg-white/80 px-3 py-1.5">No sign-up required</span>
+              <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">No sign-up required</span>
             </div>
           </div>
-          <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand-red)]/15 bg-white text-[var(--brand-red)] sm:flex">
+          <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand-red)]/15 bg-[var(--surface)] text-[var(--brand-red)] sm:flex">
             <IconComponent size={30} aria-hidden="true" />
           </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
-          <div aria-hidden="true" className="sticky top-16 z-10 mb-4 flex h-16 items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/20 bg-white/95 p-3 shadow-sm backdrop-blur lg:hidden">
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Your estimate</p>
-            </div>
-            <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right font-mono text-base font-extrabold text-[var(--ink)] sm:text-lg">
-              {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
-            </p>
-          </div>
-          <div className="mb-6 flex items-start justify-between gap-4">
+      <aside aria-hidden="true" className="sticky top-14 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/20 bg-[var(--surface)] px-4 py-3.5 lg:hidden">
+        <div className="min-w-0">
+          <p className="truncate text-xs font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Your estimate</p>
+        </div>
+        <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-extrabold tabular-nums text-[var(--ink)] sm:text-lg">
+          {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
+        </p>
+      </aside>
+
+      <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
+          <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
             <div>
-              <h2 className="text-xl font-bold text-[var(--ink)] sm:text-2xl">Your inputs</h2>
+              <h2 className="font-heading text-xl font-bold text-[var(--ink)] sm:text-2xl">Your inputs</h2>
               <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">Edit a value or move a slider. Results use valid values within the displayed limits.</p>
             </div>
             <button
               type="button"
               onClick={resetValues}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-3.5 py-2 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]"
             >
               <FiRotateCcw size={14} aria-hidden="true" /> Reset
             </button>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
             {calculator.fields.map((field) => {
               const minimum = getMinimum(field)
               const draft = draftValues[field.key]
@@ -1652,10 +1650,11 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
                 && (draft.trim() === '' || !Number.isFinite(parsedDraft) || parsedDraft < minimum || parsedDraft > field.max)
 
               return (
-                <div key={field.key} className="rounded-xl border border-[var(--line)] bg-[#fdfcfb] p-4">
-                  <label htmlFor={`${field.key}-value`} className="block text-sm font-semibold text-[var(--ink)]">{field.label}</label>
-                  <div className="mt-2 flex items-center rounded-lg border border-[var(--line)] bg-white px-3 focus-within:border-[var(--brand-red)] focus-within:ring-2 focus-within:ring-[var(--brand-red)]/10">
-                    {(field.suffix === '₹' || field.suffix === '$') && <span className="mr-2 text-sm text-[var(--muted)]">{field.suffix}</span>}
+                <div key={field.key} className="pb-1">
+                  <label htmlFor={`${field.key}-value`} className="block">
+                    <span className="block text-sm font-semibold text-[var(--ink)]">{field.label}</span>
+                    <span className="mt-2 flex items-center gap-2">
+                    {(field.suffix === '₹' || field.suffix === '$') && <span className="shrink-0 text-sm font-semibold text-[var(--muted)]">{field.suffix}</span>}
                       <input
                         id={`${field.key}-value`}
                         type="text"
@@ -1696,10 +1695,11 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
                             }
                           }
                         }}
-                        className="w-full min-w-0 bg-transparent py-2 text-right font-mono text-sm font-bold text-[var(--ink)] outline-none"
+                        className="w-full min-w-0 rounded-lg border border-[var(--line)] bg-[var(--page)] px-3.5 py-2.5 text-right text-sm font-bold tabular-nums text-[var(--ink)] outline-none transition focus:border-[var(--brand-red)] focus:ring-2 focus:ring-[var(--brand-red)]/10"
                       />
-                    {field.suffix !== '₹' && field.suffix !== '$' && <span className="ml-2 shrink-0 text-xs text-[var(--muted)]">{field.suffix}</span>}
-                  </div>
+                    {field.suffix !== '₹' && field.suffix !== '$' && <span className="shrink-0 text-xs font-medium text-[var(--muted)]">{field.suffix}</span>}
+                    </span>
+                  </label>
                   <input
                     id={field.key}
                     type="range"
@@ -1719,7 +1719,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
                     }}
                     className="mt-4 w-full accent-[var(--brand-red)]"
                   />
-                  <div className="mt-1 flex justify-between gap-2 text-[10px] text-[var(--muted)]">
+                  <div className="mt-1.5 flex justify-between gap-2 text-xs tabular-nums text-[var(--muted)]">
                     <span>{formatFieldBoundary(minimum, field.suffix, calculator.currency)}</span>
                     <span>{formatFieldBoundary(field.max, field.suffix, calculator.currency)}</span>
                   </div>
@@ -1734,17 +1734,17 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           </div>
         </div>
 
-        <aside className="h-fit min-h-[37rem] rounded-2xl border border-[var(--brand-red)]/20 bg-white p-4 shadow-sm lg:sticky lg:top-24 lg:min-h-0 sm:p-5">
-          <div className="rounded-xl bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-5 text-white sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/80">Your estimate</p>
-            <p className="mt-4 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
-            <p aria-live="polite" aria-atomic="true" className="mt-1 min-h-[2.5em] break-words font-mono text-3xl font-extrabold leading-tight tracking-tight line-clamp-2 sm:text-4xl">
+        <aside className="h-fit min-h-[37rem] overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] lg:sticky lg:top-24 lg:min-h-0">
+          <div className="bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-6 text-white sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/85">Your estimate</p>
+            <p className="mt-3 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
+            <p aria-live="polite" aria-atomic="true" className="mt-1 min-h-[2.2em] break-words text-3xl font-extrabold leading-tight tracking-tight tabular-nums line-clamp-2 sm:text-4xl">
               {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
             </p>
           </div>
-          <div className="px-2 pb-2 pt-5">
+          <div className="p-6 sm:p-7">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted)]">Breakdown</p>
-            <p className="mt-2 min-h-[12rem] text-sm leading-relaxed text-[var(--ink)]">
+            <p className="mt-2 min-h-[10rem] text-sm leading-relaxed tabular-nums text-[var(--ink)]">
               {hasInvalidDraft ? 'Correct the highlighted values to update this estimate.' : result.secondary}
             </p>
             <div className="mt-5 flex items-start gap-2 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
@@ -1755,7 +1755,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </aside>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Step-by-step guide</h2>
         <ol className="mt-4 space-y-4">
           {getStepByStep(calculator.slug, calculator.fields).map((step, index) => (
@@ -1767,7 +1767,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </ol>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">Real-life example</h2>
         <p className="mt-3 min-h-[16rem] text-sm leading-relaxed text-[var(--muted)] sm:min-h-[6rem]">
           {hasInvalidDraft
@@ -1776,7 +1776,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </p>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[var(--ink)]">How this calculator works</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{getMethodology(calculator.slug, calculator.formula)}</p>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
@@ -1784,21 +1784,21 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </p>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
           <FiHelpCircle className="text-[var(--brand-red)]" size={22} /> Why this matters
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{getWhyThisMatters(calculator.slug, calculator.formula)}</p>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
         <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
           <FiAlertTriangle className="text-[var(--brand-red)]" size={22} /> Common mistakes to avoid
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{getCommonMistakes(calculator.slug, calculator.formula)}</p>
       </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">Frequently asked questions</h2>
         <div className="mt-5 space-y-5 text-sm leading-relaxed text-[var(--muted)]">
           <div>
@@ -1816,10 +1816,10 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold text-[var(--ink)]">Popular calculators</h2>
+            <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Popular calculators</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">Explore another financial question with a free calculator.</p>
           </div>
           <Link href="/financial-calculators" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-red)] hover:underline">
@@ -1831,7 +1831,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             <Link
               key={item.slug}
               href={`/financial-calculators/${item.slug}`}
-              className="group rounded-xl border border-[var(--line)] p-4 transition hover:border-[var(--brand-red)]/50 hover:bg-[#fffaf8]"
+              className="group rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 transition hover:border-[var(--brand-red)]/50 hover:bg-[var(--surface-hover)]"
             >
               <span className="font-semibold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{item.title}</span>
               <span className="mt-1 block text-xs leading-relaxed text-[var(--muted)]">{item.description}</span>

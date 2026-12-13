@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | HelloMacha',
@@ -18,11 +19,13 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
-      <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
-          Cookie policy
-        </p>
-        <h1 className="mb-6 text-3xl font-black tracking-tight text-[var(--ink)]">
+      <nav className="mb-5 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <span>Cookie Policy</span>
+      </nav>
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <h1 className="mb-6 font-heading text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
           Cookie Policy
         </h1>
         <p className="mb-4 text-sm text-[var(--muted)]">

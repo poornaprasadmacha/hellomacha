@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "build/**",
     ".kilo/**",
     ".wrangler/**",
+    ".agent/**",
+    ".agents/**",
+    ".impeccable/**",
     "next-env.d.ts",
   ]),
   {

@@ -181,11 +181,14 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
-      <nav className="mb-8 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link> <span className="px-2">/</span> {definition.name}
+      <nav className="mb-6 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <Link href="/topics" className="hover:text-[var(--brand-red)]">Topics</Link>
+        <span className="px-2">/</span>
+        <span>{definition.name}</span>
       </nav>
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha topic</p>
-      <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">{definition.name}</h1>
+      <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">{definition.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{definition.description}</p>
 
       <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">

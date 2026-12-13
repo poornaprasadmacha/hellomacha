@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { formatArticleDate, getArticleSection } from '@/lib/article-classification'
 import {
-  FiBookOpen,
   FiTrendingUp,
   FiHome,
   FiCpu,
@@ -101,13 +100,14 @@ export default function LearnClient({ articles }: LearnClientProps) {
   return (
     <div className="mx-auto max-w-6xl pt-4 sm:pt-6 pb-16 px-4 sm:px-5">
       {/* --- HERO SECTION --- */}
-      <section className="mb-12 border-b border-[#e6e6e6] pb-10">
-        <div className="inline-flex items-center gap-2 border border-[var(--brand-red)]/30 bg-[var(--brand-red)]/5 px-3 py-1 text-xs font-semibold text-[var(--brand-red)] mb-4">
-          <FiBookOpen size={14} />
-          <span>HELLOMACHA KNOWLEDGE HUB</span>
-        </div>
-        <h1 className="font-heading font-semibold text-3xl sm:text-4xl md:text-5xl text-[var(--ink)] mb-4 leading-tight">
-          Learn, Invest & Make Smarter Everyday Choices
+      <section className="mb-12 border-b border-[var(--line)] pb-10">
+        <nav className="mb-5 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+          <span className="px-2">/</span>
+          <span>Learn Hub</span>
+        </nav>
+        <h1 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[var(--ink)] mb-4 leading-tight">
+          Learn, Invest &amp; Make Smarter Everyday Choices
         </h1>
         <p className="max-w-2xl text-base sm:text-lg text-[var(--muted)] leading-relaxed">
           Master personal finance, strategic wealth building, home buying, and technology with step-by-step guides and interactive tools.
@@ -218,16 +218,15 @@ export default function LearnClient({ articles }: LearnClientProps) {
         </div>
       </section>
       {/* --- INTERACTIVE SIP CALCULATOR --- */}
-      <section className="mb-14 border border-[#e6e6e6] bg-white p-6 sm:p-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-[#f0f0f0] pb-4">
+      <section className="mb-14 border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-[var(--line)] pb-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-red)]">Interactive Financial Tool</span>
-            <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink)] flex items-center gap-2 mt-1">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)] flex items-center gap-2">
               <FiPieChart className="text-[var(--brand-red)]" />
               <span>SIP Investment Growth Calculator</span>
             </h2>
           </div>
-          <p className="text-xs text-[var(--muted)] max-w-sm">
+          <p className="text-sm text-[var(--muted)] max-w-sm">
             Calculate how monthly SIP investments can build long-term wealth through compounding returns.
           </p>
         </div>
@@ -239,7 +238,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
                 <label htmlFor="sip-monthly" className="text-[var(--ink)]">Monthly Investment</label>
-                <span className="font-bold text-[var(--brand-red)] font-mono">{formatCurrency(monthlyInvest)}</span>
+                <span className="font-bold text-[var(--brand-red)] tabular-nums">{formatCurrency(monthlyInvest)}</span>
               </div>
               <input
                 id="sip-monthly"
@@ -251,7 +250,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
                 onChange={(e) => setMonthlyInvest(Number(e.target.value))}
                 className="w-full accent-[var(--brand-red)] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-[var(--muted)] mt-1">
+              <div className="flex justify-between text-xs text-[var(--muted)] tabular-nums mt-1">
                 <span>₹500</span>
                 <span>₹50,000</span>
                 <span>₹1,00,000</span>
@@ -262,7 +261,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
                 <label htmlFor="sip-return" className="text-[var(--ink)]">Expected Return Rate (p.a.)</label>
-                <span className="font-bold text-[var(--brand-red)] font-mono">{returnRate}%</span>
+                <span className="font-bold text-[var(--brand-red)] tabular-nums">{returnRate}%</span>
               </div>
               <input
                 id="sip-return"
@@ -274,7 +273,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
                 onChange={(e) => setReturnRate(Number(e.target.value))}
                 className="w-full accent-[var(--brand-red)] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-[var(--muted)] mt-1">
+              <div className="flex justify-between text-xs text-[var(--muted)] tabular-nums mt-1">
                 <span>1%</span>
                 <span>15%</span>
                 <span>30%</span>
@@ -285,7 +284,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             <div>
               <div className="flex justify-between items-center text-sm font-medium mb-2">
                 <label htmlFor="sip-years" className="text-[var(--ink)]">Time Horizon</label>
-                <span className="font-bold text-[var(--brand-red)] font-mono">{years} Years</span>
+                <span className="font-bold text-[var(--brand-red)] tabular-nums">{years} Years</span>
               </div>
               <input
                 id="sip-years"
@@ -297,7 +296,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
                 onChange={(e) => setYears(Number(e.target.value))}
                 className="w-full accent-[var(--brand-red)] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-[var(--muted)] mt-1">
+              <div className="flex justify-between text-xs text-[var(--muted)] tabular-nums mt-1">
                 <span>1 Yr</span>
                 <span>15 Yrs</span>
                 <span>30 Yrs</span>
@@ -306,23 +305,23 @@ export default function LearnClient({ articles }: LearnClientProps) {
           </div>
 
           {/* Results Summary Box */}
-          <div className="lg:col-span-5 border border-[#e6e6e6] bg-[#fbfbfb] p-6 text-center sm:text-left flex flex-col justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-4">Investment Summary</h3>
+          <div className="lg:col-span-5 lg:border-l lg:border-[var(--line)] lg:pl-8 text-center sm:text-left flex flex-col justify-between">
+            <h3 className="text-sm font-bold text-[var(--ink)] mb-4">Investment Summary</h3>
 
             <div className="space-y-4 mb-6">
               <div>
                 <span className="text-xs text-[var(--muted)] block">Total Invested Amount</span>
-                <span className="text-xl font-bold font-mono text-[var(--ink)]">{formatCurrency(sipResult.invested)}</span>
+                <span className="text-xl font-bold tabular-nums text-[var(--ink)]">{formatCurrency(sipResult.invested)}</span>
               </div>
 
               <div>
                 <span className="text-xs text-[var(--muted)] block">Estimated Wealth Gain</span>
-                <span className="text-xl font-bold font-mono text-[#2e7d32]">{formatCurrency(sipResult.returns)}</span>
+                <span className="text-xl font-bold tabular-nums text-[#2e7d32]">{formatCurrency(sipResult.returns)}</span>
               </div>
 
-              <div className="border-t border-[#e6e6e6] pt-3">
+              <div className="border-t border-[var(--line)] pt-3">
                 <span className="text-xs font-semibold text-[var(--ink)] block">Future Portfolio Value</span>
-                <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--brand-red)]">
+                <span className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--brand-red)]">
                   {formatCurrency(sipResult.total)}
                 </span>
               </div>
@@ -330,7 +329,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
 
             {/* Visual ratio bar */}
             <div>
-              <div className="h-2.5 w-full bg-[#e6e6e6] flex overflow-hidden">
+              <div className="h-2.5 w-full bg-[var(--line)] flex overflow-hidden">
                 <div
                   className="h-full bg-[var(--ink)]"
                   style={{ width: `${(sipResult.invested / (sipResult.total || 1)) * 100}%` }}
@@ -340,9 +339,9 @@ export default function LearnClient({ articles }: LearnClientProps) {
                   style={{ width: `${(sipResult.returns / (sipResult.total || 1)) * 100}%` }}
                 />
               </div>
-              <div className="flex justify-between text-[10px] text-[var(--muted)] mt-2">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 bg-[var(--ink)] inline-block" /> Invested ({Math.round((sipResult.invested / (sipResult.total || 1)) * 100)}%)</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 bg-[var(--brand-red)] inline-block" /> Wealth Gain ({Math.round((sipResult.returns / (sipResult.total || 1)) * 100)}%)</span>
+              <div className="flex justify-between text-xs text-[var(--muted)] tabular-nums mt-2">
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[var(--ink)] inline-block" /> Invested ({Math.round((sipResult.invested / (sipResult.total || 1)) * 100)}%)</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[var(--brand-red)] inline-block" /> Wealth Gain ({Math.round((sipResult.returns / (sipResult.total || 1)) * 100)}%)</span>
               </div>
             </div>
           </div>
@@ -362,10 +361,10 @@ export default function LearnClient({ articles }: LearnClientProps) {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 font-medium transition ${
+                className={`px-3.5 py-2 font-medium transition ${
                   selectedCategory === cat
                     ? 'bg-[var(--brand-red)] text-white font-semibold'
-                    : 'bg-white border border-[#e6e6e6] text-[var(--ink)] hover:border-[var(--brand-red)]'
+                    : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] hover:border-[var(--brand-red)]'
                 }`}
               >
                 {cat}
@@ -392,7 +391,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             {filteredArticles.map((article) => (
               <article
                 key={article.slug}
-                className="border border-[#e6e6e6] bg-white flex flex-col justify-between p-5 hover:border-[var(--brand-red)] transition group"
+                className="border border-[var(--line)] bg-[var(--surface)] flex flex-col justify-between p-5 hover:border-[var(--brand-red)] transition group"
               >
                 <div>
                   {article.thumbnail && (
@@ -408,12 +407,15 @@ export default function LearnClient({ articles }: LearnClientProps) {
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-red)] bg-[#fdf2f2] px-2 py-0.5">
+                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span className="text-xs font-semibold text-[var(--brand-red)]">
                       {article.category}
                     </span>
                     {formatArticleDate(article.date) && (
-                      <span className="text-xs text-[var(--muted)]">{formatArticleDate(article.date)}</span>
+                      <>
+                        <span aria-hidden="true" className="text-xs text-[var(--muted)]">·</span>
+                        <span className="text-xs text-[var(--muted)]">{formatArticleDate(article.date)}</span>
+                      </>
                     )}
                   </div>
 

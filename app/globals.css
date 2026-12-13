@@ -31,8 +31,8 @@
   --article-text: #1a1a1a;
   --selection: rgba(165, 46, 40, 0.16);
   --shadow-soft: none;
-  --font-sans: var(--font-inter), 'Segoe UI', Tahoma, sans-serif;
-  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-plex), 'Segoe UI', Tahoma, sans-serif;
+  --font-heading: var(--font-serif), Georgia, 'Times New Roman', serif;
 }
 
 html[data-theme='dark'] {
@@ -74,9 +74,14 @@ body {
   letter-spacing: 0;
   font-size: 16px;
   line-height: 1.65;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+.font-sans {
+  font-family: var(--font-sans) !important;
 }
 
 /* Ensure any semantic 'font-serif' utilities use the site font for consistency */
@@ -98,6 +103,14 @@ h6 {
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
+  text-wrap: balance;
+}
+
+input[inputmode='decimal'],
+.font-mono,
+time,
+table {
+  font-variant-numeric: tabular-nums;
 }
 
 h1 { font-size: clamp(2rem, 3.2vw, 3.35rem); }
@@ -137,9 +150,9 @@ img {
   max-width: 680px;
   margin-inline: auto;
   color: var(--article-text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
-  line-height: 1.65;
+  line-height: 1.68;
   text-wrap: pretty;
 }
 
@@ -487,7 +500,7 @@ html[data-theme='dark'] .prose th {
 }
 
 .search-pill input::placeholder {
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .prose table {

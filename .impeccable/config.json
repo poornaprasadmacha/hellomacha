@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "yapaw00-regular",
+        "createdAt": "2026-12-13T14:26:10.653Z",
+        "reason": "Official HelloMacha brand logo wordmark font declared in DESIGN.md"
+      }
+    ]
+  }
+}

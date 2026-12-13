@@ -2,7 +2,7 @@ import './globals.css'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
-import { Inter } from 'next/font/google'
+import { IBM_Plex_Sans, Source_Serif_4 } from 'next/font/google'
 import HelloMachaLogo from '../components/HelloMachaLogo'
 import Header from '../components/Header'
 import CookieConsent from '../components/CookieConsent'
@@ -19,7 +19,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plex',
+  display: 'swap',
+})
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-serif',
+  display: 'swap',
+})
 
 const OG_IMAGE_URL = 'https://hellomacha.com/og-image.png'
 
@@ -123,7 +135,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-pt-24`} suppressHydrationWarning>
+    <html lang="en" className={`${ibmPlexSans.variable} ${sourceSerif.variable} scroll-pt-24`} suppressHydrationWarning>
       <head>
         <Script id="theme-preference" strategy="beforeInteractive">
           {`(() => {

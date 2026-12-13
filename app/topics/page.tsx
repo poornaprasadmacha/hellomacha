@@ -11,11 +11,15 @@ export const metadata: Metadata = {
 export default function TopicsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-5 sm:py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha finance library</p>
-      <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">Finance Topics</h1>
+      <nav className="mb-6 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <span>Finance Topics</span>
+      </nav>
+      <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">Finance Topics</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">Browse focused guides and explanations by the decision you are trying to make.</p>
 
-      <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-10 border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">About this library</h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--muted)]">
           <p>
@@ -32,7 +36,7 @@ export default function TopicsPage() {
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {topics.map((topic) => (
-          <Link key={topic.slug} href={`/topics/${topic.slug}`} className="border border-[var(--line)] bg-white p-6 transition hover:border-[var(--brand-red)]">
+          <Link key={topic.slug} href={`/topics/${topic.slug}`} className="border border-[var(--line)] bg-[var(--surface)] p-6 transition hover:border-[var(--brand-red)]">
             <h2 className="text-xl font-bold text-[var(--ink)]">{topic.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{topic.description}</p>
             <span className="mt-5 inline-block text-sm font-semibold text-[var(--brand-red)]">Browse guides</span>
@@ -40,29 +44,29 @@ export default function TopicsPage() {
         ))}
       </div>
 
-      <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">How to use this library</h2>
         <ul className="mt-4 grid gap-4 text-sm leading-relaxed text-[var(--muted)] sm:grid-cols-2">
-          <li className="border border-[var(--line)] p-5">
+          <li className="border border-[var(--line)] bg-[var(--surface)] p-5">
             <h3 className="font-semibold text-[var(--ink)]">Start with a decision, not a topic</h3>
             <p className="mt-2">Pick the choice in front of you today -should I prepay my loan, how much do I need to retire, which SIP fits my goal -and open the matching topic instead of browsing at random.</p>
           </li>
-          <li className="border border-[var(--line)] p-5">
+          <li className="border border-[var(--line)] bg-[var(--surface)] p-5">
             <h3 className="font-semibold text-[var(--ink)]">Read the key concepts first</h3>
             <p className="mt-2">Each topic page opens with foundational ideas and definitions, so you understand the terms and trade-offs before the numbers make sense.</p>
           </li>
-          <li className="border border-[var(--line)] p-5">
+          <li className="border border-[var(--line)] bg-[var(--surface)] p-5">
             <h3 className="font-semibold text-[var(--ink)]">Use the calculators alongside the guides</h3>
             <p className="mt-2">Every major topic pairs with free tools -SIP, EMI, inflation, retirement, and tax calculators -that turn general advice into your own rupee amounts.</p>
           </li>
-          <li className="border border-[var(--line)] p-5">
+          <li className="border border-[var(--line)] bg-[var(--surface)] p-5">
             <h3 className="font-semibold text-[var(--ink)]">Verify time-sensitive rules at the source</h3>
             <p className="mt-2">Tax slabs, scheme interest rates, and government rules change. Guides link to official sources so you can confirm the current position before acting.</p>
           </li>
         </ul>
       </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-8 border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">Our editorial approach</h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--muted)]">
           <p>

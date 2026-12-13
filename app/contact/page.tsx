@@ -42,11 +42,13 @@ const faqs = [
 export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
-      <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
-          Contact
-        </p>
-        <h1 className="mb-4 text-3xl font-black tracking-tight text-[var(--ink)]">
+      <nav className="mb-5 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <span>Contact</span>
+      </nav>
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <h1 className="mb-4 font-heading text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
           Get in touch with HelloMacha
         </h1>
 
@@ -83,7 +85,7 @@ export default function ContactPage() {
         <h2 className="mb-6 text-2xl font-bold text-[var(--ink)]">Frequently asked questions</h2>
         <div className="space-y-4">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-[var(--line)] bg-white p-6">
+            <div key={faq.question} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
               <h3 className="text-lg font-bold text-[var(--ink)]">{faq.question}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{faq.answer}</p>
             </div>
@@ -91,7 +93,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-xl border border-[var(--line)] bg-white p-6">
+      <section className="mt-12 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">Related pages</h2>
         <div className="flex flex-wrap gap-3 text-sm">
           <Link href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">Editorial policy</Link>

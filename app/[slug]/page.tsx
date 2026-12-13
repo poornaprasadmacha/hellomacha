@@ -763,14 +763,13 @@ export default async function DynamicSlugPage({
         />
 
         <header className="mb-7">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">
-            {articleCategory}
-          </p>
-          <h1 className="article-title mb-4 font-extrabold text-[var(--ink)]">
+          <h1 className="article-title mb-4 font-bold text-[var(--ink)]">
             {data.title}
           </h1>
 
           <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
+            <span className="font-semibold text-[var(--brand-red)]">{articleCategory}</span>
+            <span aria-hidden="true">·</span>
             <span className="font-semibold text-[var(--ink)]">By </span>
             {profileSlug ? (
               <Link href={`/authors/${profileSlug}`} className="font-semibold text-[var(--ink)] hover:text-[var(--brand-red)] hover:underline">

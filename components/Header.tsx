@@ -122,7 +122,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation - Names Only (No Icons) */}
-        <nav className="hidden items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.08em] lg:flex">
+        <nav className="hidden items-center gap-5 text-xs font-semibold tracking-[0.02em] lg:flex">
           <Link
             href="/#latest"
             className={`transition hover:text-[var(--brand-red)] ${

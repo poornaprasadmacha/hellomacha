@@ -132,13 +132,13 @@ export default function GooeyQuoteLoader() {
         }
 
         .gooey-loader-wrapper .droplet-node:nth-child(2) {
-          animation: gooey-orbit 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+          animation: gooey-orbit 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
         }
         .gooey-loader-wrapper .droplet-node:nth-child(3) {
-          animation: gooey-orbit 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite 1s;
+          animation: gooey-orbit 3s cubic-bezier(0.16, 1, 0.3, 1) infinite 1s;
         }
         .gooey-loader-wrapper .droplet-node:nth-child(4) {
-          animation: gooey-orbit 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite 2s;
+          animation: gooey-orbit 3s cubic-bezier(0.16, 1, 0.3, 1) infinite 2s;
         }
 
         @keyframes gooey-orbit {

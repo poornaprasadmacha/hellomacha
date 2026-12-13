@@ -19,11 +19,13 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
-      <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm sm:p-8">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-red)]">
-          About
-        </p>
-        <h1 className="mb-6 text-3xl font-black tracking-tight text-[var(--ink)]">
+      <nav className="mb-5 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <span>About</span>
+      </nav>
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <h1 className="mb-6 font-heading text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
           About HelloMacha
         </h1>
 
@@ -64,7 +66,7 @@ export default function AboutPage() {
           We aim to use primary and official sources -scheme documents, RBI notifications, fund fact sheets, government portals, and press releases. Guides identify sources where available, label estimates and assumptions, and are reviewed when important tax rules, scheme rates, or product terms change.
         </p>
 
-        <div className="mt-8 rounded-xl border border-[var(--line)] bg-[#f9f9f9] p-6">
+        <div className="mt-8 border-t border-[var(--line)] pt-6">
           <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">Contact us</h2>
           <p className="mb-2 text-sm text-[var(--ink)]">
             <span className="font-semibold">Email:</span> {' '}

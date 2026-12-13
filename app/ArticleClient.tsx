@@ -153,8 +153,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
   if (filteredArticles.length === 0) {
     return (
       <div className="min-h-[60vh] py-8">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--brand-red)]">Search HelloMacha</p>
-        <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-[var(--ink)]">
+        <h1 className="font-heading text-4xl font-bold tracking-tight text-[var(--ink)]">
           Nothing matches “{searchQuery}”
         </h1>
         <p className="mt-4 max-w-xl text-base text-[var(--muted)]">

@@ -107,8 +107,7 @@ export default function HomePage() {
       <ArticleClient articles={articles} />
       <section className="mt-12 border-t border-[var(--line)] pt-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-5">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha</p>
-          <h2 className="mt-3 font-heading text-3xl font-semibold text-[var(--ink)] sm:text-4xl">Why HelloMacha</h2>
+          <h2 className="font-heading text-3xl font-semibold text-[var(--ink)] sm:text-4xl">Why HelloMacha</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
             We exist to help Indian households make better financial and purchase decisions with confidence. Every guide is researched from primary sources — RBI circulars, SEBI regulations, Income Tax Act, government gazettes, and manufacturer specifications — and written in plain language anyone can use.
           </p>
@@ -116,21 +115,21 @@ export default function HomePage() {
             From EPF withdrawal rules and mutual fund taxation to TV buying guides and laptop comparisons, we cover the everyday money and consumer decisions that affect your household budget. Our editorial approach prioritizes evidence over opinion, and we update content whenever rules, rates, or prices change.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            <article className="border border-[var(--line)] bg-white p-6">
+            <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiShield className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Evidence-first editorial</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                 Every guide cites primary sources — RBI circulars, SEBI regulations, Income Tax Act, government gazettes, manufacturer specifications. We link to official documents so you can verify.
               </p>
             </article>
-            <article className="border border-[var(--line)] bg-white p-6">
+            <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiBookOpen className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Practical, not theoretical</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                 We focus on actionable steps: which form to fill, which portal to use, what documents to keep, how to compare products. No jargon without explanation. No advice without context.
               </p>
             </article>
-            <article className="border border-[var(--line)] bg-white p-6">
+            <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiUsers className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Built for Indian realities</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
@@ -138,7 +137,7 @@ export default function HomePage() {
               </p>
             </article>
           </div>
-          <div className="mt-8 rounded-xl border border-[var(--line)] bg-white p-6">
+          <div className="mt-8 border-t border-[var(--line)] pt-6">
             <h3 className="text-lg font-bold text-[var(--ink)]">Our editorial approach</h3>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--muted)]">
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Primary sources over secondary summaries</li>

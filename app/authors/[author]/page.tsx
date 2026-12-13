@@ -107,8 +107,14 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }} />
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-red)]">HelloMacha author</p>
-      <h1 className="mt-3 font-heading text-4xl font-semibold text-[var(--ink)] sm:text-6xl">{profile.name}</h1>
+      <nav className="mb-6 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <span className="px-2">/</span>
+        <Link href="/about" className="hover:text-[var(--brand-red)]">Editorial Team</Link>
+        <span className="px-2">/</span>
+        <span>{profile.name}</span>
+      </nav>
+      <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">{profile.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{profile.focus}</p>
 
       <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
