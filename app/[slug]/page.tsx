@@ -6,7 +6,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import type { ImgHTMLAttributes, ReactNode } from 'react'
+import type { ImgHTMLAttributes, ReactNode, TableHTMLAttributes } from 'react'
 import { articleSeoMetadata } from '../../content/articles/seoMetadata'
 
 import ScrollToTop from '@/components/ScrollToTop'
@@ -284,6 +284,11 @@ const articleMdxComponents = {
       />
     )
   },
+  table: (props: TableHTMLAttributes<HTMLTableElement>) => (
+    <div className="my-6 w-full overflow-x-auto">
+      <table {...props} />
+    </div>
+  ),
   h2: ({ children }: { children?: ReactNode }) => {
     const title = getReactText(children).trim()
     return (
@@ -738,8 +743,8 @@ export default async function DynamicSlugPage({
     return (
       <article className="mx-auto w-full max-w-4xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8">
 
-        <nav className="mb-6 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
+        <nav className="mb-6 flex flex-wrap items-center gap-y-1 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+          <Link href="/" className="inline-flex min-h-10 items-center hover:text-[var(--brand-red)] sm:min-h-0">Home</Link>
           <span className="px-2">/</span>
           <span>{data.title}</span>
         </nav>
@@ -917,7 +922,7 @@ export default async function DynamicSlugPage({
           </p>
           <Link
             href={profileSlug ? `/authors/${profileSlug}` : '/editorial-policy'}
-            className="mt-3 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline"
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-red)] hover:underline sm:min-h-0"
           >
             {profileSlug ? 'View author profile' : 'Our editorial standards'}
           </Link>
@@ -927,12 +932,12 @@ export default async function DynamicSlugPage({
           <h2 className="font-serif text-xl font-bold text-[var(--ink)]">
             Read more on {articleCategory.toLowerCase()} and related topics
           </h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <ul className="mt-3 flex flex-wrap gap-2.5">
             {articleTopics.map((topic) => (
               <li key={topic.href}>
                 <Link
                   href={topic.href}
-                  className="inline-flex border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--brand-red)] hover:border-[var(--brand-red)]"
+                  className="inline-flex min-h-11 items-center border border-[var(--line)] px-4 py-2 text-sm text-[var(--brand-red)] hover:border-[var(--brand-red)]"
                 >
                   {topic.label}
                 </Link>
@@ -944,10 +949,10 @@ export default async function DynamicSlugPage({
         {relatedArticles.length > 0 && (
           <nav className="mt-10 border-t border-[var(--line)] pt-6" aria-label="Related guides">
             <h2 className="text-xl font-bold text-[var(--ink)]">Related guides</h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-1 text-sm sm:space-y-2">
               {relatedArticles.map((article) => (
                 <li key={article.slug}>
-                  <Link href={`/${article.slug}`} className="text-[var(--brand-red)] underline-offset-2 hover:underline">
+                  <Link href={`/${article.slug}`} className="inline-flex min-h-10 items-center text-[var(--brand-red)] underline-offset-2 hover:underline sm:min-h-0">
                     {article.title}
                   </Link>
                 </li>

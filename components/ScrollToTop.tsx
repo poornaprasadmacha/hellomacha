@@ -7,7 +7,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 400)
+      setVisible(window.scrollY > 650)
     }
 
     onScroll()
@@ -23,7 +23,7 @@ export default function ScrollToTop() {
       type="button"
       aria-label="Scroll to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-red)] text-xl font-bold text-white transition duration-150 hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[var(--brand-red)]/40"
+      className="fixed bottom-4 right-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)]/95 text-base font-bold text-[var(--ink)] shadow-md backdrop-blur transition duration-150 hover:border-[var(--brand-red)] hover:text-[var(--brand-red)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-red)]/40 sm:bottom-6 sm:right-6 sm:h-11 sm:w-11"
     >
       ↑
     </button>

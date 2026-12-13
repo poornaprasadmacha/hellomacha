@@ -190,30 +190,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               </div>
 
-              <nav className="flex flex-col gap-3 text-sm" aria-label="Explore HelloMacha">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Explore</p>
-                <Link href="/" className="transition hover:text-[var(--brand-red)]">Home</Link>
-                <Link href="/learn" className="transition hover:text-[var(--brand-red)]">Learn</Link>
-                <Link href="/topics" className="transition hover:text-[var(--brand-red)]">Topics</Link>
-                <Link href="/financial-calculators" className="transition hover:text-[var(--brand-red)]">Financial calculators</Link>
-                <Link href="/about" className="transition hover:text-[var(--brand-red)]">About</Link>
+              <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Explore HelloMacha">
+                <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Explore</p>
+                <Link href="/" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Home</Link>
+                <Link href="/learn" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Learn</Link>
+                <Link href="/topics" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Topics</Link>
+                <Link href="/financial-calculators" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Financial calculators</Link>
+                <Link href="/about" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">About</Link>
               </nav>
 
-              <nav className="flex flex-col gap-3 text-sm" aria-label="Legal and policy pages">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Policies</p>
-                <Link href="/privacy-policy" className="transition hover:text-[var(--brand-red)]">Privacy policy</Link>
-                <Link href="/cookie-policy" className="transition hover:text-[var(--brand-red)]">Cookie policy</Link>
-                <Link href="/terms-and-conditions" className="transition hover:text-[var(--brand-red)]">Terms and conditions</Link>
-                <Link href="/disclaimer" className="transition hover:text-[var(--brand-red)]">Disclaimer</Link>
-                <Link href="/editorial-policy" className="transition hover:text-[var(--brand-red)]">Editorial policy</Link>
+              <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Legal and policy pages">
+                <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Policies</p>
+                <Link href="/privacy-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Privacy policy</Link>
+                <Link href="/cookie-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Cookie policy</Link>
+                <Link href="/terms-and-conditions" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Terms and conditions</Link>
+                <Link href="/disclaimer" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Disclaimer</Link>
+                <Link href="/editorial-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Editorial policy</Link>
               </nav>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
               <span>© {new Date().getFullYear()} HelloMacha. All rights reserved.</span>
-              <div className="flex gap-4">
-                <Link href="/sitemap" className="hover:text-[var(--brand-red)]">Site directory</Link>
-                <a href="/feed.xml" className="hover:text-[var(--brand-red)]">RSS feed</a>
+              <div className="flex gap-5">
+                <Link href="/sitemap" className="inline-flex min-h-10 items-center hover:text-[var(--brand-red)] sm:min-h-0">Site directory</Link>
+                <a href="/feed.xml" className="inline-flex min-h-10 items-center hover:text-[var(--brand-red)] sm:min-h-0">RSS feed</a>
               </div>
             </div>
           </div>

@@ -285,7 +285,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
                 <span className="inline-flex items-center gap-1"><FiClock size={14} /> {featured.readingTime} min read</span>
               ) : null}
             </div>
-            <Link href={`/${featured.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[var(--brand-red)] hover:underline">
+            <Link href={`/${featured.slug}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--brand-red)] hover:underline">
               Read the guide <FiArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -320,7 +320,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
               </h2>
               <Link
                 href={section === 'Money' ? '/topics/finance' : `/#${sectionIds[section]}`}
-                className="text-sm font-semibold text-[var(--brand-red)] hover:underline"
+                className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--brand-red)] hover:underline"
               >
                 Explore
               </Link>

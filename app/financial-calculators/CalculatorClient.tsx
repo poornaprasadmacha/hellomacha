@@ -1615,7 +1615,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </div>
       </section>
 
-      <aside aria-hidden="true" className="sticky top-14 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/20 bg-[var(--surface)] px-4 py-3.5 lg:hidden">
+      <aside aria-hidden="true" className="sticky top-12 md:top-16 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/25 bg-[var(--surface)] px-4 py-3 shadow-sm lg:hidden">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
           <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Your estimate</p>
@@ -1635,7 +1635,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             <button
               type="button"
               onClick={resetValues}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-3.5 py-2 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-4 py-2.5 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]"
             >
               <FiRotateCcw size={14} aria-hidden="true" /> Reset
             </button>
@@ -1734,7 +1734,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           </div>
         </div>
 
-        <aside className="h-fit min-h-[37rem] overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] lg:sticky lg:top-24 lg:min-h-0">
+        <aside className="h-fit overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] lg:sticky lg:top-24">
           <div className="bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-6 text-white sm:p-7">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/85">Your estimate</p>
             <p className="mt-3 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
@@ -1744,7 +1744,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           </div>
           <div className="p-6 sm:p-7">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted)]">Breakdown</p>
-            <p className="mt-2 min-h-[10rem] text-sm leading-relaxed tabular-nums text-[var(--ink)]">
+            <p className="mt-2 text-sm leading-relaxed tabular-nums text-[var(--ink)] lg:min-h-[6rem]">
               {hasInvalidDraft ? 'Correct the highlighted values to update this estimate.' : result.secondary}
             </p>
             <div className="mt-5 flex items-start gap-2 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
@@ -1822,7 +1822,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Popular calculators</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">Explore another financial question with a free calculator.</p>
           </div>
-          <Link href="/financial-calculators" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-red)] hover:underline">
+          <Link href="/financial-calculators" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--brand-red)] hover:underline sm:min-h-0">
             View all calculators <FiArrowRight size={14} />
           </Link>
         </div>

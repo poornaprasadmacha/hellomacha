@@ -59,8 +59,15 @@ export default function Header() {
   const pathname = usePathname()
 
   function toggleTheme() {
-    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = nextTheme
+    const root = document.documentElement
+    const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    root.classList.add('theme-switching')
+    root.dataset.theme = nextTheme
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove('theme-switching')
+      })
+    })
 
     try {
       window.localStorage.setItem('hellomacha-theme', nextTheme)
@@ -184,32 +191,41 @@ export default function Header() {
           </button>
 
           {searchOpen && (
-            <form
-              action="/"
-              method="get"
-              role="search"
-              id="header-search-form"
-              className="search-pill absolute right-0 top-full z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] shadow-lg"
-            >
-              <label htmlFor="header-search" className="sr-only">
-                Search articles and guides
-              </label>
-              <input
-                id="header-search"
-                type="search"
-                name="q"
-                placeholder="Search articles and guides..."
-                aria-label="Search articles and guides"
-                autoFocus
+            <>
+              <div
+                className="fixed inset-0 top-12 z-40 bg-black/30 lg:hidden md:top-16"
+                onClick={() => setSearchOpen(false)}
+                aria-hidden="true"
               />
-              <button
-                type="submit"
-                aria-label="Submit search"
-                className="text-[var(--muted)] hover:text-[var(--brand-red)]"
-              >
-                <FiSearch size={18} aria-hidden="true" />
-              </button>
-            </form>
+              <div className="fixed top-12 left-0 right-0 z-50 border-b border-[var(--line)] bg-[var(--surface)] px-4 py-3 shadow-md md:top-16 lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+                <form
+                  action="/"
+                  method="get"
+                  role="search"
+                  id="header-search-form"
+                  className="search-pill w-full lg:absolute lg:right-0 lg:top-full lg:z-[60] lg:mt-2 lg:w-80 lg:shadow-lg"
+                >
+                  <label htmlFor="header-search" className="sr-only">
+                    Search articles and guides
+                  </label>
+                  <input
+                    id="header-search"
+                    type="search"
+                    name="q"
+                    placeholder="Search articles and guides..."
+                    aria-label="Search articles and guides"
+                    autoFocus
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Submit search"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-[var(--muted)] hover:text-[var(--brand-red)]"
+                  >
+                    <FiSearch size={18} aria-hidden="true" />
+                  </button>
+                </form>
+              </div>
+            </>
           )}
 
           {/* Mobile Menu Toggle Button */}
@@ -257,7 +273,7 @@ export default function Header() {
                 <Link
                   href="/#latest"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
                     pathname === '/' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
@@ -266,7 +282,7 @@ export default function Header() {
                 <Link
                   href="/topics/finance"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
                     pathname?.startsWith('/topics') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
@@ -275,21 +291,21 @@ export default function Header() {
                 <Link
                   href="/#business"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 border-b border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                  className="flex min-h-11 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
                 >
                   Business
                 </Link>
                 <Link
                   href="/#tech-reviews"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 border-b border-[var(--line)] text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                  className="flex min-h-11 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
                 >
                   Tech Reviews
                 </Link>
                 <Link
                   href="/financial-calculators"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
+                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
                     pathname?.startsWith('/financial-calculators') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >

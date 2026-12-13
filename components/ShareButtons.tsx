@@ -155,11 +155,11 @@ export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
     window.open(`https://pinterest.com/pin/create/button/?url=${shareUrl}&description=${shareTitle}`, '_blank', 'noopener,noreferrer')
   }
 
-  const buttonStyle = 'relative inline-flex items-center justify-center p-2 text-[var(--ink)] transition-colors hover:text-[var(--brand-red)]'
+  const buttonStyle = 'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2.5 text-[var(--ink)] transition-colors hover:text-[var(--brand-red)]'
 
   return (
     <div className="article-actions my-2 border-y border-[var(--line)] py-2 print:hidden">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
         <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Share</span>
       {/* Share / Copy Link Icon */}
       <button
@@ -249,7 +249,7 @@ export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
           type="button"
           onClick={handleSave}
           aria-pressed={saved}
-          className="ml-auto inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+          className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
         >
           <span aria-hidden="true">{saved ? '✓' : '+'}</span>
           {saved ? 'Saved' : 'Save'}
@@ -257,14 +257,14 @@ export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex items-center px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+          className="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
         >
           Save PDF
         </button>
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex items-center px-2 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
+          className="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--brand-red)]"
         >
           Print
         </button>

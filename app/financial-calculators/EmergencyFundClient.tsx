@@ -230,6 +230,16 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
+      <aside aria-hidden="true" className="sticky top-12 md:top-16 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/25 bg-[var(--surface)] px-4 py-3 shadow-sm xl:hidden">
+        <div className="min-w-0">
+          <p className="truncate text-xs font-semibold text-[var(--muted)]">{result.recommendedMonths} months buffer · {Math.round(result.fundedPercent)}% funded</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Recommended target</p>
+        </div>
+        <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-extrabold tabular-nums text-[var(--ink)] sm:text-lg">
+          {formatCurrency(result.target)}
+        </p>
+      </aside>
+
       <section className="grid grid-cols-1 gap-8 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4">
@@ -237,7 +247,7 @@ export default function EmergencyFundClient() {
               <h2 className="text-xl font-bold text-[var(--ink)]">Your essential monthly expenses</h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Leave out holidays, dining out, entertainment, and other costs you could pause during an income disruption.</p>
             </div>
-            <button type="button" onClick={reset} title="Reset calculator" aria-label="Reset calculator" className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-bold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
+            <button type="button" onClick={reset} title="Reset calculator" aria-label="Reset calculator" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-[var(--line)] px-4 py-2.5 text-xs font-bold text-[var(--muted)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
               <FiRotateCcw size={14} /> Reset
             </button>
           </div>
@@ -263,8 +273,8 @@ export default function EmergencyFundClient() {
                   {[0, 1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count}</option>)}
                 </select>
               </label>
-              <label className="flex items-start gap-3 rounded-lg border border-[var(--line)] p-3 text-sm text-[var(--ink)] sm:col-span-2">
-                <input type="checkbox" checked={values.healthCosts} onChange={(event) => update('healthCosts', event.target.checked)} className="mt-1 accent-[var(--brand-red)]" />
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-[var(--line)] p-3.5 text-sm text-[var(--ink)] sm:col-span-2">
+                <input type="checkbox" checked={values.healthCosts} onChange={(event) => update('healthCosts', event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand-red)]" />
                 <span><strong>Include ongoing health costs or a higher medical risk</strong><span className="mt-1 block text-xs text-[var(--muted)]">This raises the suggested reserve floor to 9 months. Keep suitable health insurance separate from this cash target.</span></span>
               </label>
             </div>

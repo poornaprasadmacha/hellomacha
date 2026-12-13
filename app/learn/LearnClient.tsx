@@ -135,7 +135,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             </div>
             <Link
               href="/topics/finance"
-              className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
+              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
             >
               Explore Finance Guides <FiArrowRight size={12} />
             </Link>
@@ -154,7 +154,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             </div>
             <Link
               href="/topics/loans"
-              className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
+              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
             >
               Explore Loans & Debt <FiArrowRight size={12} />
             </Link>
@@ -173,7 +173,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             </div>
             <button
               onClick={() => setSelectedCategory('Business')}
-              className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
+              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
             >
               Explore Business <FiArrowRight size={12} />
             </button>
@@ -192,7 +192,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             </div>
             <button
               onClick={() => setSelectedCategory('Tech & Lifestyle')}
-              className="text-xs font-semibold text-[var(--brand-red)] flex items-center gap-1 hover:underline"
+              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
             >
               Explore Tech Guides <FiArrowRight size={12} />
             </button>
@@ -356,12 +356,12 @@ export default function LearnClient({ articles }: LearnClientProps) {
           </h2>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 font-medium transition ${
+                className={`min-h-11 px-4 py-2.5 font-medium transition ${
                   selectedCategory === cat
                     ? 'bg-[var(--brand-red)] text-white font-semibold'
                     : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] hover:border-[var(--brand-red)]'
@@ -430,7 +430,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
 
                 <Link
                   href={`/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-red)] group-hover:translate-x-1 transition duration-150"
+                  className="inline-flex min-h-11 items-center gap-1.5 py-2 text-xs font-semibold text-[var(--brand-red)] group-hover:translate-x-1 transition duration-150"
                 >
                   <span>Read Full Guide</span>
                   <FiArrowRight size={12} />
@@ -439,14 +439,14 @@ export default function LearnClient({ articles }: LearnClientProps) {
             ))}
           </div>
         ) : (
-          <div className="border border-[#e6e6e6] bg-white p-12 text-center text-[var(--muted)]">
+          <div className="border border-[var(--line)] bg-[var(--surface)] p-12 text-center text-[var(--muted)]">
             <p className="text-base">No guides found matching your search criteria.</p>
             <button
               onClick={() => {
                 setSelectedCategory('All')
                 setSearchQuery('')
               }}
-              className="mt-4 text-xs font-semibold text-[var(--brand-red)] underline"
+              className="mt-4 inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-[var(--brand-red)] underline"
             >
               Reset Filters
             </button>
