@@ -70,9 +70,7 @@ const organizationSchema = {
   sameAs: [
     'https://www.youtube.com/@HelloMacha',
     'https://x.com/HelloMacha',
-    'https://www.linkedin.com/company/hellomacha',
     'https://www.instagram.com/hellomacha',
-    'https://www.facebook.com/hellomacha',
   ],
 }
 
