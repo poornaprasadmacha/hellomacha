@@ -84,6 +84,7 @@ const relatedArticleGroups = [
   [
     'personal-finance-tips',
     'financial-freedom-low-salary',
+    'save-money-on-a-tight-budget-start-with-100',
     'how-to-reduce-monthly-expenses-india',
     'emergency-fund-how-much-do-you-need',
     'middle-class-20000-salary-40-lakh-debt-financial-freedom',
