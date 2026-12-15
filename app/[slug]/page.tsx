@@ -77,6 +77,7 @@ const relatedArticleGroups = [
   [
     '21-powerful-business-strategies',
     'pricing-strategy-in-business',
+    'best-billing-software-small-business-india',
     'free-pitch-deck-download',
     'quit-job-to-start-business',
     'vdumpling-dynasty-success-story',
@@ -87,6 +88,7 @@ const relatedArticleGroups = [
     'save-money-on-a-tight-budget-start-with-100',
     'how-to-reduce-monthly-expenses-india',
     'emergency-fund-how-much-do-you-need',
+    'money-management-tips-secure-financial-future',
     'middle-class-20000-salary-40-lakh-debt-financial-freedom',
     'become-rich-15-money-lessons',
     'build-wealth-7-proven-money-laws',
@@ -103,6 +105,7 @@ const relatedArticleGroups = [
   ],
   [
     'best-mutual-fund-5-4-3-2-1-rule',
+    'passive-income-in-india-through-investments',
     'Dividend-Reinvestment-Strategy-Turn-Dividend-Income-Into-Long-Term-Wealth',
     'digital-gold-savings-vs-gold-etf',
     'land-vs-mutual-funds',
@@ -139,6 +142,15 @@ const relatedArticleGroups = [
     'cold-pressed-groundnut-oil',
   ],
 ]
+
+type ArticleCardItem = {
+  slug: string
+  title: string
+  thumbnail: string
+  thumbnailAlt?: string
+  date?: string
+  section: string
+}
 
 function authorSlug(author?: string) {
   const normalized = (author || '').toLowerCase()
@@ -448,17 +460,160 @@ function getContent(slug: string): ContentItem | null {
   return null
 }
 
-function getRelatedArticles(slug: string) {
-  const group = relatedArticleGroups.find((articles) => articles.includes(slug)) || []
+function getAllArticleCards(): ArticleCardItem[] {
+  const localCards: ArticleCardItem[] = getSlugsFromDirectory(articlesDir).flatMap((articleSlug) => {
+    const item = readContentFile(articlesDir, articleSlug, 'article')
+    if (!item || item.data.noindex) return []
+    return [
+      {
+        slug: articleSlug,
+        title: item.data.title,
+        thumbnail: item.data.thumbnail || '/og-image.png',
+        thumbnailAlt: item.data.thumbnailAlt,
+        date: typeof item.data.date === 'string' ? item.data.date : undefined,
+        section: getArticleSection(articleSlug, item.data.category),
+      },
+    ]
+  })
 
-  return group
-    .filter((relatedSlug) => relatedSlug !== slug)
-    .slice(0, 3)
-    .flatMap((relatedSlug) => {
-      const item = readContentFile(articlesDir, relatedSlug, 'article')
+  const cmsCards: ArticleCardItem[] = getCmsArticles()
+    .filter((article) => !article.noindex)
+    .map((article) => ({
+      slug: article.slug,
+      title: article.title,
+      thumbnail: article.thumbnailUrl || '/og-image.png',
+      thumbnailAlt: article.thumbnailAlt,
+      date: article.publishedAt || undefined,
+      section: getArticleSection(article.slug, article.category),
+    }))
 
-      return item ? [{ slug: relatedSlug, title: item.data.title }] : []
-    })
+  const bySlug = new Map<string, ArticleCardItem>()
+  for (const card of [...localCards, ...cmsCards]) {
+    bySlug.set(card.slug, card)
+  }
+
+  return Array.from(bySlug.values()).sort((a, b) => {
+    const dateA = a.date ? Date.parse(a.date) : 0
+    const dateB = b.date ? Date.parse(b.date) : 0
+    return (Number.isFinite(dateB) ? dateB : 0) - (Number.isFinite(dateA) ? dateA : 0)
+  })
+}
+
+function getRelatedArticles(
+  slug: string,
+  allCards: ArticleCardItem[],
+  currentSection: string,
+  limit = 6
+): ArticleCardItem[] {
+  const cardBySlug = new Map(allCards.map((card) => [card.slug, card]))
+  const picked: ArticleCardItem[] = []
+  const seen = new Set<string>([slug])
+
+  // Prioritize curated topic groups containing this article.
+  for (const group of relatedArticleGroups) {
+    if (!group.includes(slug)) continue
+    for (const candidateSlug of group) {
+      if (seen.has(candidateSlug)) continue
+      const card = cardBySlug.get(candidateSlug)
+      if (!card) continue
+      picked.push(card)
+      seen.add(candidateSlug)
+      if (picked.length >= limit) return picked
+    }
+  }
+
+  // Fill remaining slots from the same editorial section so every guide has visual suggestions.
+  for (const card of allCards) {
+    if (seen.has(card.slug)) continue
+    if (card.section !== currentSection) continue
+    picked.push(card)
+    seen.add(card.slug)
+    if (picked.length >= limit) return picked
+  }
+
+  return picked
+}
+
+function getLatestArticles(
+  slug: string,
+  allCards: ArticleCardItem[],
+  excludeSlugs: Set<string>,
+  limit = 12
+): ArticleCardItem[] {
+  const distinct = allCards.filter((card) => card.slug !== slug && !excludeSlugs.has(card.slug))
+  if (distinct.length >= limit) {
+    return distinct.slice(0, limit)
+  }
+  return allCards.filter((card) => card.slug !== slug).slice(0, limit)
+}
+
+function ArticleSuggestionGrid({
+  headingId,
+  title,
+  actionHref,
+  actionLabel,
+  articles,
+}: {
+  headingId: string
+  title: string
+  actionHref: string
+  actionLabel: string
+  articles: ArticleCardItem[]
+}) {
+  if (articles.length === 0) return null
+
+  return (
+    <nav className="mt-10 border-t border-[var(--line)] pt-7" aria-labelledby={headingId}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id={headingId} className="font-serif text-2xl font-bold text-[var(--ink)]">
+          {title}
+        </h2>
+        <Link href={actionHref} className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--brand-red)] hover:underline sm:min-h-0">
+          {actionLabel}
+        </Link>
+      </div>
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.map((article) => {
+          const responsiveThumb = getResponsiveBloggerImageSources(article.thumbnail)
+          const dateLabel = formatArticleDate(article.date)
+          return (
+            <Link
+              key={article.slug}
+              href={`/${article.slug}`}
+              className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--brand-red)]"
+            >
+              <div className="aspect-[16/9] overflow-hidden bg-[var(--surface-hover)]">
+                <img
+                  src={responsiveThumb?.src ?? article.thumbnail}
+                  srcSet={responsiveThumb?.srcSet}
+                  sizes="(min-width: 1024px) 280px, (min-width: 640px) 46vw, 94vw"
+                  alt={article.thumbnailAlt || article.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={450}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <span className="text-xs font-semibold text-[var(--brand-red)]">
+                  {article.section}
+                </span>
+                <h3 className="mt-1.5 font-serif text-base font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
+                  {article.title}
+                </h3>
+                {dateLabel && (
+                  <time dateTime={article.date} className="mt-auto pt-3 text-xs text-[var(--muted)]">
+                    {dateLabel}
+                  </time>
+                )}
+              </div>
+            </Link>
+          )
+        })}
+      </div>
+    </nav>
+  )
 }
 
 /* -------------------------------------------------------
@@ -604,10 +759,22 @@ export default async function DynamicSlugPage({
 
   const { type, data, content, cmsBody, cmsWordCount } = item
   const articleSeo = type === 'article' ? articleSeoMetadata[slug] : undefined
-  const relatedArticles =
-    type === 'article' ? getRelatedArticles(slug) : []
   const articleSection = getArticleSection(slug, data.category)
   const articleTopics = getArticleTopicLinks(slug, data.category)
+  const allArticleCards = type === 'article' ? getAllArticleCards() : []
+  const relatedArticles =
+    type === 'article'
+      ? getRelatedArticles(slug, allArticleCards, articleSection, 6)
+      : []
+  const latestArticles =
+    type === 'article'
+      ? getLatestArticles(
+          slug,
+          allArticleCards,
+          new Set(relatedArticles.map((article) => article.slug)),
+          12
+        )
+      : []
 
   const resolveImageUrl = (url?: string) => {
     if (!url) return 'https://hellomacha.com/og-image.png'
@@ -930,7 +1097,7 @@ export default async function DynamicSlugPage({
           </Link>
         </section>
 
-        <nav className="mt-8 border-b border-[var(--line)] pb-7" aria-label="Related topics">
+        <nav className="mt-8 pb-1" aria-label="Related topics">
           <h2 className="font-serif text-xl font-bold text-[var(--ink)]">
             Read more on {articleCategory.toLowerCase()} and related topics
           </h2>
@@ -948,20 +1115,21 @@ export default async function DynamicSlugPage({
           </ul>
         </nav>
 
-        {relatedArticles.length > 0 && (
-          <nav className="mt-10 border-t border-[var(--line)] pt-6" aria-label="Related guides">
-            <h2 className="text-xl font-bold text-[var(--ink)]">Related guides</h2>
-            <ul className="mt-3 space-y-1 text-sm sm:space-y-2">
-              {relatedArticles.map((article) => (
-                <li key={article.slug}>
-                  <Link href={`/${article.slug}`} className="inline-flex min-h-10 items-center text-[var(--brand-red)] underline-offset-2 hover:underline sm:min-h-0">
-                    {article.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        <ArticleSuggestionGrid
+          headingId="related-guides-heading"
+          title="Related guides"
+          actionHref={articleTopics[0]?.href || '/learn'}
+          actionLabel="Explore topic"
+          articles={relatedArticles}
+        />
+
+        <ArticleSuggestionGrid
+          headingId="latest-articles-heading"
+          title="Latest articles"
+          actionHref="/"
+          actionLabel="View all guides"
+          articles={latestArticles}
+        />
 
         {(!cmsBody || data.affiliateDisclosure) && (
         <aside className="mt-10 border-y border-[var(--line)] py-4 text-sm leading-relaxed text-[var(--muted)]" aria-label="Affiliate and referral disclosure">
