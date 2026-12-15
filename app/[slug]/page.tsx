@@ -94,6 +94,7 @@ const relatedArticleGroups = [
   [
     'how-rich-people-use-debt-to-build-wealth',
     'is-debt-good-rich-people-use-debt',
+    'never-be-a-surety-for-someone-elses-loan',
     'home-loan-interest-reduction',
     'how-to-buy-land-with-low-salary',
     'land-vs-mutual-funds',
