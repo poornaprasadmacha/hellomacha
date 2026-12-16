@@ -105,6 +105,7 @@ const relatedArticleGroups = [
   ],
   [
     'best-mutual-fund-5-4-3-2-1-rule',
+    'bachatt-app-review-referral-code',
     'passive-income-in-india-through-investments',
     'Dividend-Reinvestment-Strategy-Turn-Dividend-Income-Into-Long-Term-Wealth',
     'digital-gold-savings-vs-gold-etf',
