@@ -99,16 +99,18 @@ function renderNode(node: RichTextNode, key: string): ReactNode {
       return <br key={key} />
     case 'table':
       return (
-        <div key={key} className="my-6 w-full overflow-x-auto">
-          <table className="min-w-[36rem] border-collapse text-left text-sm">{children}</table>
+        <div key={key} className="my-6 w-full overflow-x-auto rounded-xl border border-[var(--line)]">
+          <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+            <tbody>{children}</tbody>
+          </table>
         </div>
       )
     case 'tableRow':
       return <tr key={key}>{children}</tr>
     case 'tableHeader':
-      return <th key={key} scope="col" className="border border-[var(--line)] bg-[var(--surface-hover)] px-3 py-2 font-semibold">{children}</th>
+      return <th key={key} scope="col" className="border-b border-r last:border-r-0 border-[var(--line)] bg-[var(--surface-hover)] px-4 py-3 font-semibold text-[var(--ink)] [&_p]:!m-0 [&_p]:!leading-6">{children}</th>
     case 'tableCell':
-      return <td key={key} className="border border-[var(--line)] px-3 py-2 align-top">{children}</td>
+      return <td key={key} className="border-t border-r last:border-r-0 border-[var(--line)] px-4 py-3 align-top [&_p]:!m-0 [&_p]:!leading-6">{children}</td>
     case 'image': {
       const src = node.attrs?.src
       const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : ''

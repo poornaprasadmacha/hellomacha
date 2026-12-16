@@ -534,6 +534,16 @@ html[data-theme='dark'] .prose th {
   margin-bottom: 1rem;
 }
 
+.prose .overflow-x-auto > table,
+.article-content .overflow-x-auto > table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
 .prose th {
   background: var(--surface-hover);
   color: var(--olive-deep);
