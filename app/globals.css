@@ -251,7 +251,7 @@ img {
   margin-block: 2rem;
 }
 
-.prose a {
+.prose a:not([class*="text-white"]) {
   color: var(--brand-red);
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
@@ -270,6 +270,10 @@ img {
   max-width: 100%;
   height: auto;
   margin-block: 1.5rem;
+}
+
+.article-content :where(figure > img) {
+  margin-block: 0;
 }
 
 .article-content :where(img:not([width]):not([height])) {
@@ -334,6 +338,11 @@ img {
 
 .article-content :where(code) {
   overflow-wrap: anywhere;
+}
+
+.article-content :where(code)::before,
+.article-content :where(code)::after {
+  content: none;
 }
 
 /* Allow specific elements to have rounded corners */
@@ -696,7 +705,7 @@ html[data-theme='dark'] .article-content :is(
   color: var(--ink) !important;
 }
 
-html[data-theme='dark'] .article-content a {
+html[data-theme='dark'] .article-content a:not([class*="text-white"]) {
   color: var(--brand-red) !important;
 }
 

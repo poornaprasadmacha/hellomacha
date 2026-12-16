@@ -239,7 +239,7 @@ type MdxNode = {
 }
 
 const mdxInlineElements = new Set([
-  'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'button', 'label',
+  'a', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'button', 'label',
   'strong', 'em', 'b', 'i', 'small', 'sup', 'sub', 'code', 'figcaption',
 ])
 
