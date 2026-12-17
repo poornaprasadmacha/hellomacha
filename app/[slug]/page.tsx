@@ -86,6 +86,7 @@ const relatedArticleGroups = [
     'personal-finance-tips',
     'financial-freedom-low-salary',
     'save-money-on-a-tight-budget-start-with-100',
+    'warren-buffett-investment-tips-10-real-stories',
     'how-to-reduce-monthly-expenses-india',
     'emergency-fund-how-much-do-you-need',
     'money-management-tips-secure-financial-future',
