@@ -116,6 +116,7 @@ const relatedArticleGroups = [
   ],
   [
     'how-to-file-itr-online-india',
+    'tax-on-fd-interest-india-rules-2026',
     'pm-shram-yogi-maandhan-yojana',
     'upi-charges-2026',
     'personal-finance-tips',
