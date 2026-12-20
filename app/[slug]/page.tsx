@@ -122,6 +122,15 @@ const relatedArticleGroups = [
     'personal-finance-tips',
   ],
   [
+    'govtmatch-review-government-jobs-profile-matching-tool',
+    'bachatt-app-review-referral-code',
+    'slice-bank-review',
+    'best-billing-software-small-business-india',
+    'best-laptops-under-50000',
+    'save-money-on-a-tight-budget-start-with-100',
+    'personal-finance-tips',
+  ],
+  [
     'slice-bank-review',
     'tide-bank',
     'personal-finance-tips',
