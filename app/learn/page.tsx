@@ -20,6 +20,7 @@ export const metadata: Metadata = {
       'Master personal finance, strategic wealth building, home buying, and technology with step-by-step guides and interactive tools.',
     url: 'https://hellomacha.com/learn',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Learn Hub' }],
     type: 'website',
   },
 }

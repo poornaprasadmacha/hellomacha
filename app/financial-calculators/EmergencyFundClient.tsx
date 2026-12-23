@@ -218,7 +218,7 @@ export default function EmergencyFundClient() {
         <span>Emergency Fund Calculator</span>
       </nav>
 
-      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+      <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
         <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
           Build a practical cash buffer from your essential monthly expenses, income stability, dependants, health costs, and current savings.
@@ -233,7 +233,7 @@ export default function EmergencyFundClient() {
       <aside aria-hidden="true" className="sticky top-12 md:top-16 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/25 bg-[var(--surface)] px-4 py-3 shadow-sm xl:hidden">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-[var(--muted)]">{result.recommendedMonths} months buffer · {Math.round(result.fundedPercent)}% funded</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Recommended target</p>
+          <p className="text-xs font-semibold text-[var(--brand-red)]">Recommended target</p>
         </div>
         <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-extrabold tabular-nums text-[var(--ink)] sm:text-lg">
           {formatCurrency(result.target)}
@@ -301,8 +301,8 @@ export default function EmergencyFundClient() {
         </div>
 
         <aside className="h-fit overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] xl:sticky xl:top-24">
-          <div className="bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-6 text-white sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/85">Recommended target</p>
+          <div className="bg-[var(--brand-red)] p-6 text-white sm:p-7">
+            <p className="text-xs font-semibold text-white/85">Recommended target</p>
             <p aria-live="polite" aria-atomic="true" className="mt-3 break-words text-4xl font-extrabold tabular-nums sm:text-5xl">{formatCurrency(result.target)}</p>
             <p className="mt-2 text-sm text-white/85">{result.recommendedMonths} months of essential expenses</p>
           </div>
@@ -358,9 +358,9 @@ export default function EmergencyFundClient() {
         <h2 className="text-xl font-bold text-[var(--ink)]">How this calculator works</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">It adds the essential costs you enter, applies your preferred coverage period, and raises that period when your employment type, dependants, or health risk suggests a larger buffer. The result is capped at 12 months and should be treated as a planning range, not a universal rule.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Base floor</p><p className="mt-2 text-sm text-[var(--ink)]">{employmentLabels[values.employment]} starts at {result.employmentFloor} months.</p></div>
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Formula</p><p className="mt-2 text-sm text-[var(--ink)]">Essential monthly costs × recommended months.</p></div>
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Review trigger</p><p className="mt-2 text-sm text-[var(--ink)]">Recalculate after a job, family, debt, or health-cost change.</p></div>
+          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Base floor</p><p className="mt-2 text-sm text-[var(--ink)]">{employmentLabels[values.employment]} starts at {result.employmentFloor} months.</p></div>
+          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Formula</p><p className="mt-2 text-sm text-[var(--ink)]">Essential monthly costs × recommended months.</p></div>
+          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Review trigger</p><p className="mt-2 text-sm text-[var(--ink)]">Recalculate after a job, family, debt, or health-cost change.</p></div>
         </div>
       </section>
 

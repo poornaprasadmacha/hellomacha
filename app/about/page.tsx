@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ContactEmail from '../../components/ContactEmail'
 
 export const metadata: Metadata = {
   title: 'About HelloMacha | Our Team and Editorial Approach',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: 'Meet the HelloMacha editorial team and learn about our mission to provide practical, evidence-first financial guidance for Indian households.',
     url: 'https://hellomacha.com/about',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'About HelloMacha' }],
     type: 'website',
   },
 }
@@ -90,9 +92,7 @@ export default function AboutPage() {
           </p>
           <p className="mb-2 text-sm text-[var(--ink)]">
             <span className="font-semibold">Email:</span>{' '}
-            <a href="mailto:team.hellomacha@gmail.com" className="text-[var(--brand-red)] hover:underline">
-              team.hellomacha@gmail.com
-            </a>
+            <ContactEmail className="text-[var(--brand-red)] hover:underline" />
           </p>
           <p className="mb-2 text-sm text-[var(--ink)]">
             <span className="font-semibold">Phone:</span>{' '}

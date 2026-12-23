@@ -38,7 +38,7 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
           />
         </div>
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--brand-red)]">{section}</p>
+          <p className="text-xs font-semibold text-[var(--brand-red)]">{section}</p>
           <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
             {article.title}
           </h3>
@@ -267,7 +267,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
             />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-red)]">
+            <p className="text-xs font-semibold text-[var(--brand-red)]">
               Featured guide · {getArticleSection(featured.slug, featured.category)}
             </p>
             <h2 id="featured-heading" className="mt-3 font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">

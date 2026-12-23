@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ContactEmail from '../../components/ContactEmail'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy | HelloMacha',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: 'Read the HelloMacha cookie policy to understand how we use cookies and similar technologies.',
     url: 'https://hellomacha.com/cookie-policy',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Cookie Policy' }],
     type: 'website',
   },
 }
@@ -60,7 +62,8 @@ export default function CookiePolicyPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">5. Contact us</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          If you have questions about this cookie policy, contact us at team.hellomacha@gmail.com.
+          If you have questions about this cookie policy, email us at <ContactEmail /> or visit our{' '}
+          <Link href="/contact" className="font-semibold text-[var(--brand-red)] hover:underline">Contact page</Link>.
         </p>
       </div>
     </div>

@@ -15,10 +15,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://hellomacha.com/financial-calculators' },
   openGraph: {
-    title: 'Financial Calculators for India and the U.S. | HelloMacha',
-    description: 'Free calculators for SIPs, retirement planning, loans, taxes, savings, and long-term investing.',
+    title: 'Financial Calculators for India | HelloMacha',
+    description: 'Free calculators for SIPs, EPF, PPF, NPS, fixed deposits, retirement planning, home loans, and savings.',
     url: 'https://hellomacha.com/financial-calculators',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Financial Calculators' }],
     type: 'website',
     locale: 'en_IN',
   },
@@ -35,7 +36,7 @@ export default function CalculatorsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">
-      <section className="mb-8 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+      <section className="mb-8 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
         <nav className="mb-4 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
           <span className="px-2">/</span>
@@ -43,7 +44,7 @@ export default function CalculatorsPage() {
         </nav>
         <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Financial calculators for clearer decisions</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Explore {coreCalculators.length + 1} primary India &amp; personal finance calculators for SIPs, EPF, PPF, NPS, fixed deposits, home loans, emergency funds, and retirement, plus {additionalCalculators.length} specialized formula tools below.
+          Explore {coreCalculators.length + 1} core India &amp; personal finance calculators for SIPs, EPF, PPF, NPS, fixed deposits, home loans, emergency funds, and retirement, plus {additionalCalculators.length} specialized Indian scheme &amp; tax calculators below.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
           <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">No sign-up required</span>

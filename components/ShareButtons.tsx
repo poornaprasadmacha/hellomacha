@@ -160,7 +160,7 @@ export default function ShareButtons({ title, url, slug }: ShareButtonsProps) {
   return (
     <div className="article-actions my-2 border-y border-[var(--line)] py-2 print:hidden">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-        <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Share</span>
+        <span className="mr-1 text-xs font-semibold text-[var(--muted)]">Share</span>
       {/* Share / Copy Link Icon */}
       <button
         type="button"

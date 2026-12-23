@@ -4,6 +4,7 @@ import matter from 'gray-matter'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ContactEmail from '../../../components/ContactEmail'
 
 type AuthorTopic = {
   label: string
@@ -44,11 +45,11 @@ const authors: Record<string, AuthorProfile> = {
     philosophy: 'Poorna Prasad focuses product research on the factors Indian buyers can verify and compare, such as specifications, warranty, availability, service support, and price. Guides distinguish published product information from firsthand testing; real-world performance claims are made only when supported by testing or evidence.',
     expectations: 'Buying guides should explain what was compared, the sources used, and whether hands-on testing was performed. Prices and availability can change, so readers should confirm current details with the seller or manufacturer. Some articles contain affiliate or referral links; commercial relationships do not determine the guide’s conclusions.',
     topics: [
-      { label: 'Television buying guides', href: '/tv-buying-guide-india' },
-      { label: '4K TV recommendations', href: '/best-4k-tvs-india' },
-      { label: 'Laptop recommendations', href: '/best-laptops-under-50000' },
-      { label: 'Home appliances', href: '/best-dishwashers-india' },
-      { label: 'Kitchen essentials', href: '/best-cold-pressed-oils-india' },
+      { label: 'Television buying guide (4K, QLED, OLED)', href: '/tv-buying-guide-india' },
+      { label: 'Power-efficient TVs in India', href: '/most-power-efficient-tvs-india' },
+      { label: 'Laptops under ₹50,000', href: '/best-laptops-under-50000' },
+      { label: 'Home appliances (Dishwashers)', href: '/best-dishwashers-india' },
+      { label: 'Kitchen essentials (Cold-pressed oils)', href: '/best-cold-pressed-oils-india' },
     ],
     articles: ['Technology buying guides', 'Televisions and laptops', 'Home appliances', 'Product research and comparisons'],
   },
@@ -87,6 +88,7 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
       description: profile.focus,
       url: `https://hellomacha.com/authors/${author}`,
       siteName: 'HelloMacha',
+      images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: `${profile.name} | HelloMacha` }],
       type: 'profile',
       locale: 'en_IN',
     },
@@ -249,9 +251,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
 
       <p className="mt-8 text-sm text-[var(--muted)]">
         Have questions or corrections for {profile.name}?{' '}
-        <a href="mailto:team.hellomacha@gmail.com" className="font-semibold text-[var(--brand-red)] hover:underline">
-          Email our editorial team
-        </a>.
+        <ContactEmail className="font-semibold text-[var(--brand-red)] hover:underline" />.
       </p>
     </div>
   )

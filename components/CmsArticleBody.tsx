@@ -36,11 +36,17 @@ function renderText(node: RichTextNode, key: string): ReactNode {
     if (mark.type === 'underline') content = <u key={`${key}-underline`}>{content}</u>
     if (mark.type === 'code') content = <code key={`${key}-code`}>{content}</code>
     if (mark.type === 'link' && isSafeHref(mark.attrs?.href)) {
-      const external = /^https?:\/\//.test(mark.attrs.href)
+      let href = mark.attrs.href
+      if (href === '/file-itr-self-own' || href === 'https://hellomacha.com/file-itr-self-own') {
+        href = '/how-to-file-itr-online-india'
+      } else if (href === '/PM-Shram-Yogi-Maandhan-Yojana' || href === 'https://hellomacha.com/PM-Shram-Yogi-Maandhan-Yojana') {
+        href = '/pm-shram-yogi-maandhan-yojana'
+      }
+      const external = /^https?:\/\//.test(href)
       content = (
         <a
           key={`${key}-link`}
-          href={mark.attrs.href}
+          href={href}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
         >

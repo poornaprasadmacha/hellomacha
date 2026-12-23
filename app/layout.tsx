@@ -189,7 +189,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
 
               <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Explore HelloMacha">
-                <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Explore</p>
+                <p className="mb-1 text-sm font-semibold text-[var(--ink)]">Explore</p>
                 <Link href="/" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Home</Link>
                 <Link href="/learn" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Learn</Link>
                 <Link href="/topics" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Topics</Link>
@@ -198,7 +198,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
 
               <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Legal and policy pages">
-                <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink)]">Policies</p>
+                <p className="mb-1 text-sm font-semibold text-[var(--ink)]">Policies</p>
                 <Link href="/privacy-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Privacy policy</Link>
                 <Link href="/cookie-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Cookie policy</Link>
                 <Link href="/terms-and-conditions" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Terms and conditions</Link>

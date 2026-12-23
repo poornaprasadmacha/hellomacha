@@ -44,14 +44,10 @@ const businessArticles = new Set([
 ])
 
 const techReviewArticles = new Set([
-  'best-4k-tvs-india',
   'best-cold-pressed-oils-india',
   'best-dishwashers-india',
-  'best-i7-13th-gen-laptops-india',
   'best-i7-14th-gen-laptops-india',
   'best-laptops-under-50000',
-  'best-oled-tvs-india',
-  'best-qled-tvs-india',
   'cold-pressed-groundnut-oil',
   'most-power-efficient-tvs-india',
   'tv-buying-guide-india',

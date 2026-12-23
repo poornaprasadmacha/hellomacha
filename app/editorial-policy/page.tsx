@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ContactEmail from '../../components/ContactEmail'
 
 export const metadata: Metadata = {
   title: 'Editorial Policy | HelloMacha',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: 'How HelloMacha researches, writes, sources, and updates every finance and consumer guide.',
     url: 'https://hellomacha.com/editorial-policy',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Editorial Policy' }],
     type: 'website',
   },
 }
@@ -66,9 +68,7 @@ export default function EditorialPolicyPage() {
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">7. Authorship and accountability</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
           Every article carries a visible byline linking to the author&apos;s profile page, which describes their background, focus areas, and writing philosophy. Readers can contact the editorial team at{' '}
-          <a href="mailto:team.hellomacha@gmail.com" className="text-[var(--brand-red)] hover:underline">
-            team.hellomacha@gmail.com
-          </a>{' '}
+          <ContactEmail className="text-[var(--brand-red)] hover:underline" />{' '}
           with questions, corrections, or topic suggestions.
         </p>
 

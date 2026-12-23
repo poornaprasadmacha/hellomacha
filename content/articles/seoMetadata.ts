@@ -170,9 +170,14 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     description: 'Decide whether to quit your job to start a business. Review savings, customer demand, expenses and risks before making the decision.',
     primaryKeyword: 'quit your job to start a business',
   },
+  'invest-in-cryptocurrency-in-india': {
+    title: 'Invest in Crypto in India: Coins, Profit & 30% Tax (2026)',
+    description: 'Can you invest in cryptocurrency in India? See compliant coins, realistic returns, and the 30% tax and 1% TDS rules with worked examples.',
+    primaryKeyword: 'invest in cryptocurrency in india',
+  },
   'slice-bank-review': {
-    title: 'Slice Bank Review (2026): Account Features & Fees | HelloMacha',
-    description: 'Read a first-person Slice Bank review of the app, savings features, fees and safety checks. Confirm current terms before opening an account.',
+    title: 'Is Slice Bank Safe? Honest Slice Bank Review (2026)',
+    description: 'Read a first-person Slice Bank review covering RBI regulation, ₹5 lakh DICGC safety, savings features, fees, and cons.',
     primaryKeyword: 'Slice Bank review',
   },
   'tide-bank': {

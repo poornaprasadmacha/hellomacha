@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description: 'Calculate a practical emergency fund target from your household expenses and risk profile.',
     url: 'https://hellomacha.com/financial-calculators/emergency-fund',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'Emergency Fund Calculator India' }],
     type: 'website',
     locale: 'en_IN',
   },

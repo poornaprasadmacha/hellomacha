@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ContactEmail from '../../components/ContactEmail'
 
 export const metadata: Metadata = {
   title: 'Contact HelloMacha | Feedback and Corrections',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: 'Get in touch with HelloMacha for questions, feedback, article suggestions, or collaboration opportunities.',
     url: 'https://hellomacha.com/contact',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'Contact HelloMacha' }],
     type: 'website',
   },
 }
@@ -19,11 +21,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: 'How do I suggest a topic for a new article?',
-    answer: 'Send an email to team.hellomacha@gmail.com with the topic you would like us to cover. Include any specific questions you have and why you think the topic would help other readers. Our editorial team reviews suggestions weekly.',
+    answer: 'Send an email via the contact address above with the topic you would like us to cover. Include any specific questions you have and why you think the topic would help other readers. Our editorial team reviews suggestions weekly.',
   },
   {
     question: 'How do I report an error or outdated information?',
-    answer: 'Email team.hellomacha@gmail.com with the URL of the article and the correction needed. We review credible reports and correct material errors as soon as practical. You can also find our full correction policy on our editorial policy page.',
+    answer: 'Send a message to our editorial inbox with the URL of the article and the correction needed. We review credible reports and correct material errors as soon as practical. You can also find our full correction policy on our editorial policy page.',
   },
   {
     question: 'Do you accept guest posts or contributions?',
@@ -31,7 +33,7 @@ const faqs = [
   },
   {
     question: 'Can I advertise or partner with HelloMacha?',
-    answer: 'We work with advertising partners through Google AdSense and similar networks. For direct sponsorship, native content, or affiliate partnerships, email team.hellomacha@gmail.com and describe your campaign goals. Sponsored content is always clearly labelled.',
+    answer: 'We work with advertising partners through Google AdSense and similar networks. For direct sponsorship, native content, or affiliate partnerships, email our team and describe your campaign goals. Sponsored content is always clearly labelled.',
   },
   {
     question: 'How quickly do you respond to inquiries?',
@@ -59,9 +61,7 @@ export default function ContactPage() {
         <div className="space-y-4 text-base text-[var(--ink)]">
           <p>
             <span className="font-semibold">Email:</span>{' '}
-            <a href="mailto:team.hellomacha@gmail.com" className="text-[var(--brand-red)] underline-offset-2 hover:underline">
-              team.hellomacha@gmail.com
-            </a>
+            <ContactEmail />
           </p>
 
           <p>

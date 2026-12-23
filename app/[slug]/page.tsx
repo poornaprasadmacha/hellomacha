@@ -97,11 +97,9 @@ const relatedArticleGroups = [
   ],
   [
     'how-rich-people-use-debt-to-build-wealth',
-    'is-debt-good-rich-people-use-debt',
     'never-be-a-surety-for-someone-elses-loan',
     'home-loan-interest-reduction',
     'how-to-buy-land-with-low-salary',
-    'land-vs-mutual-funds',
     'middle-class-20000-salary-40-lakh-debt-financial-freedom',
   ],
   [
@@ -138,14 +136,11 @@ const relatedArticleGroups = [
   ],
   [
     'tv-buying-guide-india',
-    'best-4k-tvs-india',
-    'best-oled-tvs-india',
-    'best-qled-tvs-india',
     'most-power-efficient-tvs-india',
+    'best-dishwashers-india',
   ],
   [
     'best-laptops-under-50000',
-    'best-i7-13th-gen-laptops-india',
     'best-i7-14th-gen-laptops-india',
   ],
   [
@@ -681,8 +676,13 @@ export async function generateMetadata({
 
   const imageUrl = resolveImageUrl(data.thumbnail)
 
+  const resolvedSeoTitle =
+    data.seoTitle && data.seoTitle.length <= 60
+      ? data.seoTitle
+      : articleSeo?.title || data.seoTitle || `${data.title} | HelloMacha`
+
   const baseMetadata: Metadata = {
-    title: data.seoTitle || articleSeo?.title || `${data.title} | HelloMacha`,
+    title: resolvedSeoTitle,
     description: data.seoDescription || articleSeo?.description || data.description,
     keywords: data.primaryKeyword
       ? [data.primaryKeyword, ...(data.seoKeywords || [])]

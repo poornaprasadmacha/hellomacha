@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ContactEmail from '../../components/ContactEmail'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | HelloMacha',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: 'Read the HelloMacha privacy policy to understand how we collect, use, and protect your information.',
     url: 'https://hellomacha.com/privacy-policy',
     siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Privacy Policy' }],
     type: 'website',
   },
 }
@@ -58,12 +60,13 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">5. Your rights</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          You may request access to, correction of, or deletion of your personal information by emailing us at team.hellomacha@gmail.com. We will respond within a reasonable timeframe.
+          You may request access to, correction of, or deletion of your personal information by emailing us at <ContactEmail />. We will respond within a reasonable timeframe.
         </p>
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">6. Contact us</h2>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
-          If you have questions about this privacy policy, contact us at team.hellomacha@gmail.com.
+          If you have questions about this privacy policy, email us at <ContactEmail /> or visit our{' '}
+          <Link href="/contact" className="font-semibold text-[var(--brand-red)] hover:underline">Contact page</Link>.
         </p>
       </div>
     </div>

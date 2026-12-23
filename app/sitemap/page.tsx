@@ -13,6 +13,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://hellomacha.com/sitemap',
   },
+  openGraph: {
+    title: 'Sitemap | HelloMacha',
+    description: 'Browse every HelloMacha article, finance topic, calculator, author profile, and policy page.',
+    url: 'https://hellomacha.com/sitemap',
+    siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Site Directory' }],
+    type: 'website',
+  },
 }
 
 // Helper to read files and extract the titles

@@ -1761,7 +1761,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         <span className="px-2">/</span>
         <span>{calculator.title}</span>
       </nav>
-      <section className="mb-6 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
+      <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-3xl">
             <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">{calculator.title}</h1>
@@ -1783,7 +1783,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
       <aside aria-hidden="true" className="sticky top-12 md:top-16 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/25 bg-[var(--surface)] px-4 py-3 shadow-sm lg:hidden">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-[var(--muted)]">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-red)]">Your estimate</p>
+          <p className="text-xs font-semibold text-[var(--brand-red)]">Your estimate</p>
         </div>
         <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-extrabold tabular-nums text-[var(--ink)] sm:text-lg">
           {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
@@ -1900,15 +1900,15 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         </div>
 
         <aside className="h-fit overflow-hidden rounded-2xl border border-[var(--brand-red)]/25 bg-[var(--surface)] lg:sticky lg:top-24">
-          <div className="bg-gradient-to-br from-[var(--brand-red)] to-[var(--brand-red-dark)] p-6 text-white sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/85">Your estimate</p>
+          <div className="bg-[var(--brand-red)] p-6 text-white sm:p-7">
+            <p className="text-xs font-semibold text-white/85">Your estimate</p>
             <p className="mt-3 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
             <p aria-live="polite" aria-atomic="true" className="mt-1 min-h-[2.2em] break-words text-3xl font-extrabold leading-tight tracking-tight tabular-nums line-clamp-2 sm:text-4xl">
               {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
             </p>
           </div>
           <div className="p-6 sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted)]">Breakdown</p>
+            <p className="text-xs font-semibold text-[var(--muted)]">Breakdown</p>
             <p className="mt-2 text-sm leading-relaxed tabular-nums text-[var(--ink)] lg:min-h-[6rem]">
               {hasInvalidDraft ? 'Correct the highlighted values to update this estimate.' : result.secondary}
             </p>

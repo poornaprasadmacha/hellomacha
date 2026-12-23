@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   title: 'Finance Topics | HelloMacha',
   description: 'Explore HelloMacha finance topics including personal finance, mutual funds, retirement, loans, tax, and government schemes.',
   alternates: { canonical: 'https://hellomacha.com/topics' },
+  openGraph: {
+    title: 'Finance Topics | HelloMacha',
+    description: 'Explore HelloMacha finance topics including personal finance, mutual funds, retirement, loans, tax, and government schemes.',
+    url: 'https://hellomacha.com/topics',
+    siteName: 'HelloMacha',
+    images: [{ url: 'https://hellomacha.com/og-image.png', width: 1200, height: 630, alt: 'HelloMacha Finance Topics' }],
+    type: 'website',
+  },
 }
 
 export default function TopicsPage() {

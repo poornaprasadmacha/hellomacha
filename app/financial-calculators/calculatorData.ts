@@ -311,20 +311,6 @@ const coreCalculators: CalculatorDefinition[] = [
     ],
   },
   {
-    slug: 'mortgage-calculator',
-    title: 'Mortgage Calculator',
-    description: 'Estimate monthly mortgage payments, total interest, and full repayment cost.',
-    seoDescription: 'Free mortgage calculator for India -estimate monthly EMI, total interest, and repayment based on loan amount, interest rate, and tenure.',
-    keywords: ['mortgage calculator India', 'mortgage EMI calculator', 'home mortgage calculator', 'mortgage payment calculator'],
-    icon: '',
-    fields: [
-      { key: 'principal', label: 'Property price', defaultValue: 5000000, min: 500000, max: 50000000, step: 50000, suffix: '₹' },
-      { key: 'downPayment', label: 'Down payment', defaultValue: 1000000, min: 0, max: 10000000, step: 50000, suffix: '₹' },
-      { key: 'rate', label: 'Annual interest rate', defaultValue: 8.5, min: 1, max: 20, step: 0.1, suffix: '%' },
-      { key: 'years', label: 'Loan tenure', defaultValue: 20, min: 1, max: 30, step: 1, suffix: 'years' },
-    ],
-  },
-  {
     slug: 'house-affordability',
     title: 'House Affordability Calculator',
     description: 'Find how much house you can afford based on income, expenses, and down payment.',
@@ -485,7 +471,31 @@ const coreCalculators: CalculatorDefinition[] = [
   },
 ]
 
-export const calculators: CalculatorDefinition[] = [...coreCalculators, ...additionalCalculators]
+const CURATED_ADDITIONAL_SLUGS = new Set([
+  'ssy-calculator',
+  'scss-calculator',
+  'rd-calculator',
+  'hra-calculator',
+  'gst-calculator',
+  'apy-calculator',
+  'tds-calculator',
+  'pmay-calculator',
+  'gratuity-calculator',
+  'post-office-mis-calculator',
+  'mudra-loan-emi-calculator',
+  'stamp-duty-calculator',
+  'capital-gains-calculator',
+  'personal-loan-calculator',
+  'business-loan-calculator',
+  'fire-calculator',
+  'flat-vs-reducing-rate-calculator',
+  'amortization-calculator',
+])
+
+export const calculators: CalculatorDefinition[] = [
+  ...coreCalculators,
+  ...additionalCalculators.filter((calculator) => CURATED_ADDITIONAL_SLUGS.has(calculator.slug)),
+]
 
 export const calculatorBySlug = Object.fromEntries(
   calculators.map((calculator) => [calculator.slug, calculator]),

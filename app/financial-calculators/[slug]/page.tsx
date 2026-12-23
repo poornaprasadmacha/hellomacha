@@ -15,14 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!calculator) return {}
   const canonicalUrl = `https://hellomacha.com/financial-calculators/${slug}`
   const locale = calculator.region === 'United States' ? 'en_US' : 'en_IN'
-  const isCoreCalculator = calculator.formula === undefined
 
   return {
     title: `${calculator.title} | HelloMacha`,
     description: calculator.seoDescription,
     keywords: calculator.keywords,
     alternates: { canonical: canonicalUrl },
-    robots: { index: isCoreCalculator, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       title: `${calculator.title} | HelloMacha`,
       description: calculator.seoDescription,
