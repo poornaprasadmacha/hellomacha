@@ -1,3 +1,6 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -90,10 +93,46 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
   }
 }
 
+function getArticlesForAuthor(authorSlugKey: string) {
+  const articlesDirectory = path.join(process.cwd(), 'content/articles')
+  if (!fs.existsSync(articlesDirectory)) return []
+
+  const matchesAuthor = (rawAuthor: string) => {
+    const normalized = rawAuthor.toLowerCase()
+    if (authorSlugKey === 'poorna-prasad') return normalized.includes('poorna')
+    if (authorSlugKey === 'chaitanya') return normalized.includes('chaitanya')
+    return (
+      normalized === 'srkmacha' ||
+      normalized.includes('sivarama') ||
+      normalized.includes('macha venkata') ||
+      normalized === ''
+    )
+  }
+
+  return fs
+    .readdirSync(articlesDirectory)
+    .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
+    .map((file) => {
+      const slug = file.replace(/\.mdx?$/, '')
+      const { data } = matter(fs.readFileSync(path.join(articlesDirectory, file), 'utf8'))
+      return {
+        slug,
+        title: typeof data.title === 'string' ? data.title : slug,
+        description: typeof data.description === 'string' ? data.description : '',
+        date: typeof data.date === 'string' ? data.date : '',
+        author: typeof data.author === 'string' ? data.author : '',
+      }
+    })
+    .filter((item) => matchesAuthor(item.author))
+    .sort((a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0))
+    .slice(0, 12)
+}
+
 export default async function AuthorPage({ params }: { params: Promise<{ author: string }> }) {
   const { author } = await params
   const profile = authors[author]
   if (!profile) notFound()
+  const recentArticles = getArticlesForAuthor(author)
 
   const personSchema = {
     '@context': 'https://schema.org',
@@ -154,9 +193,40 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
       </section>
 
       <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-[var(--ink)]">Recent published guides</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+          Browse verified articles researched and published under {profile.name}&apos;s byline on HelloMacha.
+        </p>
+        {recentArticles.length > 0 ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {recentArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/${article.slug}`}
+                className="group rounded-lg border border-[var(--line)] bg-[var(--page)] p-4 transition hover:border-[var(--brand-red)]"
+              >
+                <p className="text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{article.title}</p>
+                {article.description && (
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">{article.description}</p>
+                )}
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {profile.topics.map((topic) => (
+              <Link key={topic.href} href={topic.href} className="border border-[var(--line)] px-4 py-3 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
+                {topic.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">Articles by topic</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-          Explore the areas {profile.name} covers, with links to the matching topic library and guides.
+          Explore the topic libraries and categories covered by {profile.name}.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {profile.topics.map((topic) => (

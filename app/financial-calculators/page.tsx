@@ -30,6 +30,9 @@ export const metadata: Metadata = {
 }
 
 export default function CalculatorsPage() {
+  const coreCalculators = calculators.filter((c) => c.formula === undefined)
+  const additionalCalculators = calculators.filter((c) => c.formula !== undefined)
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">
       <section className="mb-8 overflow-hidden rounded-3xl border border-[var(--line)] bg-gradient-to-br from-[#fff8f6] via-[var(--surface)] to-[#fff1ed] p-5 sm:p-8 lg:p-10">
@@ -40,19 +43,19 @@ export default function CalculatorsPage() {
         </nav>
         <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Financial calculators for clearer decisions</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Explore {calculators.length + 1} free tools for investing, retirement, loans, savings, taxes, and everyday money decisions. India-focused calculators sit alongside clearly labeled U.S. scenario tools. Adjust the inputs and compare estimates at your own pace.
+          Explore {coreCalculators.length + 1} primary India &amp; personal finance calculators for SIPs, EPF, PPF, NPS, fixed deposits, home loans, emergency funds, and retirement, plus {additionalCalculators.length} specialized formula tools below.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
           <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">No sign-up required</span>
-          <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">India and U.S. scenarios</span>
+          <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">India &amp; global scenarios</span>
           <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">Clear assumptions</span>
         </div>
       </section>
 
       <section>
         <div className="mb-5 border-b border-[var(--line)] pb-4">
-          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Choose a calculator</h2>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">Start with the question you want to answer. You can adjust every input on the calculator page.</p>
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Core financial calculators</h2>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">Start with our primary planning calculators. Each page explains the formula, step-by-step inputs, and common pitfalls.</p>
         </div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         <Link
@@ -66,7 +69,7 @@ export default function CalculatorsPage() {
             Open calculator <FiArrowRight size={13} />
           </span>
         </Link>
-        {calculators.map((calculator) => (
+        {coreCalculators.map((calculator) => (
           <Link
             key={calculator.slug}
             href={`/financial-calculators/${calculator.slug}`}
@@ -83,6 +86,23 @@ export default function CalculatorsPage() {
             </span>
           </Link>
         ))}
+        </div>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
+        <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Specialized &amp; quick utility calculators ({additionalCalculators.length})</h2>
+        <p className="mt-1 text-sm text-[var(--muted)]">Additional formula tools for India schemes (SSY, APY, SCSS, HRA, Gratuity, TDS) and specific scenarios.</p>
+        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {additionalCalculators.map((calculator) => (
+            <Link
+              key={calculator.slug}
+              href={`/financial-calculators/${calculator.slug}`}
+              className="flex items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--page)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]"
+            >
+              <span className="truncate">{calculator.title}</span>
+              <span className="shrink-0 text-xs text-[var(--muted)]">{calculator.region === 'United States' ? 'U.S.' : 'India'}</span>
+            </Link>
+          ))}
         </div>
       </section>
 

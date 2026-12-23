@@ -1300,6 +1300,171 @@ function getStepByStep(slug: string, fields: CalculatorDefinition['fields'] = []
   }
 }
 
+function getCalculatorFaqs(calculator: CalculatorDefinition): Array<{ question: string; answer: string }> {
+  const bySlug: Record<string, Array<{ question: string; answer: string }>> = {
+    sip: [
+      {
+        question: 'How does monthly SIP compounding differ from a lump sum deposit?',
+        answer: 'Each monthly SIP installment compounds only for the remaining months up to maturity. Earlier installments earn returns longer than later ones, while rupee-cost averaging spreads your purchase price across market ups and downs.',
+      },
+      {
+        question: 'What return rate is realistic to enter for Indian mutual funds?',
+        answer: 'Historical 10-year Nifty 50 or flexi-cap equity SIP returns have typically ranged between 10% and 14% annually before tax, while debt funds usually earn 6% to 8%. Using a conservative 10%–12% estimate keeps your goal planning safer.',
+      },
+      {
+        question: 'Are mutual fund SIP gains taxed on withdrawal?',
+        answer: 'Yes. Equity mutual funds held over 12 months qualify for Long-Term Capital Gains (LTCG) above the annual exemption limit, while short-term redemptions and debt funds are taxed according to current Income Tax Act rules.',
+      },
+    ],
+    'step-up-sip': [
+      {
+        question: 'Why does a 10% annual step-up change final corpus so dramatically?',
+        answer: 'Because income generally grows each year, raising your SIP by 8%–10% annually channels salary hikes into compounding without squeezing your Year-1 monthly budget.',
+      },
+      {
+        question: 'Can I pause or change my step-up percentage later?',
+        answer: 'Most Indian mutual fund platforms and AMCs allow you to modify, pause, or top up an existing SIP mandate whenever your cash flow or expenses change.',
+      },
+      {
+        question: 'Do step-up SIP estimates include exit loads or LTCG tax?',
+        answer: 'No. This projection models pre-tax compound growth assuming annual step-ups at the end of each 12-month cycle.',
+      },
+    ],
+    'fixed-deposit': [
+      {
+        question: 'How is FD interest compounded in Indian banks?',
+        answer: 'Most cumulative Indian bank fixed deposits compound interest quarterly and pay principal plus accrued interest at maturity, while non-cumulative FDs pay monthly or quarterly.',
+      },
+      {
+        question: 'Is FD interest taxable every year or only at maturity?',
+        answer: 'Under Indian income tax rules, FD interest is taxable in the financial year it accrues at your slab rate, even for cumulative FDs where no cash is withdrawn until maturity.',
+      },
+      {
+        question: 'How much of my bank FD is insured by DICGC?',
+        answer: 'DICGC insures up to ₹5 lakh per depositor per insured commercial or small finance bank (covering both principal and accrued interest combined). Corporate or NBFC FDs do not carry DICGC cover.',
+      },
+    ],
+    ppf: [
+      {
+        question: 'When should I deposit into PPF to maximize interest?',
+        answer: 'PPF interest is calculated monthly on the lowest balance between the 5th and the last day of each month, so depositing before the 5th of April each financial year maximizes annual compounding.',
+      },
+      {
+        question: 'What is the maximum annual deposit and lock-in period for PPF?',
+        answer: 'You can deposit between ₹500 and ₹1,50,000 per financial year, with a 15-year maturity period (extendable in 5-year blocks).',
+      },
+      {
+        question: 'Is PPF interest tax-free in India?',
+        answer: 'PPF enjoys Exempt-Exempt-Exempt (EEE) status in India, meaning maturity proceeds and interest earned are exempt from income tax under current rules.',
+      },
+    ],
+    epf: [
+      {
+        question: 'How is the employer share split between EPF and EPS?',
+        answer: 'While an employee contributes 12% of basic pay + DA to EPF, part of the employer contribution (up to statutory wage ceilings) goes toward EPS pension and the balance builds your interest-bearing EPF corpus.',
+      },
+      {
+        question: 'Is EPF interest taxable if annual contributions exceed ₹2.5 lakh?',
+        answer: 'Interest earned on employee EPF contributions above ₹2.5 lakh per financial year (when an employer also contributes) is taxable under current Indian tax rules.',
+      },
+      {
+        question: 'Should I withdraw EPF when changing jobs?',
+        answer: 'Transferring your UAN/EPF balance instead of withdrawing before 5 years of continuous service preserves tax-free compounding and avoids TDS.',
+      },
+    ],
+    'home-loan-emi': [
+      {
+        question: 'How can making one extra EMI a year cut home loan tenure?',
+        answer: 'Prepayments go directly toward reducing principal, shrinking all future interest calculated on that balance and potentially cutting years off a 20-year tenure.',
+      },
+      {
+        question: 'Should I pick a shorter tenure or lower EMI when starting?',
+        answer: 'Keeping your home loan EMI comfortably under 35%–40% of net monthly income protects household cash flow, and you can pre-pay voluntarily whenever bonuses arrive.',
+      },
+      {
+        question: 'Does this EMI calculation include processing fees or insurance?',
+        answer: 'No. This figure shows principal and interest EMI only. Confirm stamp duty, legal valuation fees, and processing charges with your lender.',
+      },
+    ],
+    retirement: [
+      {
+        question: 'Why must retirement planning account for inflation?',
+        answer: 'Even 6% annual inflation halves purchasing power roughly every 12 years, so ₹50,000 of monthly expenses today requires far more monthly income 20 years later.',
+      },
+      {
+        question: 'How should asset allocation shift closer to retirement?',
+        answer: 'Investors commonly build growth via equity mutual funds early on and gradually shift 3–5 years of living expenses into safer debt, FDs, or liquid funds before retiring.',
+      },
+      {
+        question: 'Are post-retirement pension payouts taxed?',
+        answer: 'Annuity income, FD interest, and taxable SWP capital gains are subject to prevailing income tax slabs and rules.',
+      },
+    ],
+  }
+
+  if (bySlug[calculator.slug]) return bySlug[calculator.slug]
+
+  const isIndia = calculator.region !== 'United States'
+  return [
+    {
+      question: `How reliable are estimates from this ${calculator.title.toLowerCase()}?`,
+      answer: `The ${calculator.title.toLowerCase()} applies standard ${isIndia ? 'Indian rupee (₹)' : 'financial'} math directly to the numbers and assumptions you enter. Actual returns, taxes, bank charges, or product rules can shift your final outcome.`,
+    },
+    {
+      question: 'Should taxes, inflation, or fees be factored in separately?',
+      answer: `Yes. Unless a specific field asks for fees or tax rates, results are pre-tax estimates so you can compare scenarios cleanly before adjusting for ${isIndia ? 'income tax slabs, LTCG/STCG, or processing fees' : 'local taxes and fees'}.`,
+    },
+    {
+      question: 'What is the best way to test different scenarios here?',
+      answer: 'Adjust one slider at a time—such as lowering expected return by 2% or extending tenure by 5 years—to stress-test your plan against conservative market or rate changes.',
+    },
+  ]
+}
+
+function getRelatedCalculatorGuides(slug: string): Array<{ title: string; href: string }> {
+  const map: Record<string, Array<{ title: string; href: string }>> = {
+    sip: [
+      { title: 'Best Mutual Fund 5-4-3-2-1 Rule for Beginners', href: '/best-mutual-fund-5-4-3-2-1-rule' },
+      { title: 'How to Build a ₹1 Crore Plan From a Real Salary', href: '/earn-1-crore-real-story-plan' },
+    ],
+    'step-up-sip': [
+      { title: 'Save Money on a Tight Budget Starting With ₹100', href: '/save-money-on-a-tight-budget-start-with-100' },
+      { title: 'Best Mutual Fund 5-4-3-2-1 Rule for Beginners', href: '/best-mutual-fund-5-4-3-2-1-rule' },
+    ],
+    'delay-cost': [
+      { title: '7 Proven Laws to Build Lasting Wealth', href: '/build-wealth-7-proven-money-laws' },
+      { title: 'How to Build a ₹1 Crore Plan From a Real Salary', href: '/earn-1-crore-real-story-plan' },
+    ],
+    'fixed-deposit': [
+      { title: 'Tax on FD Interest in India (FY 2026-27 Rules)', href: '/tax-on-fd-interest-india-rules-2026' },
+      { title: 'Emergency Fund: How Much Cash Buffer You Need', href: '/emergency-fund-how-much-do-you-need' },
+    ],
+    epf: [
+      { title: 'New EPF Withdrawal & Compliance Rules (2026)', href: '/new-epf-rules-2026' },
+      { title: 'How to File ITR Online in India Step-by-Step', href: '/how-to-file-itr-online-india' },
+    ],
+    'home-loan-emi': [
+      { title: 'Home Loan Interest: 7 Practical Ways to Save Lakhs', href: '/home-loan-interest-reduction' },
+      { title: 'Never Be a Surety for Someone Else’s Loan', href: '/never-be-a-surety-for-someone-elses-loan' },
+    ],
+    'rent-vs-buy': [
+      { title: 'Land vs Mutual Funds: Which Builds Better Wealth?', href: '/land-vs-mutual-funds' },
+      { title: 'Home Loan Interest: 7 Practical Ways to Save Lakhs', href: '/home-loan-interest-reduction' },
+    ],
+    swp: [
+      { title: 'Passive Income in India Through Investments', href: '/passive-income-in-india-through-investments' },
+      { title: 'Tax on FD Interest in India (FY 2026-27 Rules)', href: '/tax-on-fd-interest-india-rules-2026' },
+    ],
+  }
+
+  return (
+    map[slug] ?? [
+      { title: 'Practical Personal Finance Tips for Indian Households', href: '/personal-finance-tips' },
+      { title: 'Emergency Fund: How Much Cash Buffer You Actually Need', href: '/emergency-fund-how-much-do-you-need' },
+    ]
+  )
+}
+
 function getRealLifeExample(
   calculator: CalculatorDefinition,
   result: { primary: number; label: string },
@@ -1801,18 +1966,29 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
       <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">Frequently asked questions</h2>
         <div className="mt-5 space-y-5 text-sm leading-relaxed text-[var(--muted)]">
-          <div>
-            <h3 className="font-semibold text-[var(--ink)]">Are these calculator results guaranteed?</h3>
-            <p className="mt-1">No. They are educational estimates based on the inputs and assumptions shown on this page.</p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-[var(--ink)]">Do the results include tax and fees?</h3>
-            <p className="mt-1">No. Unless stated otherwise, taxes, fees, charges, and product-specific rules are not included.</p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-[var(--ink)]">How should I use the result?</h3>
-            <p className="mt-1">Use it to compare scenarios, then verify current product documents and seek qualified advice before making a decision.</p>
-          </div>
+          {getCalculatorFaqs(calculator).map((faq) => (
+            <div key={faq.question}>
+              <h3 className="font-semibold text-[var(--ink)]">{faq.question}</h3>
+              <p className="mt-1">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-[var(--ink)]">Related HelloMacha guides</h2>
+        <p className="mt-2 text-sm text-[var(--muted)]">Read our full step-by-step guides to understand the tax, risk, and real-world rules behind these numbers.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {getRelatedCalculatorGuides(calculator.slug).map((guide) => (
+            <Link
+              key={guide.href}
+              href={guide.href}
+              className="group flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--page)] p-4 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]"
+            >
+              <span>{guide.title}</span>
+              <FiArrowRight size={15} className="shrink-0 text-[var(--brand-red)]" aria-hidden="true" />
+            </Link>
+          ))}
         </div>
       </section>
 
