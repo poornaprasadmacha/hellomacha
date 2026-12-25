@@ -12,6 +12,7 @@ import { articleSeoMetadata } from '../../content/articles/seoMetadata'
 import ScrollToTop from '@/components/ScrollToTop'
 import ShareButtons from '@/components/ShareButtons'
 import CmsArticleBody from '@/components/CmsArticleBody'
+import RentalYieldCalculator from '@/components/RentalYieldCalculator'
 import { getCmsArticles, getCmsArticleSlugs } from '../../lib/cms-content'
 import type { RichTextNode } from '../../functions/_shared/cms'
 import {
@@ -96,6 +97,7 @@ const relatedArticleGroups = [
     'earn-1-crore-real-story-plan',
   ],
   [
+    'buying-your-rented-house-financial-checklist',
     'how-rich-people-use-debt-to-build-wealth',
     'never-be-a-surety-for-someone-elses-loan',
     'home-loan-interest-reduction',
@@ -272,6 +274,7 @@ const mdxRenderOptions = {
 }
 
 const articleMdxComponents = {
+  RentalYieldCalculator,
   img: (props: ImgHTMLAttributes<HTMLImageElement>) => {
     const classNames = props.className?.split(/\s+/) ?? []
     const isSquareProductImage = classNames.includes('max-w-[220px]')
