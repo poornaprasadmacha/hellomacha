@@ -1,10 +1,17 @@
 import { isAdminResponse, requireAdmin } from '../../_shared/auth'
 import { validateArticleInput, normalizeDraftInput, getWordCount, serializeArticle } from '../../_shared/cms'
-import { jsonResponse, parseJsonRequest, requireSameOrigin } from '../../_shared/http'
+import { jsonResponse, parseJsonRequest, rejectCrossOriginRead, requireSameOrigin } from '../../_shared/http'
+import { checkRateLimit } from '../../_shared/rate-limit'
 import type { DatabaseArticle } from '../../_shared/cms'
 import type { PagesContext } from '../../_shared/types'
 
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  const corsError = rejectCrossOriginRead(context.request)
+  if (corsError) return corsError
+
+  const rateError = checkRateLimit(context.request, 'admin-read', 60)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
 
@@ -23,6 +30,9 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
+
+  const rateError = checkRateLimit(context.request, 'admin-write', 30)
+  if (rateError) return rateError
 
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin

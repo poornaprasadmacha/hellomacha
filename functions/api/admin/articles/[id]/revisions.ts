@@ -1,5 +1,6 @@
 import { isAdminResponse, requireAdmin } from '../../../../_shared/auth'
-import { jsonResponse } from '../../../../_shared/http'
+import { isValidUuid, jsonResponse, rejectCrossOriginRead } from '../../../../_shared/http'
+import { checkRateLimit } from '../../../../_shared/rate-limit'
 import type { PagesContext } from '../../../../_shared/types'
 
 interface ArticleRevision {
@@ -9,8 +10,18 @@ interface ArticleRevision {
 }
 
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  const corsError = rejectCrossOriginRead(context.request)
+  if (corsError) return corsError
+
+  const rateError = checkRateLimit(context.request, 'admin-read', 60)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   try {
     const result = await context.env.CMS_DB.prepare(

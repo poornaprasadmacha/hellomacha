@@ -6,13 +6,24 @@ import {
   serializeArticle,
   validateArticleInput,
 } from '../../../_shared/cms'
-import { jsonResponse, parseJsonRequest, requireSameOrigin } from '../../../_shared/http'
+import { isValidUuid, jsonResponse, parseJsonRequest, rejectCrossOriginRead, requireSameOrigin } from '../../../_shared/http'
+import { checkRateLimit } from '../../../_shared/rate-limit'
 import type { DatabaseArticle } from '../../../_shared/cms'
 import type { PagesContext } from '../../../_shared/types'
 
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  const corsError = rejectCrossOriginRead(context.request)
+  if (corsError) return corsError
+
+  const rateError = checkRateLimit(context.request, 'admin-read', 60)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   try {
     const article = await context.env.CMS_DB.prepare(
@@ -31,8 +42,15 @@ export async function onRequestPut(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-write', 30)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   const body = await parseJsonRequest(context.request)
   if (body instanceof Response) return body
@@ -126,8 +144,15 @@ export async function onRequestDelete(context: PagesContext): Promise<Response> 
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-write', 20)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Draft not found. Published articles cannot be deleted here.' }, 404)
+  }
 
   try {
     const draft = await context.env.CMS_DB.prepare(

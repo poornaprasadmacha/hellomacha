@@ -124,11 +124,46 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function hasControlCharsOrOversized(value: string): boolean {
+  if (value.length === 0 || value.length > 2048) return true
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i)
+    if (code < 32 || code === 127) return true
+  }
+  return false
+}
+
+function sanitizeSafeNodeAttrs(type: string, attrs: unknown): Record<string, unknown> | undefined {
+  if (!isRecord(attrs)) return undefined
+
+  if (type === 'codeBlock' && typeof attrs.language === 'string' && /^[a-z0-9_+-]{1,32}$/i.test(attrs.language)) {
+    return { language: attrs.language }
+  }
+
+  if (type === 'tableCell' || type === 'tableHeader') {
+    const clean: Record<string, unknown> = {}
+    if (Number.isInteger(attrs.colspan) && Number(attrs.colspan) >= 1 && Number(attrs.colspan) <= 20) {
+      clean.colspan = Number(attrs.colspan)
+    }
+    if (Number.isInteger(attrs.rowspan) && Number(attrs.rowspan) >= 1 && Number(attrs.rowspan) <= 50) {
+      clean.rowspan = Number(attrs.rowspan)
+    }
+    if (Array.isArray(attrs.colwidth) && attrs.colwidth.length <= 20 && attrs.colwidth.every((n) => Number.isInteger(n) && Number(n) > 0 && Number(n) <= 2000)) {
+      clean.colwidth = attrs.colwidth.map((n) => Number(n))
+    }
+    return Object.keys(clean).length > 0 ? clean : undefined
+  }
+
+  return undefined
+}
+
 function safeUrl(value: string): boolean {
+  if (hasControlCharsOrOversized(value)) return false
   if ((value.startsWith('/') && !value.startsWith('//')) || value.startsWith('#')) return true
 
   try {
     const url = new URL(value)
+    if (url.username || url.password) return false
     return url.protocol === 'https:' || url.protocol === 'http:' || url.protocol === 'mailto:'
   } catch {
     return false
@@ -136,10 +171,12 @@ function safeUrl(value: string): boolean {
 }
 
 function safeImageUrl(value: string): boolean {
+  if (hasControlCharsOrOversized(value)) return false
   if (value.startsWith('/') && !value.startsWith('//')) return true
 
   try {
     const url = new URL(value)
+    if (url.username || url.password) return false
     return url.protocol === 'https:' || url.protocol === 'http:'
   } catch {
     return false
@@ -215,8 +252,10 @@ function getImageErrors(node: RichTextNode): string[] {
 }
 
 function isValidHttpUrl(value: string): boolean {
+  if (hasControlCharsOrOversized(value)) return false
   try {
     const url = new URL(value)
+    if (url.username || url.password) return false
     return url.protocol === 'https:' || url.protocol === 'http:'
   } catch {
     return false
@@ -423,9 +462,10 @@ function sanitizeDraftNode(value: unknown, depth = 0): RichTextNode | null {
         .filter((child): child is RichTextNode => child !== null)
     : undefined
 
+  const cleanAttrs = sanitizeSafeNodeAttrs(value.type, value.attrs)
   return {
     type: value.type,
-    ...(isRecord(value.attrs) ? { attrs: value.attrs } : {}),
+    ...(cleanAttrs ? { attrs: cleanAttrs } : {}),
     ...(content ? { content } : {}),
   }
 }
@@ -435,7 +475,9 @@ export function extractMediaKeysFromArticle(thumbnailUrl: string | null | undefi
   const addUrl = (url: unknown) => {
     if (typeof url !== 'string' || !url.startsWith('/api/media/')) return
     const key = url.slice('/api/media/'.length).split('?')[0]
-    if (/^[a-zA-Z0-9._-]+$/.test(key)) keys.add(key)
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.webp$/i.test(key)) {
+      keys.add(key)
+    }
   }
   const walk = (node: RichTextNode) => {
     if (node.type === 'image') addUrl(node.attrs?.src)

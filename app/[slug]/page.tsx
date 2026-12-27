@@ -105,6 +105,7 @@ const relatedArticleGroups = [
     'middle-class-20000-salary-40-lakh-debt-financial-freedom',
   ],
   [
+    'term-insurance-vs-ulip-separate-mutual-funds',
     'best-mutual-fund-5-4-3-2-1-rule',
     'bachatt-app-review-referral-code',
     'passive-income-in-india-through-investments',

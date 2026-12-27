@@ -1,6 +1,7 @@
 import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../_shared/cms'
 import { isPagesDeployHook } from '../../_shared/deploy'
 import { jsonResponse } from '../../_shared/http'
+import { checkRateLimit } from '../../_shared/rate-limit'
 import type { PagesContext } from '../../_shared/types'
 
 interface ArticleId {
@@ -23,12 +24,20 @@ async function constantTimeEquals(a: string, b: string): Promise<boolean> {
 }
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
-  const scheduleToken = context.env.CMS_SCHEDULE_TOKEN
+  const rateError = checkRateLimit(context.request, 'cron-publish', 12)
+  if (rateError) return rateError
+
+  const secFetchSite = context.request.headers.get('sec-fetch-site')?.toLowerCase()
+  if (secFetchSite === 'cross-site' || secFetchSite === 'same-origin' || secFetchSite === 'same-site') {
+    return jsonResponse({ error: 'Browser requests are not allowed on cron endpoints.' }, 403)
+  }
+
+  const scheduleToken = context.env.CMS_SCHEDULE_TOKEN?.trim()
   if (!scheduleToken) {
     return jsonResponse({ error: 'Scheduled publishing is not configured.' }, 503)
   }
   const authorization = context.request.headers.get('Authorization') || ''
-  if (!(await constantTimeEquals(authorization, `Bearer ${scheduleToken}`))) {
+  if (!authorization.startsWith('Bearer ') || !(await constantTimeEquals(authorization, `Bearer ${scheduleToken}`))) {
     return jsonResponse({ error: 'Unauthorized.' }, 401)
   }
 

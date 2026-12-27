@@ -1,8 +1,15 @@
 import { serializeArticle, type DatabaseArticle } from '../../_shared/cms'
-import { jsonResponse } from '../../_shared/http'
+import { jsonResponse, rejectCrossOriginRead } from '../../_shared/http'
+import { checkRateLimit } from '../../_shared/rate-limit'
 import type { PagesContext } from '../../_shared/types'
 
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  const corsError = rejectCrossOriginRead(context.request)
+  if (corsError) return corsError
+
+  const rateError = checkRateLimit(context.request, 'public-articles', 120)
+  if (rateError) return rateError
+
   try {
     if (new URL(context.request.url).searchParams.get('index') === '1') {
       const result = await context.env.CMS_DB.prepare(
@@ -24,7 +31,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
       }>()
       if (!result.success) throw new Error('D1 did not return published article summaries.')
 
-      return Response.json({
+      return jsonResponse({
         articles: (result.results || []).map((article) => ({
           slug: article.slug,
           title: article.title,
@@ -35,11 +42,6 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
           publishedAt: article.published_at || article.updated_at,
           wordCount: article.word_count,
         })),
-      }, {
-        headers: {
-          'Cache-Control': 'no-store',
-          'X-Content-Type-Options': 'nosniff',
-        },
       })
     }
 
@@ -51,12 +53,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
     if (!result.success) throw new Error('D1 did not return published articles.')
 
     const articles = (result.results || []).map(serializeArticle)
-    return Response.json({ articles }, {
-      headers: {
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    })
+    return jsonResponse({ articles })
   } catch (error) {
     console.error('Failed to export published CMS articles.', error)
     return jsonResponse({ error: 'Published articles are temporarily unavailable.' }, 500)

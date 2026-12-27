@@ -7,7 +7,8 @@ import {
   type DatabaseArticle,
 } from '../../../../../_shared/cms'
 import { isPagesDeployHook } from '../../../../../_shared/deploy'
-import { jsonResponse, requireSameOrigin } from '../../../../../_shared/http'
+import { isValidUuid, jsonResponse, requireSameOrigin } from '../../../../../_shared/http'
+import { checkRateLimit } from '../../../../../_shared/rate-limit'
 import type { PagesContext } from '../../../../../_shared/types'
 
 interface ArticleRevision {
@@ -18,8 +19,15 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-write', 20)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id) || !isValidUuid(context.params.revisionId)) {
+    return jsonResponse({ error: 'Revision not found.' }, 404)
+  }
 
   try {
     const [current, revision] = await Promise.all([

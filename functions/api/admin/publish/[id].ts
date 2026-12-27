@@ -1,15 +1,23 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
 import { isPagesDeployHook } from '../../../_shared/deploy'
 import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../../_shared/cms'
-import { jsonResponse, requireSameOrigin } from '../../../_shared/http'
+import { isValidUuid, jsonResponse, requireSameOrigin } from '../../../_shared/http'
+import { checkRateLimit } from '../../../_shared/rate-limit'
 import type { PagesContext } from '../../../_shared/types'
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-publish', 15)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   const deployHook = context.env.PAGES_DEPLOY_HOOK_URL
   if (!deployHook) {

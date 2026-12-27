@@ -65,7 +65,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
 
   useEffect(() => {
     startTransition(() => {
-      setSearchQuery(new URLSearchParams(window.location.search).get('q')?.trim() || '')
+      setSearchQuery((new URLSearchParams(window.location.search).get('q')?.trim() || '').slice(0, 120))
     })
   }, [])
 

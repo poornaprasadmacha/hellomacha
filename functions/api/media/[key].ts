@@ -1,7 +1,11 @@
 import { jsonResponse } from '../../_shared/http'
+import { checkRateLimit } from '../../_shared/rate-limit'
 import type { PagesContext } from '../../_shared/types'
 
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  const rateError = checkRateLimit(context.request, 'media-read', 180)
+  if (rateError) return rateError
+
   const bucket = context.env.CMS_IMAGES
   if (!bucket) return jsonResponse({ error: 'Image storage is not configured.' }, 503)
 
@@ -16,10 +20,11 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 
     return new Response(image.body, {
       headers: {
-        'Content-Type': image.httpMetadata?.contentType || 'image/webp',
+        'Content-Type': 'image/webp',
         'Content-Length': String(image.size),
         'Cache-Control': 'public, max-age=31536000, immutable',
         'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
         'Cross-Origin-Resource-Policy': 'same-site',
       },
     })

@@ -1,6 +1,7 @@
 import { isAdminResponse, requireAdmin } from '../../../_shared/auth'
 import { serializeArticle, validateArticleInput, type DatabaseArticle } from '../../../_shared/cms'
-import { jsonResponse, parseJsonRequest, requireSameOrigin } from '../../../_shared/http'
+import { isValidUuid, jsonResponse, parseJsonRequest, requireSameOrigin } from '../../../_shared/http'
+import { checkRateLimit } from '../../../_shared/rate-limit'
 import type { PagesContext } from '../../../_shared/types'
 
 interface ScheduleRequest {
@@ -18,8 +19,15 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-schedule', 20)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   const body = await parseJsonRequest(context.request)
   if (body instanceof Response) return body
@@ -77,8 +85,15 @@ export async function onRequestDelete(context: PagesContext): Promise<Response> 
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-schedule', 20)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
+
+  if (!isValidUuid(context.params.id)) {
+    return jsonResponse({ error: 'Article not found.' }, 404)
+  }
 
   try {
     const article = await context.env.CMS_DB.prepare(

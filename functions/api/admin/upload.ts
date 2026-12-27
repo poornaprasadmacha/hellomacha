@@ -1,5 +1,6 @@
 import { isAdminResponse, requireAdmin } from '../../_shared/auth'
 import { jsonResponse, requireSameOrigin } from '../../_shared/http'
+import { checkRateLimit } from '../../_shared/rate-limit'
 import type { PagesContext } from '../../_shared/types'
 
 const maxUploadBytes = 8 * 1024 * 1024
@@ -9,6 +10,9 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const originError = requireSameOrigin(context.request)
   if (originError) return originError
 
+  const rateError = checkRateLimit(context.request, 'admin-upload', 15)
+  if (rateError) return rateError
+
   const admin = await requireAdmin(context)
   if (isAdminResponse(admin)) return admin
 
@@ -16,7 +20,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   if (!bucket) return jsonResponse({ error: 'Image storage is not configured.' }, 503)
 
   const contentLength = Number(context.request.headers.get('content-length') || 0)
-  if (contentLength > maxUploadBytes) {
+  if (Number.isFinite(contentLength) && contentLength > maxUploadBytes) {
     return jsonResponse({ error: 'Choose an image smaller than 8 MB before processing.' }, 413)
   }
 
@@ -24,14 +28,17 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     const form = await context.request.formData()
     const file = form.get('file')
     const alt = form.get('alt')
-    if (!(file instanceof Blob) || typeof alt !== 'string' || !alt.trim()) {
-      return jsonResponse({ error: 'Provide an image file and descriptive alt text.' }, 400)
+    if (!(file instanceof Blob) || typeof alt !== 'string' || !alt.trim() || alt.trim().length > 300) {
+      return jsonResponse({ error: 'Provide an image file and concise descriptive alt text.' }, 400)
     }
-    if (file.type !== 'image/webp' || file.size > maxWebpBytes) {
+    if (file.type !== 'image/webp' || file.size === 0 || file.size > maxWebpBytes) {
       return jsonResponse({ error: 'Upload a WebP image smaller than 2 MB.' }, 400)
     }
 
     const bytes = await file.arrayBuffer()
+    if (bytes.byteLength === 0 || bytes.byteLength > maxWebpBytes) {
+      return jsonResponse({ error: 'Upload a WebP image smaller than 2 MB.' }, 400)
+    }
     const signature = new Uint8Array(bytes.slice(0, 12))
     if (
       signature.length < 12 ||
