@@ -118,34 +118,34 @@ export default function HomePage() {
             <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiShield className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Evidence-first editorial</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
                 Every guide cites primary sources — RBI circulars, SEBI regulations, Income Tax Act, government gazettes, manufacturer specifications. We link to official documents so you can verify.
               </p>
             </article>
             <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiBookOpen className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Practical, not theoretical</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
                 We focus on actionable steps: which form to fill, which portal to use, what documents to keep, how to compare products. No jargon without explanation. No advice without context.
               </p>
             </article>
             <article className="border border-[var(--line)] bg-[var(--surface)] p-6">
               <FiUsers className="text-[var(--brand-red)]" size={24} />
               <h3 className="mt-4 text-lg font-bold text-[var(--ink)]">Built for Indian realities</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
                 Tax slabs, EPF rules, mutual fund taxation, government schemes, home loan math — all specific to India. We update when rules, rates, or prices change.
               </p>
             </article>
           </div>
           <div className="mt-8 border-t border-[var(--line)] pt-6">
             <h3 className="text-lg font-bold text-[var(--ink)]">Our editorial approach</h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--muted)]">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Primary sources over secondary summaries</li>
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Assumptions and estimates labeled explicitly</li>
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Affiliate and referral relationships are disclosed; paid placements are labeled</li>
               <li className="flex items-start gap-2"><span className="text-[var(--brand-red)]">→</span> Corrections published promptly when facts change</li>
             </ul>
-            <Link href="/editorial-policy" className="mt-4 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline">
+            <Link href="/editorial-policy" className="mt-3 inline-flex min-h-12 items-center text-base font-semibold text-[var(--brand-red)] hover:underline sm:text-sm">
               Read our full editorial policy
             </Link>
           </div>

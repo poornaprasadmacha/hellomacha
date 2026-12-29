@@ -180,38 +180,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
               <div className="max-w-sm">
                 <HelloMachaLogo textOnly />
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
                   Clear, practical guides for everyday decisions.
                 </p>
-                <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline">
+                <Link href="/contact" className="mt-2 inline-flex min-h-12 items-center text-base font-semibold text-[var(--brand-red)] hover:underline sm:text-sm">
                   Contact HelloMacha
                 </Link>
               </div>
 
-              <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Explore HelloMacha">
-                <p className="mb-1 text-sm font-semibold text-[var(--ink)]">Explore</p>
-                <Link href="/" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Home</Link>
-                <Link href="/learn" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Learn</Link>
-                <Link href="/topics" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Topics</Link>
-                <Link href="/financial-calculators" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Financial calculators</Link>
-                <Link href="/about" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">About</Link>
+              <nav className="flex flex-col gap-1 sm:gap-2.5 text-base sm:text-sm" aria-label="Explore HelloMacha">
+                <p className="mb-1 text-base font-semibold text-[var(--ink)] sm:text-sm">Explore</p>
+                <Link href="/" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Home</Link>
+                <Link href="/learn" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Learn</Link>
+                <Link href="/topics" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Topics</Link>
+                <Link href="/financial-calculators" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Financial calculators</Link>
+                <Link href="/about" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">About</Link>
               </nav>
 
-              <nav className="flex flex-col gap-1 sm:gap-2.5 text-sm" aria-label="Legal and policy pages">
-                <p className="mb-1 text-sm font-semibold text-[var(--ink)]">Policies</p>
-                <Link href="/privacy-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Privacy policy</Link>
-                <Link href="/cookie-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Cookie policy</Link>
-                <Link href="/terms-and-conditions" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Terms and conditions</Link>
-                <Link href="/disclaimer" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Disclaimer</Link>
-                <Link href="/editorial-policy" className="inline-flex min-h-10 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Editorial policy</Link>
+              <nav className="flex flex-col gap-1 sm:gap-2.5 text-base sm:text-sm" aria-label="Legal and policy pages">
+                <p className="mb-1 text-base font-semibold text-[var(--ink)] sm:text-sm">Policies</p>
+                <Link href="/privacy-policy" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Privacy policy</Link>
+                <Link href="/cookie-policy" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Cookie policy</Link>
+                <Link href="/terms-and-conditions" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Terms and conditions</Link>
+                <Link href="/disclaimer" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Disclaimer</Link>
+                <Link href="/editorial-policy" className="inline-flex min-h-12 items-center transition hover:text-[var(--brand-red)] sm:min-h-0">Editorial policy</Link>
               </nav>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-5 text-sm sm:flex-row sm:items-center sm:justify-between">
               <span>© {new Date().getFullYear()} HelloMacha. All rights reserved.</span>
               <div className="flex gap-5">
-                <Link href="/sitemap" className="inline-flex min-h-10 items-center hover:text-[var(--brand-red)] sm:min-h-0">Site directory</Link>
-                <a href="/feed.xml" className="inline-flex min-h-10 items-center hover:text-[var(--brand-red)] sm:min-h-0">RSS feed</a>
+                <Link href="/sitemap" className="inline-flex min-h-12 items-center hover:text-[var(--brand-red)] sm:min-h-0">Site directory</Link>
+                <a href="/feed.xml" className="inline-flex min-h-12 items-center hover:text-[var(--brand-red)] sm:min-h-0">RSS feed</a>
               </div>
             </div>
           </div>

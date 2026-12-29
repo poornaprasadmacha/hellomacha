@@ -38,17 +38,17 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
           />
         </div>
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <p className="text-xs font-semibold text-[var(--brand-red)]">{section}</p>
+          <p className="text-sm font-semibold text-[var(--brand-red)] sm:text-xs">{section}</p>
           <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
             {article.title}
           </h3>
-          <p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--muted)]">{article.description}</p>
+          <p className="mt-3 line-clamp-3 text-base leading-6 text-[var(--muted)] sm:text-sm">{article.description}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--line)] pt-3">
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-sm text-[var(--muted)] sm:text-xs">
               By {formatArticleAuthor(article.author)}
             </span>
             {date && (
-              <time dateTime={article.date} className="text-xs text-[var(--muted)]">
+              <time dateTime={article.date} className="text-sm text-[var(--muted)] sm:text-xs">
                 {date}
               </time>
             )}
@@ -267,11 +267,11 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
             />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-            <p className="text-xs font-semibold text-[var(--brand-red)]">
+            <p className="text-sm font-semibold text-[var(--brand-red)] sm:text-xs">
               Featured guide · {getArticleSection(featured.slug, featured.category)}
             </p>
             <h2 id="featured-heading" className="mt-3 font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
-              <Link href={`/${featured.slug}`} className="hover:text-[var(--brand-red)]">
+              <Link href={`/${featured.slug}`} className="inline-block py-1 hover:text-[var(--brand-red)]">
                 {featured.title}
               </Link>
             </h2>
@@ -285,7 +285,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
                 <span className="inline-flex items-center gap-1"><FiClock size={14} /> {featured.readingTime} min read</span>
               ) : null}
             </div>
-            <Link href={`/${featured.slug}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--brand-red)] hover:underline">
+            <Link href={`/${featured.slug}`} className="mt-4 inline-flex min-h-12 items-center gap-2 text-base font-bold text-[var(--brand-red)] hover:underline sm:text-sm">
               Read the guide <FiArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -320,7 +320,7 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
               </h2>
               <Link
                 href={section === 'Money' ? '/topics/finance' : `/#${sectionIds[section]}`}
-                className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--brand-red)] hover:underline"
+                className="inline-flex min-h-12 items-center text-base font-semibold text-[var(--brand-red)] hover:underline sm:text-sm"
               >
                 Explore
               </Link>

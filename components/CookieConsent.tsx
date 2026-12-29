@@ -42,7 +42,7 @@ export default function CookieConsent() {
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--line)] bg-white/95 p-4 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-sm"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl text-sm text-[var(--ink)]">
+        <div className="max-w-2xl text-base text-[var(--ink)] sm:text-sm">
           <p className="font-semibold">Cookie preferences</p>
           <p className="mt-1 text-[var(--muted)]">
             We use cookies to improve site experience, measure traffic, and support advertising. You can accept or reject non-essential cookies.
@@ -53,14 +53,14 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => saveConsent('rejected')}
-            className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition hover:bg-gray-50"
+            className="min-h-12 min-w-[48px] rounded-full border border-[var(--line)] px-5 py-2.5 text-base font-medium text-[var(--ink)] transition hover:bg-gray-50 sm:text-sm"
           >
             Reject
           </button>
           <button
             type="button"
             onClick={() => saveConsent('accepted')}
-            className="rounded-full bg-[var(--brand-red)] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+            className="min-h-12 min-w-[48px] rounded-full bg-[var(--brand-red)] px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 sm:text-sm"
           >
             Accept
           </button>

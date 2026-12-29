@@ -39,7 +39,7 @@ function AppearanceToggle({
       onClick={onToggle}
       aria-label={actionLabel}
       aria-pressed={isDarkTheme}
-      className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm font-medium normal-case tracking-normal text-[var(--ink)] transition hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
+      className="flex min-h-12 w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-base font-medium normal-case tracking-normal text-[var(--ink)] transition hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)] sm:text-sm"
     >
       <span>{actionLabel}</span>
       {isDarkTheme ? <FiSun size={16} aria-hidden="true" /> : <FiMoon size={16} aria-hidden="true" />}
@@ -124,7 +124,7 @@ export default function Header() {
     <header className="fixed top-0 w-full z-50 bg-[var(--surface)] border-b border-[var(--line)]" role="banner">
       <div className="mx-auto flex h-12 md:h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 select-none flex-shrink-0">
+        <Link href="/" className="flex min-h-12 items-center gap-3 select-none flex-shrink-0">
           <HelloMachaLogo textOnly compact />
         </Link>
 
@@ -185,7 +185,7 @@ export default function Header() {
             aria-expanded={searchOpen}
             aria-label={searchOpen ? 'Close search' : 'Open search'}
             aria-controls="header-search-form"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
+            className="flex h-12 w-12 items-center justify-center rounded-full text-[var(--ink)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"
           >
             {searchOpen ? <FiX size={20} aria-hidden="true" /> : <FiSearch size={20} aria-hidden="true" />}
           </button>
@@ -219,7 +219,7 @@ export default function Header() {
                   <button
                     type="submit"
                     aria-label="Submit search"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-[var(--muted)] hover:text-[var(--brand-red)]"
+                    className="inline-flex h-12 w-12 shrink-0 items-center justify-center text-[var(--muted)] hover:text-[var(--brand-red)]"
                   >
                     <FiSearch size={18} aria-hidden="true" />
                   </button>
@@ -234,7 +234,7 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="flex h-10 w-10 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none lg:hidden"
+            className="flex h-12 w-12 items-center justify-center text-[var(--ink)] hover:text-[var(--brand-red)] focus:outline-none lg:hidden"
           >
             {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
@@ -273,7 +273,7 @@ export default function Header() {
                 <Link
                   href="/#latest"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                  className={`flex min-h-12 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
                     pathname === '/' ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
@@ -282,7 +282,7 @@ export default function Header() {
                 <Link
                   href="/topics/finance"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
+                  className={`flex min-h-12 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] border-b border-[var(--line)] ${
                     pathname?.startsWith('/topics') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
@@ -291,21 +291,21 @@ export default function Header() {
                 <Link
                   href="/#business"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                  className="flex min-h-12 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
                 >
                   Business
                 </Link>
                 <Link
                   href="/#tech-reviews"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
+                  className="flex min-h-12 items-center py-3 px-3 border-b border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)]"
                 >
                   Tech Reviews
                 </Link>
                 <Link
                   href="/financial-calculators"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex min-h-11 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
+                  className={`flex min-h-12 items-center py-3 px-3 hover:bg-[var(--surface-hover)] hover:text-[var(--brand-red)] ${
                     pathname?.startsWith('/financial-calculators') ? 'text-[var(--brand-red)] font-bold bg-[var(--surface-hover)]' : 'text-[var(--ink)]'
                   }`}
                 >
