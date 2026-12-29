@@ -32,6 +32,41 @@ const EMERGENCY_FAQS = [
     answer:
       'Re-run your numbers once a year and immediately after taking a new home loan EMI, welcoming a child, supporting ageing parents, or switching from salaried employment to freelance or business income.',
   },
+  {
+    question: 'Where should Indian families park an emergency fund for instant liquidity and tax efficiency?',
+    answer:
+      'Keep 1 to 2 months of expenses in a savings bank account (preferably separate from daily UPI spending), 3 to 4 months in sweep-in or online bank FDs for instant closure, and any 6–12 month surplus in overnight or liquid mutual funds.',
+  },
+  {
+    question: 'Can a credit card or overdraft replace a dedicated cash emergency fund?',
+    answer:
+      'No. Credit card revolving interest in India exceeds 36% to 42% APR if a crisis delays repayment, whereas personal cash earns safe interest with zero debt obligation.',
+  },
+  {
+    question: 'Should both working spouses build separate emergency funds or a combined corpus?',
+    answer:
+      'A combined household fund based on mandatory rent, groceries, school fees, insurance, and EMIs is more efficient—dual stable incomes can sit comfortably at 6 months, while single-earner or variable-income homes should keep 9 to 12 months.',
+  },
+  {
+    question: 'How fast should I rebuild my emergency reserve after withdrawing cash for a crisis?',
+    answer:
+      'Once the immediate emergency stabilizes, pause non-essential lifestyle upgrades and route extra monthly savings back into your reserve until it reaches full target coverage again.',
+  },
+  {
+    question: 'Does emergency fund FD interest count toward annual Indian income tax and Form 121?',
+    answer:
+      'Yes. Accrued bank FD and savings account interest counts as normal slab income every financial year. Banks cut 10% TDS once interest per bank exceeds ₹50,000 (₹1,00,000 for senior citizens) unless eligible nil-tax savers file consolidated Form 121.',
+  },
+  {
+    question: 'Should senior citizens and retirees hold a larger 12-month emergency buffer?',
+    answer:
+      'Yes. Retirees on fixed pensions face higher healthcare sub-limits and claim reimbursement lags, so pairing family health insurance with 9 to 12 months of accessible cash protects long-term investments from distress sales.',
+  },
+  {
+    question: 'Is storing emergency money as gold jewellery or physical cash at home advisable?',
+    answer:
+      'No. Physical cash loses purchasing power to 6% inflation with zero yield and carries theft risk, while emergency jewellery pledges incur making-charge losses or gold-loan interest—keep emergency funds strictly in insured bank accounts or liquid funds.',
+  },
 ]
 
 export const metadata: Metadata = {

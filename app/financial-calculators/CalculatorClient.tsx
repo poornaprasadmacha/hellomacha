@@ -8,7 +8,9 @@ import { calculators, type CalculatorDefinition, type CalculatorFormula } from '
 import { getCalculatorFaqs, getCalculatorRelatedGuides, getCalculatorSources } from './calculatorSeo'
 import {
   buildCalculatorProjectionTable,
+  buildCalculatorSecondaryTable,
   getCalculatorEditorialGuide,
+  getCalculatorExtendedGuide,
   getCalculatorFormula,
   getCalculatorResultShare,
 } from './calculatorGuideData'
@@ -903,8 +905,10 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
     setDraftValues({})
   }
   const editorialGuide = getCalculatorEditorialGuide(calculator)
+  const extendedGuide = getCalculatorExtendedGuide(calculator)
   const formulaGuide = getCalculatorFormula(calculator)
   const projectionTable = useMemo(() => buildCalculatorProjectionTable(calculator, values), [calculator, values])
+  const secondaryTable = useMemo(() => buildCalculatorSecondaryTable(calculator, values), [calculator, values])
   const resultShare = useMemo(() => getCalculatorResultShare(calculator, values), [calculator, values])
   const faqs = getCalculatorFaqs(calculator)
   const sources = getCalculatorSources(calculator)
@@ -1128,7 +1132,38 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
               </tbody>
             </table>
           </div>
-          <p className="mt-2.5 text-xs text-[var(--muted)]">{projectionTable.caption}</p>
+            <p className="mt-2.5 text-xs text-[var(--muted)]">{projectionTable.caption}</p>
+        </section>
+
+        <section className="py-8">
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{secondaryTable.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{secondaryTable.subtitle}</p>
+          <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--line)] bg-[var(--page)] text-xs font-semibold text-[var(--ink)]">
+                  {secondaryTable.columns.map((col, idx) => (
+                    <th key={col} className={`px-4 py-3 ${idx > 0 ? 'text-right' : ''}`}>{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--muted)]">
+                {secondaryTable.rows.map((row) => (
+                  <tr key={row[0]} className="hover:bg-[var(--page)]/60">
+                    {row.map((cell, idx) => (
+                      <td
+                        key={`${row[0]}-sec-${idx}`}
+                        className={`px-4 py-3 tabular-nums ${idx === 0 ? 'font-semibold text-[var(--ink)]' : 'text-right'} ${idx === row.length - 1 ? 'font-semibold text-[var(--ink)]' : ''}`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2.5 text-xs text-[var(--muted)]">{secondaryTable.caption}</p>
         </section>
 
         <section className="py-8">
@@ -1203,6 +1238,37 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             <div className="border-l-2 border-[var(--brand-red)] pl-4">
               <p className="font-semibold text-[var(--ink)]">3. Protect short-term liquidity first</p>
               <p className="mt-1">Before locking money into long tenures or big EMIs, verify 6 months of essential household expenses sit accessible in bank FDs or liquid funds.</p>
+            </div>
+          </div>
+          <div className="mt-6 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm leading-relaxed text-[var(--muted)]">
+            <h3 className="text-base font-bold text-[var(--ink)]">Review cadence and practical governance for Indian households</h3>
+            <p className="mt-2">
+              Good personal finance is built on calm periodic reviews rather than daily tinkering. After running your numbers inside this {calculator.title}, lock a quarterly reminder to reconcile actual bank statements, mutual fund folios, or loan balances against your original plan. Whenever RBI repo rate announcements shift deposit or loan spreads, re-test your inputs in seconds so surplus cash works efficiently without adding unnecessary risk. Keep digital copies of KYC records, policy schedules, Form 26AS/AIS statements, and nominee confirmations organized in one shared family folder.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{extendedGuide.checklistTitle}</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
+              {extendedGuide.checklistItems.map((item) => (
+                <li key={item.label} className="border-l-2 border-[var(--line)] pl-3.5">
+                  <span className="font-semibold text-[var(--ink)]">{item.label}:</span> {item.detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{extendedGuide.comparisonTitle}</h2>
+            <div className="mt-4 space-y-3">
+              {extendedGuide.comparisonItems.map((item) => (
+                <div key={item.option} className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm">
+                  <p className="font-semibold text-[var(--ink)]">{item.option}</p>
+                  <p className="mt-1 leading-relaxed text-[var(--muted)]">{item.summary}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[var(--brand-red)]">Best for: {item.bestFor}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

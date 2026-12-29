@@ -395,6 +395,70 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
         </section>
 
         <section className="py-8">
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Best Places to Park Your Emergency Fund in India Compared</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+            Compare instant liquidity, deposit protection, and tax treatment before splitting your {formatCurrency(result.target)} emergency cushion.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--line)] bg-[var(--page)] text-xs font-semibold text-[var(--ink)]">
+                  <th className="px-4 py-3">Parking Option</th>
+                  <th className="px-4 py-3 text-right">Suggested Share</th>
+                  <th className="px-4 py-3 text-right">Withdrawal Speed</th>
+                  <th className="px-4 py-3 text-right">Safety &amp; Tax Note</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--muted)]">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink)]">Dedicated Savings Account (No UPI Link)</td>
+                  <td className="px-4 py-3 text-right tabular-nums">15% – 25% ({formatCurrency(result.target * 0.2)})</td>
+                  <td className="px-4 py-3 text-right">Instant ATM / IMPS</td>
+                  <td className="px-4 py-3 text-right">DICGC covered up to ₹5L; slab tax on interest</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink)]">Sweep-In / Online Short-Term Bank FD</td>
+                  <td className="px-4 py-3 text-right tabular-nums">50% – 60% ({formatCurrency(result.target * 0.55)})</td>
+                  <td className="px-4 py-3 text-right">Same day online break</td>
+                  <td className="px-4 py-3 text-right">Fixed return; spread above ₹5L per bank</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink)]">Overnight / Liquid Mutual Fund</td>
+                  <td className="px-4 py-3 text-right tabular-nums">20% – 30% ({formatCurrency(result.target * 0.25)})</td>
+                  <td className="px-4 py-3 text-right">T+1 working day (or ₹50K instant)</td>
+                  <td className="px-4 py-3 text-right">Market-linked low duration; taxed only at sale</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2.5 text-xs text-[var(--muted)]">Never keep emergency cash inside volatile equity funds or locked 5-year tax-saving deposits.</p>
+        </section>
+
+        <section className="py-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">5-Point Indian Emergency Fund Checklist</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
+              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Separate From Daily UPI Account:</span> Keep your emergency bank account unlinked from daily food and shopping UPI apps so impulse spends stay blocked.</li>
+              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Spread Across Two Insured Banks:</span> Whenever balances approach ₹5 lakh, split deposits across two scheduled banks so DICGC protection stays full.</li>
+              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Inform Your Spouse &amp; Family Nominee:</span> Make sure trusted family members know which bank accounts and folios hold urgent cash and confirm nominee KYC.</li>
+              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Pair With Independent Health Insurance:</span> Employer medical policies stop if a layoff hits; maintain a personal family floater cover alongside cash.</li>
+              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Refill Immediately After Any Crisis:</span> Using emergency cash during hospital visits or job gaps is a win—rebuild monthly savings right after stabilization.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Step-by-Step Guide to Funding Your Buffer</h2>
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
+              <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">1.</span><span>Enter strictly essential monthly costs—rent, home EMI, groceries, school fees, utilities, and insurance—excluding entertainment or travel wants.</span></li>
+              <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">2.</span><span>Select employment stability, dependant count, and parental medical risk to determine whether 6, 9, or 12 months makes your household resilient.</span></li>
+              <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">3.</span><span>Subtract accessible savings today and automate a monthly salary-day transfer toward the first 1-month and 3-month milestones immediately.</span></li>
+            </ol>
+            <p className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--muted)]">
+              <strong className="text-[var(--ink)]">Review cadence for Indian families:</strong> Re-check your Emergency Fund Calculator target every 6 to 12 months and immediately after moving cities, adding parents to your care budget, or changing loan obligations. Keeping emergency deposits spread across insured banks with updated family nominees guarantees cash works right when urgency strikes.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-8">
           <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">How the Emergency Fund Calculator formula works</h2>
           <div className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
             <p className="font-mono text-sm font-semibold text-[var(--ink)] sm:text-base">

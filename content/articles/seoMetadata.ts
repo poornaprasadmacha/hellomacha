@@ -46,14 +46,14 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: '13th Gen i7 laptops in India',
   },
   'best-i7-14th-gen-laptops-india': {
-    title: '14th Gen i7 laptops in India: what to compare | HelloMacha',
-    description: 'Compare 14th Gen i7 laptops in India by specs, display, battery and price. Check the trade-offs before choosing a model.',
-    primaryKeyword: '14th Gen i7 laptops in India',
+    title: 'Best 13th & 14th Gen i7 Laptops India (2026) | HelloMacha',
+    description: 'Compare 13th Gen i7 and 14th Gen i7 laptops in India by specs, display, thermals, and real street prices before buying.',
+    primaryKeyword: '13th Gen i7 laptop',
   },
   'best-laptops-under-50000': {
-    title: 'Laptops under ₹50,000 in India: top picks | HelloMacha',
-    description: 'Compare laptops under ₹50,000 in India by processor, memory, display and use. Explore the trade-offs and shortlist a model.',
-    primaryKeyword: 'laptops under ₹50,000 in India',
+    title: 'Best Laptops Under 50000 in India (2026) | HelloMacha',
+    description: 'Compare the top 5 best laptops under 50000 in India, slim laptops under 50k, battery life, RAM upgrades, and processor picks now.',
+    primaryKeyword: 'best laptop under 50000',
   },
   'best-mutual-fund-5-4-3-2-1-rule': {
     title: '5-4-3-2-1 mutual fund rule: how it works | HelloMacha',
@@ -116,13 +116,13 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'free pitch deck download',
   },
   'home-loan-interest-reduction': {
-    title: 'Reduce home loan interest: practical steps | HelloMacha',
-    description: 'Learn practical ways to reduce home loan interest through rates, tenure and repayments. Compare charges before asking your lender.',
+    title: 'Reduce Home Loan Interest, EMI & Tenure | HelloMacha',
+    description: 'Learn how to reduce home loan interest rate, lower your home loan EMI amount, and cut loan tenure using RBI-safe prepayments today.',
     primaryKeyword: 'reduce home loan interest',
   },
   'how-rich-people-use-debt-to-build-wealth': {
-    title: 'How the Rich Use Debt to Build Wealth | HelloMacha',
-    description: 'Learn how the rich use debt to build wealth, why leverage is risky, and how to compare loan costs, repayment capacity and downside scenarios before borrowing.',
+    title: 'How the Rich Use Debt to Get Richer Safely | HelloMacha',
+    description: 'See how the rich use debt to build wealth, compare good vs bad loans, and calculate repayment safety before borrowing in India.',
     primaryKeyword: 'how the rich use debt to build wealth',
   },
   'how-to-buy-land-with-low-salary': {
@@ -151,9 +151,14 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: '₹20,000 salary, ₹40 lakh debt',
   },
   'most-power-efficient-tvs-india': {
-    title: 'Power-efficient TVs in India: what to compare | HelloMacha',
-    description: 'Compare power-efficient TVs in India by energy label, screen size and use. Check likely running costs before choosing a model.',
-    primaryKeyword: 'power-efficient TVs in India',
+    title: '5 Star Rating & Power-Efficient TVs in India | HelloMacha',
+    description: 'Compare LED TV 5 star rating models in India by BEE stars, wattage, and monthly electricity bills before choosing your smart TV.',
+    primaryKeyword: '5 star rating TV in India',
+  },
+  'money-management-tips-secure-financial-future': {
+    title: 'Money Management Tips & Savings Guide (2026) | HelloMacha',
+    description: 'Practical money management and financial savings management tips for Indian earners: budget cleanly, clear debt, and save every month.',
+    primaryKeyword: 'money management tips',
   },
   'personal-finance-tips': {
     title: 'Personal finance tips: a practical 90-day plan | HelloMacha',
@@ -181,14 +186,14 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'invest in cryptocurrency in india',
   },
   'slice-bank-review': {
-    title: 'Is Slice Bank Safe? Honest Slice Bank Review (2026)',
-    description: 'Read a first-person Slice Bank review covering RBI regulation, ₹5 lakh DICGC safety, savings features, fees, and cons.',
+    title: 'Is Slice App Safe? Honest Slice Bank Review | HelloMacha',
+    description: 'Is Slice Bank trusted or not? First-person Slice app review since 2022 covering RBI regulation, ₹5L DICGC safety, interest, and cons.',
     primaryKeyword: 'Slice Bank review',
   },
   'tide-bank': {
-    title: 'Tide Business Banking Review: Features & Fees | HelloMacha',
-    description: 'Review Tide business banking tools, including account features, invoicing and expense management. Compare current fees and eligibility with your workflow.',
-    primaryKeyword: 'Tide business banking',
+    title: 'Tide Business Review 2026: Fees & Card Pros | HelloMacha',
+    description: 'Honest Tide Business account review for Indian MSMEs & freelancers: check Tide app features, loan vs account rules, fees, and pros.',
+    primaryKeyword: 'Tide business',
   },
   'tv-buying-guide-india': {
     title: 'Best TVs in India (2026): TV Buying Guide | HelloMacha',

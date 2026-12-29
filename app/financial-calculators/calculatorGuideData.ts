@@ -40,6 +40,13 @@ export interface CalculatorEditorialGuide {
   mistakes: string[]
 }
 
+export interface CalculatorExtendedGuide {
+  checklistTitle: string
+  checklistItems: Array<{ label: string; detail: string }>
+  comparisonTitle: string
+  comparisonItems: Array<{ option: string; summary: string; bestFor: string }>
+}
+
 function fmtMoney(value: number, currency: 'INR' | 'USD' = 'INR'): string {
   if (!Number.isFinite(value)) return '—'
   return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-IN', {
@@ -2484,6 +2491,194 @@ export function getCalculatorEditorialGuide(calculator: CalculatorDefinition): C
     },
     mistakes: [
       'Making big financial commitments on best-case assumptions without checking tax or fee drag.',
+    ],
+  }
+}
+
+export function buildCalculatorSecondaryTable(
+  calculator: CalculatorDefinition,
+  values: Record<string, number>,
+): CalculatorProjectionTable {
+  const c = calculator.currency ?? 'INR'
+  const slug = calculator.slug
+  const f = calculator.formula
+  const category = (calculator.category ?? '').toLowerCase()
+
+  if (slug === 'sip' || slug === 'step-up-sip' || slug === 'sip-emi') {
+    const rate = Math.max(4, Math.min(20, num(values, 'rate', 12)))
+    const amounts = [500, 3000, 5000, 15000]
+    return {
+      title: `Popular Monthly SIP Returns in India at ${fmtNum(rate, '% p.a.')}`,
+      subtitle: 'Quick reference for ₹500, ₹3,000, ₹5,000, and ₹15,000 monthly SIP plans across 10 to 30 years',
+      columns: ['Monthly SIP', '10 Years', '20 Years', '25 Years', '30 Years'],
+      rows: amounts.map((m) => [
+        `${fmtMoney(m, c)} / mo`,
+        fmtMoney(monthlyFutureValue(m, rate, 10), c),
+        fmtMoney(monthlyFutureValue(m, rate, 20), c),
+        fmtMoney(monthlyFutureValue(m, rate, 25), c),
+        fmtMoney(monthlyFutureValue(m, rate, 30), c),
+      ]),
+      caption: 'Values compound monthly at your active expected return rate—ideal for benchmarking large-cap or index fund SIP goals.',
+    }
+  }
+
+  if (slug === 'target-amount' || slug === 'child-education' || slug === 'retirement') {
+    const rate = Math.max(4, Math.min(20, num(values, 'rate', 12)))
+    const goals = [2500000, 5000000, 10000000, 50000000]
+    const labels = ['₹25 Lakh Goal', '₹50 Lakh Goal', '₹1 Crore Goal', '₹5 Crore Goal']
+    return {
+      title: `Monthly SIP Required for Major Indian Targets at ${fmtNum(rate, '% p.a.')}`,
+      subtitle: 'Instant monthly SIP comparison from ₹25 lakh to ₹5 crore over 15 to 30-year horizons',
+      columns: ['Target Corpus', '15 Years SIP', '20 Years SIP', '25 Years SIP', '30 Years SIP'],
+      rows: goals.map((g, idx) => [
+        labels[idx],
+        fmtMoney(g / (monthlyFutureValue(1, rate, 15) || 1), c),
+        fmtMoney(g / (monthlyFutureValue(1, rate, 20) || 1), c),
+        fmtMoney(g / (monthlyFutureValue(1, rate, 25) || 1), c),
+        fmtMoney(g / (monthlyFutureValue(1, rate, 30) || 1), c),
+      ]),
+      caption: 'Remember to factor Indian inflation when choosing between a ₹50 lakh and ₹5 crore future corpus.',
+    }
+  }
+
+  if (slug === 'auto-loan-emi') {
+    const loanPrincipal = Math.max(100000, num(values, 'carPrice', 1200000) - num(values, 'downPayment', 250000))
+    const years = Math.max(1, Math.min(7, Math.round(num(values, 'years', 4))))
+    const presets = [
+      { label: 'New Car Bank Loan (9.0% p.a.)', rate: 9.0 },
+      { label: 'Standard Auto Finance (10.25% p.a.)', rate: 10.25 },
+      { label: 'Used Car Loan EMI (13.0% p.a.)', rate: 13.0 },
+      { label: 'Electric / EV Green Auto Loan (8.75% p.a.)', rate: 8.75 },
+    ]
+    return {
+      title: `New Car vs Used Car & Vehicle Loan EMI Comparison (${years}-Year Tenure)`,
+      subtitle: `Side-by-side car loan EMI calculation on ${fmtMoney(loanPrincipal, c)} financed amount`,
+      columns: ['Vehicle Loan Type', 'Annual Rate', 'Monthly Car EMI', 'Total Interest Cost'],
+      rows: presets.map((p) => {
+        const emi = calculateEmi(loanPrincipal, p.rate, years)
+        const total = emi * years * 12
+        return [p.label, `${p.rate.toFixed(2)}%`, fmtMoney(emi, c), fmtMoney(Math.max(0, total - loanPrincipal), c)]
+      }),
+      caption: 'Used car loans carry 3%–4.5% higher annual interest than new cars—shorten tenure or raise down payment to limit interest waste.',
+    }
+  }
+
+  if (slug === 'home-loan-emi' || slug === 'loan-calculator' || f === 'loan' || slug === 'pmay-calculator') {
+    const principal = Math.max(100000, num(values, 'principal', 3500000))
+    const rate = Math.max(4, num(values, 'rate', 8.75))
+    const years = Math.max(2, Math.round(num(values, 'years', slug === 'personal-loan-calculator' ? 4 : 20)))
+    const baseEmi = calculateEmi(principal, rate, years)
+    const baseTotal = baseEmi * years * 12
+    const lowerRateEmi = calculateEmi(principal, Math.max(1, rate - 0.5), years)
+    const shorterYears = Math.max(1, years - 3)
+    const shorterEmi = calculateEmi(principal, rate, shorterYears)
+    const prepaidPrincipal = Math.round(principal * 0.9)
+    const prepaidEmi = calculateEmi(prepaidPrincipal, rate, years)
+    return {
+      title: `How Rate Cuts & Prepayments Reduce ${calculator.title} Cost`,
+      subtitle: `Practical savings strategies tested on your ${fmtMoney(principal, c)} loan`,
+      columns: ['Strategy', 'Monthly EMI', 'Total Interest', 'Interest Saved'],
+      rows: [
+        ['Current Baseline Plan', fmtMoney(baseEmi, c), fmtMoney(Math.max(0, baseTotal - principal), c), fmtMoney(0, c)],
+        ['0.50% Rate Spread Reduction', fmtMoney(lowerRateEmi, c), fmtMoney(Math.max(0, lowerRateEmi * years * 12 - principal), c), fmtMoney(Math.max(0, baseTotal - lowerRateEmi * years * 12), c)],
+        [`Cut Tenure by ${years - shorterYears} Years`, fmtMoney(shorterEmi, c), fmtMoney(Math.max(0, shorterEmi * shorterYears * 12 - principal), c), fmtMoney(Math.max(0, baseTotal - shorterEmi * shorterYears * 12), c)],
+        ['10% Upfront Extra Principal', fmtMoney(prepaidEmi, c), fmtMoney(Math.max(0, prepaidEmi * years * 12 - prepaidPrincipal), c), fmtMoney(Math.max(0, (baseTotal - principal) - (prepaidEmi * years * 12 - prepaidPrincipal)), c)],
+      ],
+      caption: 'Making periodic lump-sum prepayments during the first 7 loan years produces the steepest interest savings.',
+    }
+  }
+
+  if (slug === 'fixed-deposit' || slug === 'rd-calculator' || slug === 'ppf' || slug === 'ssy-calculator' || slug === 'scss-calculator' || slug === 'post-office-mis-calculator') {
+    const grossRate = Math.max(5, Math.min(12, num(values, 'rate', 7.4)))
+    const isExempt = slug === 'ppf' || slug === 'ssy-calculator'
+    const rows = [
+      ['0% Slab (Up to ₹12L New Regime w/ Rebate)', `${grossRate.toFixed(2)}%`, '₹0 annual tax', `${grossRate.toFixed(2)}%`, 'Highest post-tax keeper'],
+      ['15% Slab (Mid-Income Salaried)', `${grossRate.toFixed(2)}%`, isExempt ? 'EEE Tax-Free' : `${(grossRate * 0.156).toFixed(2)}% drag`, isExempt ? `${grossRate.toFixed(2)}%` : `${(grossRate * 0.844).toFixed(2)}%`, isExempt ? 'Exempt from TDS' : 'Compare against Debt MFs'],
+      ['20% Slab (High-Mid Bracket)', `${grossRate.toFixed(2)}%`, isExempt ? 'EEE Tax-Free' : `${(grossRate * 0.208).toFixed(2)}% drag`, isExempt ? `${grossRate.toFixed(2)}%` : `${(grossRate * 0.792).toFixed(2)}%`, isExempt ? 'Max ₹1.5L/yr cap' : 'Consider Arbitrage/Debt allocation'],
+      ['30% Slab (Top Tax Bracket)', `${grossRate.toFixed(2)}%`, isExempt ? 'EEE Tax-Free' : `${(grossRate * 0.312).toFixed(2)}% drag`, isExempt ? `${grossRate.toFixed(2)}%` : `${(grossRate * 0.688).toFixed(2)}%`, 'Watch 6% inflation real yield'],
+    ]
+    return {
+      title: `Post-Tax Real Return Impact on ${calculator.title} by Indian Income Slab`,
+      subtitle: 'How FY 2026-27 tax brackets change effective annual yield before inflation',
+      columns: ['Taxpayer Bracket', 'Headline Yield', 'Tax Impact (Incl. Cess)', 'Net Post-Tax Yield', 'Practical Takeaway'],
+      rows,
+      caption: 'Only PPF and Sukanya Samriddhi retain complete EEE tax exemption; bank FDs, RDs, POMIS, and SCSS tax accrued interest yearly.',
+    }
+  }
+
+  return {
+    title: `${calculator.title} Planning Benchmarks by Goal Horizon`,
+    subtitle: `How time horizon and return stability shape real outcomes in Indian ${category || 'personal finance'} planning`,
+    columns: ['Goal Window', 'Suggested Primary Asset Class', 'Liquidity Need', 'Key Risk Check'],
+    rows: [
+      ['0 – 2 Years (Near-Term)', 'Savings Account, Sweep-in FD, Liquid Fund', 'Instant to T+1 day', 'Zero equity volatility; verify ₹5L DICGC bank limit'],
+      ['2 – 5 Years (Medium-Term)', 'Bank FD/RD Ladder, Short-Duration Debt, Conservative Hybrid', 'Scheduled maturity', 'Compare post-tax yield vs inflation drag'],
+      ['5 – 10 Years (Wealth Building)', 'Flexi-Cap / Large-Cap Equity Mutual Funds, Balanced Advantage', 'Medium flexibility', 'Avoid panic redemptions during 10%–20% corrections'],
+      ['10+ Years (Long-Term Freedom)', 'Index & Diversified Equity SIPs + EPF / PPF / NPS Core', 'Long compounding run', 'Step up contributions yearly and review asset mix annually'],
+    ],
+    caption: 'Matching asset choice cleanly to your goal timeline reduces both market panic and silent inflation loss.',
+  }
+}
+
+export function getCalculatorExtendedGuide(calculator: CalculatorDefinition): CalculatorExtendedGuide {
+  const category = (calculator.category ?? 'Personal finance').toLowerCase()
+  const name = calculator.title
+
+  if (category.includes('loan') || calculator.slug === 'home-loan-emi' || calculator.slug === 'auto-loan-emi' || calculator.slug === 'loan-calculator') {
+    return {
+      checklistTitle: `5-Point Loan Readiness Checklist Before Acting on ${name} Numbers`,
+      checklistItems: [
+        { label: 'CIBIL Score Above 750', detail: 'Check free annual reports across CIBIL and Experian—scores above 750 qualify for lower bank spread tiers.' },
+        { label: 'Keep Total EMIs Under 35%–40%', detail: 'Maintain safe Fixed Obligations to Income Ratio (FOIR) including home, car, personal, and BNPL commitments.' },
+        { label: 'Demand RBI Key Fact Statement (KFS)', detail: 'Inspect total Annual Percentage Rate (APR), processing GST, stamp charges, and penal interest clauses upfront.' },
+        { label: 'Verify Zero Prepayment Penalty', detail: 'Confirm floating-rate foreclosure terms allow penalty-free extra payments whenever annual bonuses arrive.' },
+        { label: 'Protect Emergency Buffer First', detail: 'Never drain all liquid savings for a vehicle or property down payment—keep 6 months of EMIs and bills separate.' },
+      ],
+      comparisonTitle: `Practical Options Compared When Planning With ${name}`,
+      comparisonItems: [
+        { option: 'Shorter Tenure vs Larger Loan', summary: 'Cutting tenure by 3–5 years slashes cumulative bank interest far more effectively than chasing a 0.15% dealer discount.', bestFor: 'Borrowers with stable salary cushion' },
+        { option: 'Direct Bank Quote vs Dealer / App Loan', summary: 'PSU and major private banks quote transparent reducing rates, whereas dealer or instant app financing often hides flat-rate markups.', bestFor: 'Everyone avoiding hidden APR charges' },
+        { option: 'Annual 1-EMI Prepayment vs Refinancing', summary: 'Paying 1 extra EMI yearly cuts years off your schedule without paying fresh balance-transfer legal or processing fees.', bestFor: 'Existing borrowers under 8.5%–9.5% loans' },
+        { option: 'Higher Down Payment vs Zero-Down EMI', summary: 'Putting 20%+ upfront prevents negative equity on depreciating cars and cuts home-loan interest steeply.', bestFor: 'Savers with accumulated liquid corpus' },
+      ],
+    }
+  }
+
+  if (category.includes('tax') || category.includes('salary')) {
+    return {
+      checklistTitle: `5-Point Tax & Compliance Checklist for ${name}`,
+      checklistItems: [
+        { label: 'Compare New vs Old Tax Regime', detail: 'Budget FY 2026-27 keeps ₹12 lakh rebate protection in the New Regime; compute total tax under both regimes before locking tax-savers.' },
+        { label: 'Reconcile Form 26AS & AIS Before ITR', detail: 'Verify every rupee of salary TDS, bank FD TDS, GST invoice, or capital-gain statement matches AIS records.' },
+        { label: 'Check Eligible Advance Tax Dates', detail: 'When non-TDS tax liability crosses ₹10,000 in a year (e.g., capital gains or high FD interest), clear quarterly advance tax.' },
+        { label: 'Keep PAN–Aadhaar Linked & Active', detail: 'Inoperative PAN automatically doubles standard TDS from 10% to 20% and blocks tax refunds.' },
+        { label: 'Store Invoices & Contract Notes 8 Years', detail: 'Preserve purchase bills, rent receipts, and broker demat buy statements to verify cost basis cleanly.' },
+      ],
+      comparisonTitle: `Tax & Planning Alternatives Around ${name}`,
+      comparisonItems: [
+        { option: 'New Tax Regime (Default)', summary: 'Zero tax up to ₹12 lakh via Section 87A rebate (plus ₹75,000 salary standard deduction) with clean slabs and minimal paperwork.', bestFor: 'Taxpayers without big HRA + home-loan deductions' },
+        { option: 'Old Tax Regime', summary: 'Allows HRA under 10(13A), ₹1.5L Section 80C, 80D health insurance, and ₹2L self-occupied home-loan interest deductions.', bestFor: 'High-deduction salaried homeowners or renters' },
+        { option: 'Form 121 Nil-TDS Declaration', summary: 'Consolidates legacy 15G/15H forms to prevent unnecessary bank TDS if total annual tax liability is genuinely nil.', bestFor: 'Retirees and low-income depositors' },
+        { option: 'Direct Filing vs CA Review', summary: 'Straight salary ITR-1 is quick online; multi-asset capital gains, F&O, or business GST warrant qualified CA review.', bestFor: 'Complex multi-source income years' },
+      ],
+    }
+  }
+
+  return {
+    checklistTitle: `5-Point Smart Investor Checklist Before Using ${name}`,
+    checklistItems: [
+      { label: 'Emergency Cushion Funded First', detail: 'Verify 6 months of essential household expenses sit safely accessible before locking capital into market-linked plans.' },
+      { label: 'Verify Term Life & Health Cover', detail: 'Protect dependants with pure term insurance (10×–15× annual income) and family health insurance separate from employer cover.' },
+      { label: 'Match Horizon to Asset Risk', detail: 'Avoid volatile equity for goals inside 3 years; commit 7+ year wealth goals consistently to low-cost index or flexi-cap funds.' },
+      { label: 'Check Direct Plan & Fee Ratios', detail: 'Inspect expense ratios, exit loads, lock-in windows (PPF 15y, SSY 21y, NPS 60 age), and DICGC ₹5 lakh bank insurance ceilings.' },
+      { label: 'Keep Nominees & KYC Updated', detail: 'Verify PAN, bank mandate, and registered family nominees across every bank account, demat folio, EPF UAN, and NPS PRAN.' },
+    ],
+    comparisonTitle: `How Indian Investors Compare Options Alongside ${name}`,
+    comparisonItems: [
+      { option: 'Direct Equity / Index Mutual Funds', summary: 'Targets 10%–12%+ long-term growth with 12.5% LTCG tax above ₹1.25 lakh/year; ideal for 7–30 year goals.', bestFor: 'Inflation-beating retirement and child goals' },
+      { option: 'PPF / EPF / SSY (EEE Debt)', summary: 'Government-backed 7.1%–8.25% tax-free compounding with sovereign safety and long lock-in discipline.', bestFor: 'Tax-free debt foundation inside balanced portfolios' },
+      { option: 'Bank Fixed Deposits / RDs', summary: 'Predictable quarterly-compounded returns insured up to ₹5L per bank by DICGC, though interest taxes yearly at slab rate.', bestFor: 'Emergency reserves and 1–3 year targets' },
+      { option: 'Step-Up Automated Investing', summary: 'Increasing monthly contributions 8%–10% every appraisal year unlocks huge extra compounding without squeezing Year 1 salary.', bestFor: 'Salaried earners growing income annually' },
     ],
   }
 }

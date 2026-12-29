@@ -325,11 +325,12 @@ export function getCalculatorRelatedGuides(slug: string): CalculatorRelatedGuide
 
 const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   sip: [
-    { question: 'How does the SIP Calculator compute mutual fund returns?', answer: 'It uses the annuity-due future value formula FV = P × [((1 + i)^n − 1) / i] × (1 + i), assuming monthly deposits compound each month at expected rate i = annual rate ÷ 12.' },
-    { question: 'What expected return rate should Indian SIP investors use?', answer: 'Diversified equity funds have historically delivered around 10% to 13% annualized over 10+ year cycles, whereas hybrid or debt funds sit closer to 6% to 9%. Use a conservative 10%–12% assumption for goal planning.' },
-    { question: 'Can I pause or stop my SIP without a bank penalty?', answer: 'Yes. Open-ended mutual fund SIPs in India let you pause, modify, or stop future installments anytime through your AMC or broker portal without lock-in penalties (ELSS funds only lock in each unit for 3 years).' },
-    { question: 'Are SIP calculator gains tax-free at withdrawal?', answer: 'No. Equity mutual fund gains held over 12 months face Long-Term Capital Gains (LTCG) tax above the annual exemption limit, while short-term or debt redemptions follow prevailing Income Tax Act rules.' },
-    { question: 'Should I choose Direct or Regular mutual fund plans for my SIP?', answer: 'Direct plans exclude distributor commissions and carry lower expense ratios, allowing slightly more of your return to stay compounded over 10 to 20 years.' },
+    { question: 'How does the SIP Calculator compute mutual fund returns?', answer: 'Our monthly SIP calculator uses the annuity future value formula FV = P × [((1 + i)^n − 1) / i], where P is your monthly SIP installment, i is monthly expected return (annual rate ÷ 12), and n is total months invested.' },
+    { question: 'How much will ₹500, ₹3,000, ₹5,000, or ₹15,000 per month SIP become over 10 to 30 years?', answer: 'At an illustrative 12% annualized return: a ₹500 monthly SIP reaches ~₹1.12 lakh in 10 years, ~₹4.60 lakh in 20 years, and ~₹15.40 lakh in 30 years; ₹3,000/month for 25 years reaches ~₹51.07 lakh; ₹5,000/month grows to ~₹85.11 lakh in 25 years and ~₹1.54 crore in 30 years; and ₹15,000/month for 30 years builds roughly ₹4.62 crore pre-tax.' },
+    { question: 'What return assumption works best in a Large Cap SIP Calculator in India?', answer: 'Diversified large-cap and Nifty 50 index mutual funds in India have historically compounded near 10% to 12% over 10+ year horizons. Running scenarios between 10% and 12% inside this SIP calculator India tool gives a realistic planning cushion.' },
+    { question: 'Can I pause or stop my monthly SIP without a bank penalty?', answer: 'Yes. Open-ended mutual fund SIPs in India let you pause, step up, or stop future monthly installments anytime through your AMC, MFCentral, or broker portal without exit lock-in penalties (only ELSS tax-saver units lock for 3 years).' },
+    { question: 'Are SIP calculator gains tax-free at withdrawal in FY 2026-27?', answer: 'No. Equity mutual fund units held over 12 months attract 12.5% Long-Term Capital Gains (LTCG) tax above the ₹1.25 lakh annual exemption limit, while redemptions inside 12 months attract 20% Short-Term Capital Gains (STCG) tax.' },
+    { question: 'Should I choose Direct or Regular mutual fund plans for my monthly SIP?', answer: 'Direct mutual fund plans exclude ongoing distributor commissions and carry lower annual expense ratios, allowing roughly 0.5% to 1.0% extra annual compounding to stay in your portfolio over 15 to 30 years.' },
   ],
   'step-up-sip': [
     { question: 'Why does a Step-Up SIP beat a flat monthly SIP?', answer: 'Because your income usually rises each year, increasing your SIP by 8%–10% annually captures salary increments automatically and can more than double your 20-year maturity value.' },
@@ -338,21 +339,24 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What is a safe annual step-up percentage to enter?', answer: 'Most salaried earners pick 5% to 10% so contributions grow steadily alongside annual appraisals without squeezing household cash flow.' },
   ],
   'delay-cost': [
-    { question: 'Why does delaying a SIP by 5 years hurt final wealth so much?', answer: 'Delaying removes your longest-compounding years at the end of the timeline, so lost growth far exceeds the skipped monthly installments.' },
-    { question: 'Does investing more later completely erase a 5-year delay?', answer: 'Not easily. Catching up usually requires doubling or tripling monthly contributions, which strains household cash flow compared to starting small right away.' },
-    { question: 'What rate and horizon work best inside this delay calculator?', answer: 'Test 15 to 25 years at 10%–12% equity returns to see how early consistency outweighs aggressive return chasing.' },
-    { question: 'Is starting with ₹500 or ₹1,000 today better than waiting for a big salary?', answer: 'Yes. Starting small immediately builds the investing habit and puts early compounding on your side.' },
+    { question: 'How does this SIP Delay Calculator quantify waiting 1 to 5 years?', answer: 'This SIP delay calculator compares two identical end dates: starting your monthly SIP today versus delaying start by 1 to 10 years, showing the exact compound growth lost during the uninvested gap.' },
+    { question: 'Why does delaying a SIP by 5 years hurt final wealth so much?', answer: 'Delaying removes your longest-compounding early installments whose returns compound for 15 to 25 years, so lost wealth often exceeds the skipped monthly deposits several times over.' },
+    { question: 'Does investing more later completely erase a 5-year SIP delay?', answer: 'Not easily. Catching up typically requires doubling monthly contributions or extending retirement by 3 to 5 years, which strains household cash flow compared to starting small right away.' },
+    { question: 'What return rate and horizon work best inside this SIP delay calculator?', answer: 'Test 15 to 25 years at conservative 10%–12% equity returns to see why consistent early SIPs outperform delaying in search of the perfect market bottom.' },
+    { question: 'Is starting with ₹500 or ₹1,000 today better than waiting for a higher salary?', answer: 'Yes. Starting a ₹500 or ₹1,000 monthly SIP immediately starts the compounding clock and builds automatic investing discipline before expenses expand.' },
   ],
   'target-amount': [
-    { question: 'How does the Target Amount SIP Calculator work backwards?', answer: 'It divides your goal corpus by the future value of a ₹1 monthly SIP across your tenure and return rate to solve for the monthly SIP needed today.' },
-    { question: 'Should my target corpus include future inflation?', answer: 'Yes. Always convert today’s goal cost (like ₹25 lakh) into future rupees using an inflation calculator before solving for the monthly SIP.' },
-    { question: 'What if the required monthly SIP exceeds my current budget?', answer: 'Extend your timeline by 2–3 years, start with a lower SIP plus a 10% annual step-up, or trim non-essential targets before taking excessive risk.' },
-    { question: 'Does a target SIP guarantee reaching the goal on the exact date?', answer: 'No. Market returns vary year by year, so review progress annually and shift funds gradually into safer debt 2–3 years before the deadline.' },
+    { question: 'How much monthly SIP is needed for ₹50 lakh in 20 years in India?', answer: 'At an expected 12% annual return, reaching ₹50 lakh in 20 years requires roughly ₹5,436 per month (₹13.05 lakh total invested). At 10%, you need around ₹6,951/month—always compare both scenarios in this target SIP calculator.' },
+    { question: 'How much SIP is needed for ₹5 crore in 30 years?', answer: 'At 12% p.a. over 30 years, reaching ₹5 crore needs roughly ₹16,232 per month—or starting smaller at ₹8,000–₹10,000/month with an annual 10% Step-Up SIP as your salary grows.' },
+    { question: 'How does the Target Amount SIP Calculator work backwards?', answer: 'It divides your future goal amount by the future value of a ₹1 monthly SIP across your tenure and return rate to solve for the exact monthly debit needed starting today.' },
+    { question: 'Should my target corpus include future Indian inflation?', answer: 'Yes. Always convert today’s goal cost (such as ₹50 lakh or ₹1 crore) into future inflated rupees using 6%–8% inflation before calculating the required monthly SIP.' },
+    { question: 'Does a target SIP guarantee hitting ₹50 lakh or ₹5 crore on the exact date?', answer: 'No. Equity returns fluctuate year to year, so review your folio yearly and shift accumulated profits gradually into safer liquid or short-term debt funds 2–3 years before the deadline.' },
   ],
   'child-education': [
-    { question: 'Why should education inflation be higher than 6% in India?', answer: 'Private college tuition, coaching, and hostel costs in India often climb 8% to 12% annually, outpacing standard CPI food and household inflation.' },
-    { question: 'Should I use a ULIP or child insurance plan instead of a SIP?', answer: 'Usually no. Pure term life cover for the earning parent plus separate diversified mutual fund SIPs typically avoids mortality drag and 5-year lock-in rigidity.' },
-    { question: 'When should I move the education corpus from equity to debt?', answer: 'Begin shifting money from equity mutual funds into liquid funds or short-term FDs roughly 2 to 3 years before fees fall due to protect against sudden market drops.' },
+    { question: 'How does a Child Education Fund Calculator online estimate future fees?', answer: 'This child education plan calculator India tool compounds today’s college fee at annual education inflation (often 8%–10% in India) and solves for the monthly SIP required before admission year.' },
+    { question: 'Why should education inflation be higher than 6% in India?', answer: 'Private engineering, medical, MBA, and overseas tuition plus hostel fees historically rise 8% to 12% annually, outpacing standard CPI household inflation.' },
+    { question: 'Should parents buy a child ULIP plan or invest via mutual fund SIP?', answer: 'Pure term life insurance for the earning parent plus separate mutual fund SIPs usually outperforms bundled child ULIP or traditional endowment plans by avoiding heavy policy charges and 5-year lock-ins.' },
+    { question: 'When should I move my child education fund from equity to safe debt?', answer: 'Begin transferring corpus out of equity funds into liquid funds, arbitrage funds, or fixed deposits roughly 2 to 3 years before college admission so sudden market volatility never forces an expensive education loan.' },
     { question: 'How often should parents recalculate education funding needs?', answer: 'Re-run the numbers every 1–2 years as your child’s stream, domestic vs international plans, and fee estimates clarify.' },
   ],
   retirement: [
@@ -422,10 +426,12 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What is Voluntary Provident Fund (VPF)?', answer: 'VPF lets salaried EPF members contribute voluntarily above the mandatory 12% at the same EPFO-declared annual interest rate.' },
   ],
   'home-loan-emi': [
-    { question: 'How can making one extra EMI yearly save lakhs on a home loan?', answer: 'Prepayments knock straight off outstanding principal, slashing interest charged over every remaining year and cutting several years off a 20-year tenure.' },
-    { question: 'Should I choose a 20-year or 30-year tenure if both are approved?', answer: 'Pick a tenure where EMI stays below 35%–40% of net pay, then aggressively pre-pay principal voluntarily instead of paying 2× principal in interest.' },
-    { question: 'Are there prepayment penalties on floating-rate Indian home loans?', answer: 'RBI guidelines prohibit banks from charging prepayment or foreclosure fees on floating-rate individual home loans.' },
-    { question: 'Does this EMI calculator include stamp duty or home insurance?', answer: 'No. Budget an extra 6%–8% of property price separately for stamp duty, registration, and legal/processing fees.' },
+    { question: 'Can I reduce my home loan EMI or reduce home loan tenure later?', answer: 'Yes. When RBI repo rates drop or you make partial lump-sum prepayments against principal, banks let you either lower your monthly EMI or keep EMI constant to cut years off your remaining home loan tenure—saving lakhs in interest.' },
+    { question: 'How much does 1 extra EMI per year reduce home loan interest?', answer: 'Paying just one extra EMI every 12 months knocks straight off principal and trims roughly 3 to 4 years off a standard 20-year 8.75% loan, cutting total interest outflow dramatically.' },
+    { question: 'How do I reduce my home loan interest rate with an existing bank?', answer: 'If new borrowers at your bank receive lower spreads above repo rate, submit a rate-conversion request (paying a modest conversion fee) or evaluate a balance transfer if the rate gap exceeds 0.50%.' },
+    { question: 'Are there prepayment penalties on floating-rate Indian home loans?', answer: 'No. RBI guidelines strictly prohibit banks and housing finance companies from charging foreclosure or part-prepayment fees on floating-rate individual retail home loans.' },
+    { question: 'Should I pick a 20-year or 30-year tenure when eligibility allows both?', answer: 'Keep contractual EMI comfortably inside 35% of net pay, then prepay aggressively during the first 7 years so you never pay nearly double the loan principal in interest.' },
+    { question: 'Does this Home Loan EMI Calculator include stamp duty or home insurance?', answer: 'No. Budget 5%–8% of property value separately from own savings for state stamp duty, registration, legal charges, and basic interiors.' },
   ],
   'house-affordability': [
     { question: 'How do banks decide maximum affordable home loan eligibility?', answer: 'Lenders usually cap total EMIs (Fixed Obligations to Income Ratio / FOIR) around 40%–50% of net monthly income, factoring existing loans and credit score.' },
@@ -452,10 +458,12 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Is renting always wasted money?', answer: 'No. Renting buys flexibility, preserves capital liquidity, and often costs far less per month than high-EMI home ownership in low-rental-yield metros.' },
   ],
   'auto-loan-emi': [
-    { question: 'Why should car loan tenures stay between 3 and 5 years?', answer: 'Cars depreciate quickly while 7-year car loans pile on heavy interest, leaving you owing more than the car’s resale value.' },
-    { question: 'What is a practical car down payment rule in India?', answer: 'Aim for at least 20% down payment, keep tenure at 4 years or under, and keep total vehicle EMI under 10% of monthly income.' },
-    { question: 'Does auto loan interest carry any income tax deduction for salaried individuals?', answer: 'No—personal vehicle loans for salaried buyers carry zero tax deduction, whereas business owners may claim depreciation/interest subject to tax rules.' },
-    { question: 'Should I check dealer financing versus public/private bank rates?', answer: 'Yes. Always compare APR including processing fees, hypothecation charges, and foreclosure clauses across two or three banks.' },
+    { question: 'How does this Car Loan EMI Calculator compute new and used vehicle EMIs?', answer: 'Whether used as a new car loan calculator, used car loan EMI calculator, or general vehicle loan EMI calculator, it subtracts your down payment from on-road vehicle price and calculates monthly reducing-balance EMI plus total bank interest.' },
+    { question: 'What is the typical car loan interest rate in India for new vs used cars?', answer: 'Public and private banks in India usually offer new car loans around 8.75% to 10.50% depending on CIBIL score, while used car loan interest rates sit higher around 11.5% to 15.5% p.a. Always check the bank Key Fact Statement.' },
+    { question: 'Why should car and vehicle loan tenures stay between 3 and 5 years?', answer: 'Vehicles depreciate fast while 7-year auto loans pile on heavy interest, frequently leaving owners owing more loan principal than the car’s resale value in years 3–5.' },
+    { question: 'What is the safest 20/4/10 car buying formula for Indian salaried earners?', answer: 'Pay at least 20% down payment upfront, cap vehicle loan tenure at 4 years or less, and keep monthly car loan EMI within 10% of net monthly income so savings stay intact.' },
+    { question: 'Does car loan interest offer tax deductions for Indian salaried individuals?', answer: 'No—personal car and two-wheeler loans carry zero income-tax deduction for salaried taxpayers, though self-employed business owners using a vehicle strictly for business may claim depreciation and interest under Income Tax rules.' },
+    { question: 'Should I choose dealer showroom financing or compare bank auto loan rates directly?', answer: 'Always compare total APR across 2–3 banks and check foreclosure penalties before accepting dealer quotes—showrooms sometimes advertise misleading flat rates instead of true reducing-balance interest.' },
   ],
   'net-worth': [
     { question: 'What is net worth and how often should I calculate it?', answer: 'Net worth equals total assets (cash, mutual funds, PF, property, gold) minus total liabilities (home/auto/personal loans and credit cards). Tracking it every 6–12 months measures true financial progress.' },
@@ -609,21 +617,74 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   ],
 }
 
+function getCategorySupplementalFaqs(calculator: CalculatorDefinition): CalculatorFaq[] {
+  const name = calculator.title
+  const category = (calculator.category ?? 'Personal finance').toLowerCase()
+  const extras: CalculatorFaq[] = [
+    {
+      question: `How accurate are the estimates from this ${name} for real Indian planning?`,
+      answer: `This ${name} uses standard mathematical compounding, discounting, or reducing-balance EMI equations updated for ${calculator.region === 'United States' ? 'U.S.' : 'Indian'} financial planning. Real bank statements, NAV fluctuations, tax slab changes, and provider charges vary slightly, so confirm official terms before locking money.`,
+    },
+    {
+      question: `Does the ${name} automatically subtract income tax, TDS, or inflation?`,
+      answer: `Unless an explicit tax rate or inflation slider appears above, the ${name} displays gross pre-tax and nominal figures. Always compare gross returns against your marginal Indian income-tax slab (or capital gains rules under FY 2026-27 norms) and ~6% household inflation before spending.`,
+    },
+    {
+      question: `What CIBIL score, KYC, or documents matter before acting on ${name} numbers?`,
+      answer: category.includes('loan')
+        ? `For most Indian bank loans, maintaining a 750+ CIBIL score, low credit utilization under 30%, clean 6-month salary/bank statements, PAN, Aadhaar KYC, and Form 16 helps unlock lower interest spreads and zero hidden flat-rate markups.`
+        : `Keep PAN, Aadhaar e-KYC, updated bank account IFSC, and family nominee details verified on every account or mutual fund folio—updated nomination prevents avoidable legal delays for dependants later.`,
+    },
+    {
+      question: `How often should households recalculate using the ${name}?`,
+      answer: `Review your ${name} inputs every 6 to 12 months, and immediately after salary appraisals, RBI repo rate resets, new loan commitments, marriage, child education milestones, or changes in Indian tax rules.`,
+    },
+    {
+      question: `What backup reserve should exist before committing to long-term ${name} targets?`,
+      answer: `Maintain at least 6 months of essential household rent, groceries, utilities, and existing EMIs in liquid savings or DICGC-insured bank FDs—plus separate term life and family health insurance—so temporary cash crunches never force panic withdrawals or costly loans.`,
+    },
+    {
+      question: `How does FY 2026-27 New vs Old Tax Regime affect decisions from ${name}?`,
+      answer: `Under Budget FY 2026-27, the New Tax Regime gives a Section 87A rebate keeping resident total income up to ₹12 lakh essentially tax-free (plus ₹75,000 salary standard deduction), while Old Regime retains Section 80C, HRA 10(13A), and 80D deductions. Compare net post-tax returns under whichever regime lowers your total outflow.`,
+    },
+    {
+      question: `Should auto-debits and e-mandates align with salary credit dates when using ${name}?`,
+      answer: `Yes. Scheduling monthly SIPs, RDs, or loan EMIs 2 to 5 business days after your normal salary credit date protects you against weekend bank holidays, ECS bounce penalties, and negative CIBIL reporting if payroll arrives a day late.`,
+    },
+    {
+      question: `Can I use ${name} scenarios jointly with a spouse or non-earning parent?`,
+      answer: `Yes, though keep Indian Income Tax Act clubbing rules (Section 99) in mind: income from assets transferred to a spouse is usually clubbed with your income, whereas genuine irrevocable gifts to adult children or non-earning parents are taxed in their own hands.`,
+    },
+  ]
+  return extras
+}
+
 export function getCalculatorFaqs(calculator: CalculatorDefinition): CalculatorFaq[] {
-  return (
-    SLUG_FAQS[calculator.slug] ?? [
-      {
-        question: `How does this ${calculator.title} compute results?`,
-        answer: `The ${calculator.title} runs standard ${calculator.region === 'United States' ? 'financial' : 'Indian rupee'} formulas directly against your live slider and numeric inputs to estimate outcomes immediately.`,
-      },
-      {
-        question: 'Are taxes, inflation, and provider fees included automatically?',
-        answer: 'Unless explicitly entered in a dedicated tax or fee input field, results show pre-tax estimates so you can stress-test scenarios cleanly before checking bank or statutory deductions.',
-      },
-      {
-        question: 'How should I compare multiple scenarios safely?',
-        answer: 'Change one input at a time—such as testing a 2% lower return or a shorter loan tenure—and use the comparison table below to verify cash flow comfort.',
-      },
-    ]
-  )
+  const base = SLUG_FAQS[calculator.slug] ?? [
+    {
+      question: `How does this ${calculator.title} compute results?`,
+      answer: `The ${calculator.title} runs standard ${calculator.region === 'United States' ? 'financial' : 'Indian rupee'} formulas directly against your live slider and numeric inputs to estimate outcomes immediately.`,
+    },
+    {
+      question: `Are taxes, inflation, and provider fees included automatically in ${calculator.title}?`,
+      answer: 'Unless explicitly entered in a dedicated tax or fee input field, results show pre-tax estimates so you can stress-test scenarios cleanly before checking bank or statutory deductions.',
+    },
+    {
+      question: `How should I compare multiple scenarios safely in the ${calculator.title}?`,
+      answer: 'Change one input at a time—such as testing a 2% lower return or a shorter loan tenure—and use the comparison tables below to verify cash flow comfort.',
+    },
+    {
+      question: `Does this ${calculator.title} work cleanly on mobile and desktop without login?`,
+      answer: 'Yes. Every calculation runs directly in your browser without collecting personal data, phone numbers, or sign-up credentials.',
+    },
+  ]
+
+  const merged = [...base]
+  for (const extra of getCategorySupplementalFaqs(calculator)) {
+    if (merged.length >= 12) break
+    if (!merged.some((item) => item.question === extra.question)) {
+      merged.push(extra)
+    }
+  }
+  return merged
 }
