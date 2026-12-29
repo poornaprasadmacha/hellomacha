@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 }
 
 export default function CalculatorsPage() {
-  const coreCalculators = calculators.filter((c) => c.formula === undefined)
-  const additionalCalculators = calculators.filter((c) => c.formula !== undefined)
+  const coreCalculators = calculators.filter((c) => c.formula === undefined || c.slug === 'loan-calculator')
+  const additionalCalculators = calculators.filter((c) => c.formula !== undefined && c.slug !== 'loan-calculator')
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">

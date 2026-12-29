@@ -85,6 +85,7 @@ const relatedArticleGroups = [
   ],
   [
     'personal-finance-tips',
+    '10-money-rules-for-financial-freedom',
     'financial-freedom-low-salary',
     'save-money-on-a-tight-budget-start-with-100',
     'warren-buffett-investment-tips-10-real-stories',

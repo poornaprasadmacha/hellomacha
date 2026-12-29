@@ -487,6 +487,7 @@ const CURATED_ADDITIONAL_SLUGS = new Set([
   'capital-gains-calculator',
   'personal-loan-calculator',
   'business-loan-calculator',
+  'loan-calculator',
   'fire-calculator',
   'flat-vs-reducing-rate-calculator',
   'amortization-calculator',

@@ -401,10 +401,10 @@ export const additionalCalculators: CalculatorDefinition[] = [
   defineCalculator({
     slug: 'loan-calculator',
     title: 'Loan Calculator',
-    description: 'Estimate monthly loan payments, total interest, and repayment from principal, rate, and term.',
+    description: 'Estimate monthly loan EMI, total interest payable, and full repayment across Indian personal, auto, education, or home loans.',
     formula: 'loan',
     category: 'Loans',
-    fields: [amount('principal', 'Loan amount', 100000, 10000000), rate('rate', 'Annual interest rate', 9), years('years', 'Loan term', 5, 40)],
+    fields: [amount('principal', 'Loan amount', 500000, 100000000), rate('rate', 'Annual interest rate', 9.5, 40), years('years', 'Loan tenure', 5, 40)],
   }),
   defineCalculator({
     slug: 'payment-calculator',

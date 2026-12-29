@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { FiArrowRight, FiCheck, FiInfo, FiRotateCcw } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiExternalLink, FiInfo, FiRotateCcw } from 'react-icons/fi'
+
+type EmergencyFaq = { question: string; answer: string }
 
 const STORAGE_KEY = 'hellomacha-emergency-fund'
 
@@ -146,7 +148,7 @@ function parseStoredEmergencyFund(raw: string): Partial<EmergencyFundValues> {
   return validated
 }
 
-export default function EmergencyFundClient() {
+export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) {
   const [values, setValues] = useState<EmergencyFundValues>(defaults)
   const [isLoaded, setIsLoaded] = useState(false)
   const [inputRevision, setInputRevision] = useState(0)
@@ -218,16 +220,14 @@ export default function EmergencyFundClient() {
         <span>Emergency Fund Calculator</span>
       </nav>
 
-      <section className="mb-6 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
-        <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
-          Build a practical cash buffer from your essential monthly expenses, income stability, dependants, health costs, and current savings.
+      <section className="mb-6 border-b border-[var(--line)] pb-6 sm:pb-8">
+        <p className="text-xs font-semibold text-[var(--brand-red)]">
+          Savings &amp; Safety · India Personal Finance Tool
         </p>
-        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> Runs in your browser</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> Saves only on this device</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2"><FiCheck className="text-[var(--brand-red)]" /> India-focused estimates</span>
-        </div>
+        <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
+          Use this Emergency Fund Calculator to size a 3 to 12-month Indian household cash buffer based on rent, EMIs, groceries, dependants, health risks, and existing liquid savings.
+        </p>
       </section>
 
       <aside aria-hidden="true" className="sticky top-12 md:top-16 z-20 mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-red)]/25 bg-[var(--surface)] px-4 py-3 shadow-sm xl:hidden">
@@ -354,27 +354,160 @@ export default function EmergencyFundClient() {
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
-        <h2 className="text-xl font-bold text-[var(--ink)]">How this calculator works</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">It adds the essential costs you enter, applies your preferred coverage period, and raises that period when your employment type, dependants, or health risk suggests a larger buffer. The result is capped at 12 months and should be treated as a planning range, not a universal rule.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Base floor</p><p className="mt-2 text-sm text-[var(--ink)]">{employmentLabels[values.employment]} starts at {result.employmentFloor} months.</p></div>
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Formula</p><p className="mt-2 text-sm text-[var(--ink)]">Essential monthly costs × recommended months.</p></div>
-          <div className="border-l-2 border-[var(--brand-red)] pl-4"><p className="text-xs font-semibold text-[var(--muted)]">Review trigger</p><p className="mt-2 text-sm text-[var(--ink)]">Recalculate after a job, family, debt, or health-cost change.</p></div>
-        </div>
-      </section>
+      <article className="mt-10 divide-y divide-[var(--line)] border-t border-[var(--line)]">
+        <section className="py-8">
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Emergency Fund Target Comparison by Household Risk Profile</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+            Live scenarios calculated from your essential monthly spend of {formatCurrency(result.essentialExpenses)} and existing savings of {formatCurrency(result.currentSavings)}.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--line)] bg-[var(--page)] text-xs font-semibold text-[var(--ink)]">
+                  <th className="px-4 py-3">Buffer Tier</th>
+                  <th className="px-4 py-3 text-right">Months Covered</th>
+                  <th className="px-4 py-3 text-right">Target Corpus</th>
+                  <th className="px-4 py-3 text-right">Remaining Gap</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--muted)]">
+                {[
+                  { label: 'Starter Cushion (Dual Income / Stable Job)', months: 3 },
+                  { label: 'Standard Salaried Buffer', months: 6 },
+                  { label: 'Variable / Freelance / Dependant Care', months: 9 },
+                  { label: 'Full Business / High Medical Buffer', months: 12 },
+                ].map((tier) => {
+                  const corpus = result.essentialExpenses * tier.months
+                  const remaining = Math.max(0, corpus - result.currentSavings)
+                  return (
+                    <tr key={tier.months} className="hover:bg-[var(--page)]/60">
+                      <td className="px-4 py-3 font-semibold text-[var(--ink)]">{tier.label}</td>
+                      <td className="px-4 py-3 text-right tabular-nums">{tier.months} months</td>
+                      <td className="px-4 py-3 text-right font-semibold tabular-nums text-[var(--ink)]">{formatCurrency(corpus)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums">{remaining === 0 ? 'Funded' : formatCurrency(remaining)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2.5 text-xs text-[var(--muted)]">Notice how removing discretionary spending focuses your target strictly on survival expenses.</p>
+        </section>
 
-      <section className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Emergency fund FAQs</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-2 text-sm leading-relaxed text-[var(--muted)]">
-          <div><h3 className="font-semibold text-[var(--ink)]">Should I include investments?</h3><p className="mt-1">Use money you can access without relying on a market sale. Shares and equity funds can fall when you need them most.</p></div>
-          <div><h3 className="font-semibold text-[var(--ink)]">Should I build this before a SIP?</h3><p className="mt-1">A basic cash buffer can reduce the chance that an emergency forces you to borrow or sell long-term investments. Your priorities depend on your debt, insurance, and household situation.</p></div>
-          <div><h3 className="font-semibold text-[var(--ink)]">Are health insurance and emergency savings the same?</h3><p className="mt-1">No. Insurance may cover eligible medical costs, while the cash reserve helps with deductibles, exclusions, delays, and non-medical disruptions.</p></div>
-          <div><h3 className="font-semibold text-[var(--ink)]">When should I recalculate?</h3><p className="mt-1">Review it at least yearly and after changes to income, rent or EMI, dependants, insurance, debt, or health costs.</p></div>
-        </div>
-      </section>
+        <section className="py-8">
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">How the Emergency Fund Calculator formula works</h2>
+          <div className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5">
+            <p className="font-mono text-sm font-semibold text-[var(--ink)] sm:text-base">
+              Target Corpus = Essential Monthly Spend × max(Selected Months, Risk Floor, Dependant &amp; Health Floor)
+            </p>
+            <dl className="mt-4 grid gap-3 border-t border-[var(--line)] pt-4 sm:grid-cols-2">
+              <div className="text-sm">
+                <dt className="font-mono font-bold text-[var(--brand-red)]">Essential Monthly Spend</dt>
+                <dd className="mt-0.5 text-[var(--muted)]">Rent or home EMI, groceries, utilities, insurance premiums, minimum debt dues, and school/medical basics.</dd>
+              </div>
+              <div className="text-sm">
+                <dt className="font-mono font-bold text-[var(--brand-red)]">Risk Floor</dt>
+                <dd className="mt-0.5 text-[var(--muted)]">6 months minimum for steady jobs; 9–12 months when income varies or dependants rely on one earner.</dd>
+              </div>
+            </dl>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+            A dedicated cash buffer stops temporary emergencies from turning into high-interest personal loans or credit-card debt at 36%+ APR.
+          </p>
+        </section>
 
-      <p className="mt-5 text-sm text-[var(--muted)]">Explore more tools <FiArrowRight className="inline text-[var(--brand-red)]" size={14} /> from the <Link href="/financial-calculators" className="font-semibold text-[var(--brand-red)] hover:underline">Financial Calculators section</Link>.</p>
+        <section className="py-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Where to park emergency money safely in India</h2>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--muted)]">
+              <div>
+                <h3 className="font-bold text-[var(--ink)]">Layer 1 (1–2 Months): High-liquidity savings account</h3>
+                <p className="mt-1">Instant ATM and UPI availability for hospital admission deposits, repairs, or urgent family travel without waiting for redemption cut-offs.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-[var(--ink)]">Layer 2 (3–6 Months): Sweep-in FD or short-term bank FD</h3>
+                <p className="mt-1">Earns FD yields while remaining withdrawable within minutes online; spread balances if exceeding the ₹5 lakh per-bank DICGC cover.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-[var(--ink)]">Layer 3 (Remainder): Overnight or Liquid Mutual Funds</h3>
+                <p className="mt-1">Low duration risk and deferred taxation until redemption, though settlement normally takes T+1 business day unless instant redemption caps apply.</p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6">
+            <h3 className="font-heading text-lg font-bold text-[var(--ink)]">Worked Emergency Fund Calculator example</h3>
+            <p className="mt-2 text-sm font-medium text-[var(--ink)]">
+              A Bengaluru household spending ₹45,000/month on rent, groceries, insurance, and EMIs with 1 dependant.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              A 6.5-month safety target works out to ₹2,92,500. With ₹1,00,000 already in a sweep-in FD and ₹15,000 saved monthly, the remaining ₹1,92,500 fills cleanly inside 13 months.
+            </p>
+            <p className="mt-3 border-t border-[var(--line)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
+              <strong className="text-[var(--ink)]">Takeaway:</strong> Never delay starting because ₹3 lakh looks large—even saving the first ₹45,000 eliminates panic during small shocks.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Official sources and safety rules</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <a href="https://www.dicgc.org.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
+                  <span>DICGC — ₹5 Lakh Bank Deposit Insurance Protection</span>
+                  <FiExternalLink size={13} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
+                  <span>Reserve Bank of India (RBI) — Banking &amp; Deposit Guidelines</span>
+                  <FiExternalLink size={13} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href="https://investor.sebi.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
+                  <span>SEBI Investor Portal — Liquid Mutual Fund Risk Disclosures</span>
+                  <FiExternalLink size={13} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Related HelloMacha guides</h2>
+            <div className="mt-4 space-y-2.5">
+              <Link href="/emergency-fund-how-much-do-you-need" className="group flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]">
+                <span>Emergency Fund: How Much Cash Buffer You Actually Need</span>
+                <FiArrowRight size={14} className="shrink-0 text-[var(--brand-red)]" aria-hidden="true" />
+              </Link>
+              <Link href="/save-money-on-a-tight-budget-start-with-100" className="group flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]">
+                <span>Save Money on a Tight Budget: Start With Just ₹100</span>
+                <FiArrowRight size={14} className="shrink-0 text-[var(--brand-red)]" aria-hidden="true" />
+              </Link>
+              <Link href="/tax-on-fd-interest-india-rules-2026" className="group flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]">
+                <span>Tax on FD Interest in India: Slabs, Form 121 &amp; DICGC Rules</span>
+                <FiArrowRight size={14} className="shrink-0 text-[var(--brand-red)]" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-8">
+          <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Frequently asked questions about Emergency Fund Calculator</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-2 text-sm leading-relaxed text-[var(--muted)]">
+            {faqs.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="text-base font-semibold text-[var(--ink)]">{faq.question}</h3>
+                <p className="mt-1.5">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      <p className="mt-4 text-sm text-[var(--muted)]">
+        Explore more tools <FiArrowRight className="inline text-[var(--brand-red)]" size={14} /> from the{' '}
+        <Link href="/financial-calculators" className="font-semibold text-[var(--brand-red)] hover:underline">Financial Calculators section</Link>.
+      </p>
     </div>
   )
 }

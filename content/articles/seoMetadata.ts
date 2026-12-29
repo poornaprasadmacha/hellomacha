@@ -10,6 +10,11 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     description: 'Understand the new EPF rules 2026 with the ₹25,000 wage ceiling. Learn how PF contributions, take-home salary, EPS, and coverage change for employees.',
     primaryKeyword: 'new EPF rules 2026',
   },
+  '10-money-rules-for-financial-freedom': {
+    title: '10 Money Rules for Financial Freedom (India) | HelloMacha',
+    description: 'Follow these 10 money rules for financial freedom in India with simple formulas, real examples, and salary checklists. Start building wealth today!',
+    primaryKeyword: '10 money rules for financial freedom',
+  },
   '21-powerful-business-strategies': {
     title: '21 Business Strategies for Small Businesses | HelloMacha',
     description: 'Explore 21 business strategies for small businesses, covering cash flow, pricing, customers, operations and planning. Choose one measurable action to test.',
