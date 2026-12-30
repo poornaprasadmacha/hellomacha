@@ -1,0 +1,41 @@
+# HelloMacha
+
+> Independent Indian personal finance guides, small-business banking reviews, consumer appliance comparisons, and 48 interactive financial calculators built for plain-English household decision-making.
+
+## Editorial Standards & People
+- Site: https://hellomacha.com/
+- Editorial Policy & Corrections: https://hellomacha.com/editorial-policy
+- About & Credentials: https://hellomacha.com/about
+- Contact: https://hellomacha.com/contact
+- Authors: Sivarama Krishna Macha (https://hellomacha.com/authors/sivarama-krishna), Poorna Prasad (https://hellomacha.com/authors/poorna-prasad), Chaitanya (https://hellomacha.com/authors/chaitanya)
+
+## Core Topic Hubs
+- Personal Finance & Household Money: https://hellomacha.com/topics/finance
+- Mutual Funds & SIP Investing: https://hellomacha.com/topics/mutual-funds
+- Retirement & Pension Planning: https://hellomacha.com/topics/retirement
+- Tax & Compliance (India): https://hellomacha.com/topics/tax
+- Government Schemes: https://hellomacha.com/topics/government-schemes
+- Loans & Debt Recovery: https://hellomacha.com/topics/loans-debt
+- Full Guide Directory & Live Search: https://hellomacha.com/learn
+
+## High-Demand Reviews & Guides
+- Slice Small Finance Bank Review (4-year user proof & DICGC check): https://hellomacha.com/slice-bank-review
+- Tide Business Account India Review (fees vs traditional banks): https://hellomacha.com/tide-bank
+- Bachatt App Review & Referral Code (daily micro-savings): https://hellomacha.com/bachatt-app-review-referral-code
+- Should You Buy Your Rented House? 10-Point Indian Checklist: https://hellomacha.com/buying-your-rented-house-financial-checklist
+- How to File ITR Online in India (Step-by-Step): https://hellomacha.com/how-to-file-itr-online-india
+- 10 Money Rules for Financial Freedom: https://hellomacha.com/10-money-rules-for-financial-freedom
+- Fixed Deposit Interest Tax Rules in India (FY 2026-27): https://hellomacha.com/fixed-deposit-interest-tax-india
+- Never Be a Surety for Someone Else's Loan: https://hellomacha.com/never-be-a-surety-for-someone-elses-loan
+- TV Buying Guide & Power-Efficient Smart TVs (India): https://hellomacha.com/tv-buying-guide-india
+
+## Free Financial Calculators
+- All 48 Calculators Hub: https://hellomacha.com/financial-calculators
+- SIP Calculator: https://hellomacha.com/financial-calculators/sip
+- Step-Up SIP Calculator: https://hellomacha.com/financial-calculators/step-up-sip
+- Home Loan EMI Calculator: https://hellomacha.com/financial-calculators/home-loan-emi
+- Loan Amortization Schedule Calculator: https://hellomacha.com/financial-calculators/amortization-calculator
+- Rent vs Buy Calculator (India): https://hellomacha.com/financial-calculators/rent-vs-buy
+- Emergency Fund Calculator: https://hellomacha.com/financial-calculators/emergency-fund
+- Fixed Deposit (FD) Calculator: https://hellomacha.com/financial-calculators/fixed-deposit
+- Recurring Deposit (RD) Calculator: https://hellomacha.com/financial-calculators/rd-calculator

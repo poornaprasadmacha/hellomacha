@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { formatArticleDate, getArticleSection } from '@/lib/article-classification'
 import {
@@ -27,6 +27,8 @@ interface LearnClientProps {
   articles: ArticleMeta[]
 }
 
+const noopSubscribe = () => () => {}
+
 export default function LearnClient({ articles }: LearnClientProps) {
   // --- SIP Calculator State ---
   const [monthlyInvest, setMonthlyInvest] = useState<number>(5000)
@@ -35,7 +37,13 @@ export default function LearnClient({ articles }: LearnClientProps) {
 
   // --- Category & Search State ---
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
-  const [searchQuery, setSearchQuery] = useState<string>('')
+  const urlQuery = useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get('q') ?? '',
+    () => '',
+  )
+  const [typedQuery, setTypedQuery] = useState<string | null>(null)
+  const searchQuery = typedQuery ?? urlQuery
 
   // Calculate SIP returns
   const sipResult = useMemo(() => {
@@ -381,7 +389,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             aria-label="Search guides by title or keyword"
             placeholder="Search guides by title or keyword..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => setTypedQuery(e.target.value)}
           />
         </div>
 
@@ -444,7 +452,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
             <button
               onClick={() => {
                 setSelectedCategory('All')
-                setSearchQuery('')
+                setTypedQuery('')
               }}
               className="mt-4 inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-[var(--brand-red)] underline"
             >

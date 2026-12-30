@@ -867,6 +867,7 @@ export default async function DynamicSlugPage({
             ? {
                 '@type': 'Person',
                 name: authorName,
+                ...(profileSlug ? { url: `https://hellomacha.com/authors/${profileSlug}` } : {}),
                 ...(data.authorCredentials ? { description: data.authorCredentials } : {}),
               }
             : {
@@ -875,8 +876,10 @@ export default async function DynamicSlugPage({
                 url: 'https://hellomacha.com/editorial-policy',
               },
           publisher: {
+            '@id': 'https://hellomacha.com/#organization',
             '@type': 'Organization',
             name: 'HelloMacha',
+            url: 'https://hellomacha.com',
             logo: {
               '@type': 'ImageObject',
               url: 'https://hellomacha.com/icon.png',

@@ -62,13 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
   )
 
-  // 2. Active standalone company and policy pages
+  // 2. Active standalone company and editorial pages (utility legal pages stay footer-linked, excluded from sitemap priority)
   const staticPages: MetadataRoute.Sitemap = [
     'about',
-    'privacy-policy',
-    'cookie-policy',
-    'terms-and-conditions',
-    'disclaimer',
     'editorial-policy',
   ].map((slug) => ({
     url: `${baseUrl}/${slug}`,
@@ -110,12 +106,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: getFileMtime('app/learn/page.tsx'),
       changeFrequency: 'weekly',
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/sitemap`,
-      lastModified: getFileMtime('app/sitemap/page.tsx'),
-      changeFrequency: 'monthly',
-      priority: 0.4,
     },
     {
       url: `${baseUrl}/topics`,

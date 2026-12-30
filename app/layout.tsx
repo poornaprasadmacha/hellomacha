@@ -37,23 +37,32 @@ const OG_IMAGE_URL = 'https://hellomacha.com/og-image.png'
 
 const websiteSchema = {
   '@type': 'WebSite',
+  '@id': 'https://hellomacha.com/#website',
   name: 'HelloMacha',
   url: 'https://hellomacha.com',
   description:
     'Your trusted source for tech reviews, financial tips, and home products.',
+  publisher: {
+    '@id': 'https://hellomacha.com/#organization',
+  },
   potentialAction: {
     '@type': 'SearchAction',
-    target: 'https://hellomacha.com/?q={search_term_string}',
+    target: 'https://hellomacha.com/learn?q={search_term_string}',
     'query-input': 'required name=search_term_string',
   },
 }
 
 const organizationSchema = {
   '@type': 'Organization',
+  '@id': 'https://hellomacha.com/#organization',
   name: 'HelloMacha',
   url: 'https://hellomacha.com',
-  logo: 'https://hellomacha.com/icon.png',
-  email: 'team.hellomacha@gmail.com',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://hellomacha.com/icon.png',
+  },
+  publishingPrinciples: 'https://hellomacha.com/editorial-policy',
+  correctionsPolicy: 'https://hellomacha.com/editorial-policy',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'HelloMacha Editorial Office',
@@ -65,7 +74,7 @@ const organizationSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    email: 'team.hellomacha@gmail.com',
+    url: 'https://hellomacha.com/contact',
   },
   sameAs: [
     'https://www.youtube.com/@HelloMacha',
@@ -155,16 +164,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })()`}
         </Script>
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7224147187406212"
-          crossOrigin="anonymous"
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--page)] text-[var(--ink)]" suppressHydrationWarning>
+        <Script
+          id="google-adsense"
+          strategy="afterInteractive"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7224147187406212"
+          crossOrigin="anonymous"
+        />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 p-4 text-[var(--ink)] bg-white border border-[var(--brand-red)]">Skip to main content</a>
         <Header />
         <Suspense fallback={null}>
