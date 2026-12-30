@@ -78,7 +78,7 @@ export default function SitemapPage() {
           <h2>Articles & Reviews</h2>
           <p className="sitemap-meta mb-4">Latest and evergreen guides.</p>
           {articles.length === 0 ? (
-            <div className="sitemap-item text-sm text-gray-500 italic">No articles published yet.</div>
+            <div className="sitemap-item text-sm text-[var(--muted)] italic">No articles published yet.</div>
           ) : (
             <ul className="sitemap-list">
               {articles.map((article, i) => (

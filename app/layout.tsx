@@ -82,7 +82,7 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://hellomacha.com'),
   title: 'HelloMacha | Financial Tips, Tech Reviews & Buying Guides',
-  description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and straightforward reviews to help you decide faster on finance, tech, and home products.',
+  description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and honest reviews to help you decide faster on finance, tech, and home products.',
   applicationName: 'HelloMacha',
   authors: [{ name: 'HelloMacha' }],
   keywords: ['financial tips', 'tech reviews', 'money advice', 'product guides'],
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'HelloMacha | Financial Tips, Tech Reviews & Buying Guides',
-    description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and straightforward reviews to help you decide faster on finance, tech, and home products.',
+    description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and honest reviews to help you decide faster on finance, tech, and home products.',
     url: 'https://hellomacha.com',
     siteName: 'HelloMacha',
     images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'HelloMacha | Financial Tips, Tech Reviews & Buying Guides',
-    description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and straightforward reviews to help you decide faster on finance, tech, and home products.',
+    description: 'Practical insight for everyday decisions. Actionable guides, clear recommendations, and honest reviews to help you decide faster on finance, tech, and home products.',
     images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: 'HelloMacha practical guides and financial tools' }],
   },
   icons: {

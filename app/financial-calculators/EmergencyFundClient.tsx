@@ -96,7 +96,7 @@ function MoneyInput({
     <label className="block">
       <span className="text-sm font-semibold text-[var(--ink)]">{label}</span>
       {hint && <span className="mt-1 block text-xs leading-relaxed text-[var(--muted)]">{hint}</span>}
-      <span className="mt-2 flex items-center rounded-lg border border-[var(--line)] bg-white px-3 py-2 focus-within:border-[var(--brand-red)] focus-within:ring-2 focus-within:ring-[var(--brand-red)]/10">
+      <span className="mt-2 flex items-center rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 focus-within:border-[var(--brand-red)] focus-within:ring-2 focus-within:ring-[var(--brand-red)]/10">
         <span className="mr-2 font-mono text-sm text-[var(--muted)]">₹</span>
         <input
           type="text"
@@ -221,12 +221,12 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
       </nav>
 
       <section className="mb-6 border-b border-[var(--line)] pb-6 sm:pb-8">
-        <p className="text-xs font-semibold text-[var(--brand-red)]">
-          Savings &amp; Safety · India Personal Finance Tool
-        </p>
-        <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
+        <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Emergency Fund Calculator</h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
           Use this Emergency Fund Calculator to size a 3 to 12-month Indian household cash buffer based on rent, EMIs, groceries, dependants, health risks, and existing liquid savings.
+        </p>
+        <p className="mt-2.5 text-sm font-medium text-[var(--muted)] sm:text-xs">
+          Category: <span className="text-[var(--brand-red)]">Savings &amp; Safety</span> · India rupee buffer calculation
         </p>
       </section>
 
@@ -263,13 +263,13 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <label className="block">
                 <span className="text-sm font-semibold text-[var(--ink)]">Income type</span>
-                <select value={values.employment} onChange={(event) => update('employment', event.target.value as EmploymentType)} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
+                <select value={values.employment} onChange={(event) => update('employment', event.target.value as EmploymentType)} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
                   {Object.entries(employmentLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-sm font-semibold text-[var(--ink)]">Number of dependants</span>
-                <select value={values.dependents} onChange={(event) => update('dependents', Number(event.target.value))} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
+                <select value={values.dependents} onChange={(event) => update('dependents', Number(event.target.value))} className="mt-2 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--brand-red)]">
                   {[0, 1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count}</option>)}
                 </select>
               </label>
@@ -437,12 +437,12 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
         <section className="py-8 grid gap-8 lg:grid-cols-2">
           <div>
             <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">5-Point Indian Emergency Fund Checklist</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
-              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Separate From Daily UPI Account:</span> Keep your emergency bank account unlinked from daily food and shopping UPI apps so impulse spends stay blocked.</li>
-              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Spread Across Two Insured Banks:</span> Whenever balances approach ₹5 lakh, split deposits across two scheduled banks so DICGC protection stays full.</li>
-              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Inform Your Spouse &amp; Family Nominee:</span> Make sure trusted family members know which bank accounts and folios hold urgent cash and confirm nominee KYC.</li>
-              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Pair With Independent Health Insurance:</span> Employer medical policies stop if a layoff hits; maintain a personal family floater cover alongside cash.</li>
-              <li className="border-l-2 border-[var(--line)] pl-3.5"><span className="font-semibold text-[var(--ink)]">Refill Immediately After Any Crisis:</span> Using emergency cash during hospital visits or job gaps is a win—rebuild monthly savings right after stabilization.</li>
+            <ul className="mt-4 divide-y divide-[var(--line)] text-sm leading-relaxed text-[var(--muted)]">
+              <li className="py-3 first:pt-0"><span className="font-semibold text-[var(--ink)]">Separate From Daily UPI Account:</span> Keep your emergency bank account unlinked from daily food and shopping UPI apps so impulse spends stay blocked.</li>
+              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Spread Across Two Insured Banks:</span> Whenever balances approach ₹5 lakh, split deposits across two scheduled banks so DICGC protection stays full.</li>
+              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Inform Your Spouse &amp; Family Nominee:</span> Make sure trusted family members know which bank accounts and folios hold urgent cash and confirm nominee KYC.</li>
+              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Pair With Independent Health Insurance:</span> Employer medical policies stop if a layoff hits; maintain a personal family floater cover alongside cash.</li>
+              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Refill Immediately After Any Crisis:</span> Using emergency cash during hospital visits or job gaps is a win—rebuild monthly savings right after stabilization.</li>
             </ul>
           </div>
           <div>

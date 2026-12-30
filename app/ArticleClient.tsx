@@ -38,20 +38,16 @@ function ArticleCard({ article }: { article: ArticleMeta }) {
           />
         </div>
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <p className="text-sm font-semibold text-[var(--brand-red)] sm:text-xs">{section}</p>
-          <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
+          <h3 className="font-serif text-xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
             {article.title}
           </h3>
           <p className="mt-3 line-clamp-3 text-base leading-6 text-[var(--muted)] sm:text-sm">{article.description}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--line)] pt-3">
+            <span className="text-sm font-medium text-[var(--brand-red)] sm:text-xs">{section}</span>
             <span className="text-sm text-[var(--muted)] sm:text-xs">
               By {formatArticleAuthor(article.author)}
+              {date ? ` · ${date}` : ''}
             </span>
-            {date && (
-              <time dateTime={article.date} className="text-sm text-[var(--muted)] sm:text-xs">
-                {date}
-              </time>
-            )}
           </div>
         </div>
       </Link>
@@ -267,16 +263,14 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
             />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-            <p className="text-sm font-semibold text-[var(--brand-red)] sm:text-xs">
-              Featured guide · {getArticleSection(featured.slug, featured.category)}
-            </p>
-            <h2 id="featured-heading" className="mt-3 font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
+            <h2 id="featured-heading" className="font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
               <Link href={`/${featured.slug}`} className="inline-block py-1 hover:text-[var(--brand-red)]">
                 {featured.title}
               </Link>
             </h2>
             <p className="mt-4 text-base leading-7 text-[var(--muted)]">{featured.description}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--muted)]">
+              <span className="font-semibold text-[var(--brand-red)]">{getArticleSection(featured.slug, featured.category)}</span>
               <span>By {formatArticleAuthor(featured.author)}</span>
               {formatArticleDate(featured.date) && (
                 <time dateTime={featured.date}>{formatArticleDate(featured.date)}</time>

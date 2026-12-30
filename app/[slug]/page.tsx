@@ -1018,7 +1018,7 @@ export default async function DynamicSlugPage({
         </header>
 
         {data.description?.trim() && (
-          <aside className="mb-6 border-l-4 border-[var(--brand-red)] bg-[var(--surface-hover)] px-5 py-4" aria-label="Article summary">
+          <aside className="mb-6 rounded-lg border border-[var(--line)] bg-[var(--surface-hover)] px-5 py-4" aria-label="Article summary">
             <h2 className="font-serif text-xl font-bold text-[var(--ink)]">Summary</h2>
             <p className="mt-2 text-base leading-7 text-[var(--muted)]">{data.description}</p>
           </aside>
@@ -1099,8 +1099,7 @@ export default async function DynamicSlugPage({
         )}
 
         <section className="mt-10 border-y border-[var(--line)] py-6" aria-label="About the author">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">About the author</p>
-          <h2 className="mt-2 font-serif text-2xl font-bold text-[var(--ink)]">{authorName}</h2>
+          <h2 className="font-serif text-2xl font-bold text-[var(--ink)]">About {authorName}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
             {data.authorCredentials || (rawAuthorName
               ? 'Read more about the author and their work at HelloMacha.'

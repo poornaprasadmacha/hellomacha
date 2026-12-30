@@ -1,233 +1,99 @@
 ---
-title: "About Us"
-description: "Turn curiosity into better decisions. Learn before you do with HelloMacha."
-seoKeywords: ["About HelloMacha", "Learn Before You Do", "financial tips", "tech reviews"]
+title: "About HelloMacha"
+description: "Why Sivarama Krishna started HelloMacha: plain-English personal finance, Indian tax rules, calculators, and honest product comparisons grounded in primary sources."
+seoKeywords: ["About HelloMacha", "Sivarama Krishna Macha", "Learn Before You Do", "Indian personal finance blog"]
 type: "page"
 ---
 
-<div className="not-prose font-sans text-gray-900 bg-transparent">
+<div className="mx-auto max-w-4xl py-6 text-[var(--ink)]">
 
-  {/* 1. HERO SECTION (Split Layout: Text Left, Graphic Right) */}
-<section className="py-16 md:py-24 px-4 max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center border-b border-[var(--line)]">
-     <div>
-       <h1 className="font-yapa text-3xl md:text-4xl font-normal mb-6 leading-tight tracking-tight">
-         Turn curiosity into <br/>
-         <span style={{color: 'var(--brand-red)'}}>better decisions.</span>
-       </h1>
-       <p className="text-lg text-[var(--muted)] mb-10 max-w-lg leading-relaxed">
-         Connect with practical knowledge, actionable guides, and honest reviews. We were created with one simple belief: <strong style={{color: 'var(--ink)'}}>Learn Before You Do.</strong>
-       </p>
-       <div className="flex flex-wrap gap-4">
-         <a href="/" className="!bg-[var(--brand-red)] !text-white font-bold py-3 px-8 rounded-[9999px] hover:!bg-[var(--brand-red-dark)] transition-colors duration-300 !no-underline border border-transparent">
-           Read Guides
-         </a>
-         <a href="mailto:team.hellomacha@gmail.com" className="bg-transparent !text-[var(--brand-red)] font-bold py-3 px-8 rounded-[9999px] border-2 border-[var(--brand-red)] hover:!bg-[var(--brand-red)] hover:!text-white transition-colors duration-300 !no-underline">
-           Contact Team
-         </a>
-       </div>
-     </div>
-     
-     {/* Circular Hero Graphic (Matching the exact reference image) */}
-     <div className="flex justify-center items-center p-4">
-       <div className="relative w-80 h-80 bg-[var(--page)] rounded-full flex justify-center items-end pb-12">
-         {/* Dashed outer border */}
-         <div className="absolute inset-4 border-2 border-dashed border-[var(--brand-red)] border-opacity-20 rounded-full pointer-events-none"></div>
-         
-         {/* Bar Graph Elements */}
-         <div className="relative z-10 flex items-end gap-3 h-40">
-           <div className="w-10 bg-[var(--brand-red)] bg-opacity-50 h-24 rounded-t-sm"></div>
-           <div className="w-10 bg-[var(--brand-red)] h-32 rounded-t-sm"></div>
-           <div className="w-10 bg-[var(--brand-red)] bg-opacity-50 h-20 rounded-t-sm"></div>
-           <div className="w-10 bg-[var(--brand-red-dark)] h-40 rounded-t-sm"></div>
-         </div>
+  <section className="border-b border-[var(--line)] pb-10">
+    <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
+      Learn before you put your money on the line.
+    </h1>
+    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
+      HelloMacha is an independent Indian personal finance, business, and consumer tech publication built around one practical habit: check the numbers and read the rules before signing, buying, or investing.
+    </p>
+    <div className="mt-7 flex flex-wrap gap-3">
+      <a href="/" className="inline-flex min-h-12 items-center rounded-lg bg-[var(--brand-red)] px-6 py-3 text-base font-semibold text-white transition hover:bg-[var(--brand-red-dark)] !no-underline">
+        Browse Guides
+      </a>
+      <a href="/financial-calculators" className="inline-flex min-h-12 items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-6 py-3 text-base font-semibold text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)] !no-underline">
+        Open Calculators
+      </a>
+    </div>
+  </section>
 
-         {/* Line Graph Overlay */}
-         <svg className="absolute inset-0 w-full h-full z-20" viewBox="0 0 320 320" fill="none">
-           <path d="M70 170 L125 110 L165 150 L240 50" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-           <circle cx="240" cy="50" r="10" fill="var(--ink)"/>
-         </svg>
-       </div>
-     </div>
-   </section>
+  <section className="border-b border-[var(--line)] py-10">
+    <h2 className="font-heading text-2xl font-bold text-[var(--ink)] sm:text-3xl">Why this site exists</h2>
+    <div className="mt-4 space-y-4 text-base leading-relaxed text-[var(--muted)]">
+      <p>
+        Too many middle-class Indian families lose lakhs quietly—not because they earn badly, but because nobody showed them the fine print before a loan agent, insurance seller, or social-media reel pushed a decision. One bad surety signature, one locked-in ULIP bought for tax saving, or one flat-rate vehicle loan can set a household back five years.
+      </p>
+      <p>
+        Instead of publishing generic slogans or copied listicles, every article and tool on HelloMacha works through real Indian rupees, tax slabs, RBI circulars, SEBI notices, EPFO rules, and verifiable examples. Right now the site maintains <strong className="text-[var(--ink)]">47+ long-form guides</strong> and <strong className="text-[var(--ink)]">48 interactive rupee calculators</strong> kept up to date as regulations shift.
+      </p>
+    </div>
+  </section>
 
-  {/* 2. STATS SECTION */}
-<section className="py-20 px-4 max-w-5xl mx-auto border-b border-[var(--line)]">
-     <h2 className="font-yapa text-2xl md:text-3xl font-normal text-center mb-16 tracking-tight">
-       Empowering readers with data-driven insights
-     </h2>
-     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-       <div className="border-l-4 border-[var(--brand-red)] pl-4">
-         <div className="text-4xl md:text-5xl font-extrabold text-[var(--brand-red)] mb-2">300+</div>
-         <p className="text-sm font-bold text-[var(--ink)] mb-1">In-Depth Guides</p>
-         <p className="text-xs text-[var(--muted)]">Actionable steps for everyday decisions.</p>
-       </div>
-       <div className="border-l-4 border-[var(--brand-red)] pl-4">
-         <div className="text-4xl md:text-5xl font-extrabold text-[var(--brand-red)] mb-2">6</div>
-         <p className="text-sm font-bold text-[var(--ink)] mb-1">Core Categories</p>
-         <p className="text-xs text-[var(--muted)]">From Personal Finance to Tech Reviews.</p>
-       </div>
-       <div className="border-l-4 border-[var(--brand-red)] pl-4">
-         <div className="text-4xl md:text-5xl font-extrabold text-[var(--brand-red)] mb-2">100%</div>
-         <p className="text-sm font-bold text-[var(--ink)] mb-1">Research Backed</p>
-         <p className="text-xs text-[var(--muted)]">Facts over emotions. Always.</p>
-       </div>
-       <div className="border-l-4 border-[var(--brand-red)] pl-4">
-         <div className="text-4xl md:text-5xl font-extrabold text-[var(--brand-red)] mb-2">0</div>
-         <p className="text-sm font-bold text-[var(--ink)] mb-1">Fluff</p>
-         <p className="text-xs text-[var(--muted)]">Straight to the point answers.</p>
-       </div>
-     </div>
-   </section>
-
-  {/* 3. ALTERNATING FEATURE (Q&A Box) */}
-<section className="py-20 px-4 max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center border-b border-[var(--line)]">
-     <div className="order-2 md:order-1 relative p-4">
-        
-        {/* Financial Q&A Rectangular Box */}
-        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-8 max-w-md mx-auto relative z-10">
-          <div className="flex items-start gap-4 mb-6">
-            <span style={{color: 'var(--brand-red)'}} className="font-extrabold text-2xl leading-none">Q.</span>
-            <p className="font-bold text-[var(--ink)] text-lg leading-snug">
-              Should I prepay my home loan early or invest that money in a mutual fund SIP?
-            </p>
-          </div>
-          <div className="w-full h-px bg-[var(--line)] my-6"></div>
-          <div className="flex items-start gap-4">
-            <span className="text-[var(--ink)] font-extrabold text-2xl leading-none">A.</span>
-            <p className="text-[var(--muted)] text-sm leading-relaxed">
-              It depends on the numbers. If your home loan interest is 8.5% but your expected long-term SIP return is 12%, investing the surplus often builds more wealth over 15 years. Learn the exact math before you act.
-            </p>
-          </div>
-        </div>
-
-        {/* Decorative background element */}
-        <div className="absolute -bottom-2 -left-2 w-32 h-32 bg-[var(--brand-red)] rounded-lg -z-10 opacity-10"></div>
-     </div>
-     
-     <div className="order-1 md:order-2">
-       <h2 className="font-yapa text-3xl md:text-4xl font-normal mb-4 tracking-tight">Find real answers on HelloMacha</h2>
-       <p className="text-[var(--muted)] mb-8 leading-relaxed">
-         We noticed people making financial decisions based on emotions, or buying software they did not need. One decision can save months of effort, or create years of regret. We built a platform to deliver absolute clarity.
-       </p>
-       <a href="/" className="inline-block bg-transparent !text-[var(--brand-red)] font-bold py-2 px-6 rounded-[9999px] border-2 border-[var(--brand-red)] hover:!bg-[var(--brand-red)] hover:!text-white transition-colors text-sm !no-underline">
-         Explore Our Guides
-       </a>
-     </div>
-   </section>
-
-  {/* 4. THREE-COLUMN CARDS (Ad Formats Style) */}
-<section className="py-20 px-4 max-w-5xl mx-auto border-b border-[var(--line)]">
-     <div className="text-center mb-16">
-       <h2 className="font-yapa text-3xl md:text-4xl font-normal mb-4 tracking-tight">Achieve your goals with our guides</h2>
-       <p className="text-[var(--muted)]">Choose from a variety of topics to match your journey.</p>
-     </div>
- 
-     <div className="grid md:grid-cols-3 gap-8">
-       <div className="text-center group">
-         <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl aspect-[4/3] flex items-center justify-center mb-6 overflow-hidden relative">
-            <svg className="w-24 h-24 text-[var(--muted)] group-hover:text-[var(--brand-red)] transition-colors duration-300 transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-           </svg>
-         </div>
-         <h3 className="text-xl font-bold mb-2">Personal Finance</h3>
-         <p className="text-sm text-[var(--muted)] leading-relaxed">Establish your financial foundation by showcasing expert strategies for budgeting, investing, and debt management.</p>
-       </div>
- 
-       <div className="text-center group">
-         <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl aspect-[4/3] flex items-center justify-center mb-6 overflow-hidden relative">
-            <svg className="w-24 h-24 text-[var(--muted)] group-hover:text-[var(--brand-red)] transition-colors duration-300 transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M13 10V3L4 14h7v7l9-11h-7z" />
-           </svg>
-         </div>
-         <h3 className="text-xl font-bold mb-2">Business & Startups</h3>
-         <p className="text-sm text-[var(--muted)] leading-relaxed">Capture attention and learn how to grow your brand with engaging lessons tailored for modern entrepreneurs.</p>
-       </div>
- 
-       <div className="text-center group">
-         <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl aspect-[4/3] flex items-center justify-center mb-6 overflow-hidden relative">
-            <svg className="w-24 h-24 text-[var(--muted)] group-hover:text-[var(--brand-red)] transition-colors duration-300 transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-           </svg>
-         </div>
-         <h3 className="text-xl font-bold mb-2">Product Reviews</h3>
-         <p className="text-sm text-[var(--muted)] leading-relaxed">Drive awareness and smart conversions with visually compelling, honest reviews placed alongside technical specs.</p>
-       </div>
-     </div>
-     
-     <div className="text-center mt-12">
-       <a href="/sitemap" className="inline-block !bg-[var(--brand-red)] !text-white font-bold py-3 px-8 rounded-[9999px] hover:!bg-[var(--brand-red-dark)] transition-colors text-sm !no-underline border border-transparent">
-         Explore all topics
-       </a>
-     </div>
-   </section>
-
-  {/* 5. FINANCIAL WISDOM QUOTES */}
-<section className="py-20 px-4 max-w-5xl mx-auto border-b border-[var(--line)]">
-     <div className="text-center mb-16">
-       <h2 className="font-yapa text-3xl md:text-4xl font-normal mb-4 tracking-tight">Timeless Wisdom for Modern Investors</h2>
-     </div>
-     
-     <div className="grid md:grid-cols-3 gap-8">
-       <div className="bg-[var(--page)] p-8 rounded-xl border border-[var(--line)] relative">
-         <div className="text-6xl text-[var(--brand-red)] text-opacity-20 absolute top-4 left-4 font-serif leading-none">"</div>
-         <p className="text-[var(--ink)] relative z-10 italic mb-6">
-           Never depend on a single income. Make an investment to create a second source.
-         </p>
-         <p className="text-sm font-bold text-[var(--ink)]">-Warren Buffett</p>
-       </div>
- 
-       <div className="bg-[var(--page)] p-8 rounded-xl border border-[var(--line)] relative">
-         <div className="text-6xl text-[var(--brand-red)] text-opacity-20 absolute top-4 left-4 font-serif leading-none">"</div>
-         <p className="text-[var(--ink)] relative z-10 italic mb-6">
-           Respect for money is the first step towards achieving true financial freedom.
-         </p>
-         <p className="text-sm font-bold text-[var(--ink)]">-Wealth Principle</p>
-       </div>
- 
-       <div className="bg-[var(--page)] p-8 rounded-xl border border-[var(--line)] relative">
-         <div className="text-6xl text-[var(--brand-red)] text-opacity-20 absolute top-4 left-4 font-serif leading-none">"</div>
-         <p className="text-[var(--ink)] relative z-10 italic mb-6">
-           Don't buy what you don't need, or soon you will have to sell what you need.
-         </p>
-         <p className="text-sm font-bold text-[var(--ink)]">-Traditional Wisdom</p>
-       </div>
-     </div>
-   </section>
-
-  {/* 6. FOUNDER'S NOTE */}
-<section className="py-24 px-4 max-w-4xl mx-auto border-t border-[var(--line)] mt-10">
-     <h3 className="text-center text-xl font-bold text-[var(--muted)] uppercase tracking-widest mb-12">A Note From The Founder</h3>
-    
-    <div className="flex flex-col md:flex-row items-center gap-10">
-      <div className="w-40 h-40 rounded-full border-4 border-[var(--brand-red)] flex items-center justify-center flex-shrink-0 bg-transparent overflow-hidden">
-        <img 
-          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCeVAKIl_XaWgrEVv9WO4FUQqmg8OLDq8jdoXeGmZJSxDqSGqsSZoKV4oqy-CCf13DfUO6T7qz2MUhXeNTdNyI40IXyUQKxKfRvDUuyR9DDggKdG1-ont9FYmEkEoYv12rx6d4-KeJcv_EogeZsfZNL3XuatpM19Ebxg-Ozv0BxRzGXN6AY7_Ymu-29ow/s320/1759334014462.jpg" 
-          alt="SRK Macha" 
-          className="w-full h-full object-cover" 
-        />
+  <section className="border-b border-[var(--line)] py-10">
+    <h2 className="font-heading text-2xl font-bold text-[var(--ink)] sm:text-3xl">What we focus on</h2>
+    <dl className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+      <div className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+        <dt className="text-base font-bold text-[var(--ink)]">Personal Finance &amp; Tax</dt>
+        <dd className="text-base leading-relaxed text-[var(--muted)]">
+          Mutual fund SIPs, emergency reserves, Income-tax Act 2025 FD rules, PPF, SSY, EPF, term life vs ULIP math, and home-buying checklists.
+        </dd>
       </div>
-      <div>
-<p className="text-xl md:text-2xl font-serif italic text-[var(--ink)] leading-relaxed mb-6">
-           "Our mission is simple: to provide the absolute clarity you need before making life's most expensive decisions. No jargon, no hidden agendas—just honest facts."
-         </p>
-         <p className="font-bold text-[var(--ink)]">SRK Macha</p>
-         <p className="text-sm text-[var(--muted)]">Founder & Editor, HelloMacha</p>
+      <div className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+        <dt className="text-base font-bold text-[var(--ink)]">Small Business &amp; Debt</dt>
+        <dd className="text-base leading-relaxed text-[var(--muted)]">
+          Cash-flow budgeting, GST billing workflows, Mudra &amp; MSME loan comparisons, guarantor risks, and practical startup runway checks.
+        </dd>
+      </div>
+      <div className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+        <dt className="text-base font-bold text-[var(--ink)]">Honest Buying Guides</dt>
+        <dd className="text-base leading-relaxed text-[var(--muted)]">
+          Real trade-offs on bank accounts, apps, laptops, energy-efficient TVs, kitchen appliances, and cold-pressed oils without paid hype.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section className="border-b border-[var(--line)] py-10">
+    <h2 className="font-heading text-2xl font-bold text-[var(--ink)] sm:text-3xl">From the founder</h2>
+    <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center">
+      <img
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCeVAKIl_XaWgrEVv9WO4FUQqmg8OLDq8jdoXeGmZJSxDqSGqsSZoKV4oqy-CCf13DfUO6T7qz2MUhXeNTdNyI40IXyUQKxKfRvDUuyR9DDggKdG1-ont9FYmEkEoYv12rx6d4-KeJcv_EogeZsfZNL3XuatpM19Ebxg-Ozv0BxRzGXN6AY7_Ymu-29ow/s320/1759334014462.jpg"
+        alt="Sivarama Krishna Macha, Founder of HelloMacha"
+        width={128}
+        height={128}
+        className="h-32 w-32 shrink-0 rounded-full border-2 border-[var(--brand-red)] object-cover"
+      />
+      <div className="space-y-3 text-base leading-relaxed text-[var(--muted)]">
+        <p className="font-serif text-xl italic text-[var(--ink)]">
+          &ldquo;We write for real Indian earners who want straight math, honest warnings, and verified facts—not loud hype or confusing jargon.&rdquo;
+        </p>
+        <p>
+          <strong className="text-[var(--ink)]">Sivarama Krishna Macha</strong> — Founder &amp; Editor, HelloMacha
+        </p>
+        <p className="text-sm">
+          Read our <a href="/editorial-policy" className="font-semibold text-[var(--brand-red)] hover:underline">Editorial Policy</a> or browse guides by <a href="/authors/sivarama-krishna" className="font-semibold text-[var(--brand-red)] hover:underline">Author Profile</a>.
+        </p>
       </div>
     </div>
   </section>
 
-  {/* 7. CTA FOOTER */}
-<section className="py-20 text-center border-t border-[var(--line)] mt-10 px-4 md:px-0">
-     <h2 className="font-yapa text-3xl md:text-4xl font-normal text-[var(--ink)] mb-6 tracking-tight">Help Us Improve</h2>
-     <p className="text-[var(--muted)] mb-10 max-w-2xl mx-auto text-lg leading-relaxed font-serif italic">
-       Knowledge is never perfect. If you find an error, outdated information, or something we can improve, we would genuinely appreciate hearing from you.
-     </p>
-     <a 
-       href="mailto:team.hellomacha@gmail.com" 
-       className="inline-block border-2 border-[var(--ink)] text-[var(--ink)] font-bold tracking-widest uppercase text-sm py-4 px-10 hover:border-[var(--brand-red)] hover:!text-[var(--brand-red)] transition-colors duration-300 !no-underline"
-     >
-       team.hellomacha@gmail.com
-     </a>
-   </section>
+  <section className="pt-10">
+    <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Spot an error or want to reach out?</h2>
+    <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+      Rates, circulars, and product prices change. If you catch an outdated figure or want a specific question covered cleanly, write to us directly.
+    </p>
+    <p className="mt-4">
+      <a href="mailto:team.hellomacha@gmail.com" className="inline-flex min-h-12 items-center font-semibold text-[var(--brand-red)] hover:underline">
+        team.hellomacha@gmail.com
+      </a>
+    </p>
+  </section>
 
 </div>

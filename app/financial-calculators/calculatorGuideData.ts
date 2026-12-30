@@ -2678,7 +2678,7 @@ export function getCalculatorExtendedGuide(calculator: CalculatorDefinition): Ca
       { option: 'Direct Equity / Index Mutual Funds', summary: 'Targets 10%–12%+ long-term growth with 12.5% LTCG tax above ₹1.25 lakh/year; ideal for 7–30 year goals.', bestFor: 'Inflation-beating retirement and child goals' },
       { option: 'PPF / EPF / SSY (EEE Debt)', summary: 'Government-backed 7.1%–8.25% tax-free compounding with sovereign safety and long lock-in discipline.', bestFor: 'Tax-free debt foundation inside balanced portfolios' },
       { option: 'Bank Fixed Deposits / RDs', summary: 'Predictable quarterly-compounded returns insured up to ₹5L per bank by DICGC, though interest taxes yearly at slab rate.', bestFor: 'Emergency reserves and 1–3 year targets' },
-      { option: 'Step-Up Automated Investing', summary: 'Increasing monthly contributions 8%–10% every appraisal year unlocks huge extra compounding without squeezing Year 1 salary.', bestFor: 'Salaried earners growing income annually' },
+      { option: 'Step-Up Automated Investing', summary: 'Increasing monthly contributions 8%–10% every appraisal year adds substantial extra compounding without squeezing Year 1 salary.', bestFor: 'Salaried earners growing income annually' },
     ],
   }
 }

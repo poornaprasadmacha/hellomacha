@@ -36,21 +36,16 @@ export default function CalculatorsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9">
-      <section className="mb-8 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
-        <nav className="mb-4 text-xs text-[var(--muted)]" aria-label="Breadcrumb">
+      <section className="mb-8 border-b border-[var(--line)] pb-7">
+        <nav className="mb-4 text-sm text-[var(--muted)] sm:text-xs" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[var(--brand-red)]">Home</Link>
           <span className="px-2">/</span>
           <span>Financial Calculators</span>
         </nav>
-        <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Financial calculators for clearer decisions</h1>
+        <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">Financial calculators built for real numbers</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Explore {coreCalculators.length + 1} core India &amp; personal finance calculators for SIPs, EPF, PPF, NPS, fixed deposits, home loans, emergency funds, and retirement, plus {additionalCalculators.length} specialized Indian scheme &amp; tax calculators below.
+          Run {coreCalculators.length + 1} core India &amp; personal finance calculators for SIPs, EPF, PPF, NPS, fixed deposits, home loans, emergency funds, and retirement, plus {additionalCalculators.length} specialized scheme &amp; tax tools below.
         </p>
-        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--muted)]">
-          <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">No sign-up required</span>
-          <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">India &amp; global scenarios</span>
-          <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2">Clear assumptions</span>
-        </div>
       </section>
 
       <section>
@@ -81,8 +76,8 @@ export default function CalculatorsPage() {
               {calculator.category ?? 'Personal finance'} · {calculator.region === 'United States' ? 'U.S.' : 'India'}
             </span>
             <h3 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{calculator.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{calculator.description}</p>
-            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-semibold text-[var(--brand-red)]">
+            <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{calculator.description}</p>
+            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[var(--brand-red)] sm:text-xs">
               Open calculator <FiArrowRight size={13} />
             </span>
           </Link>
@@ -90,15 +85,15 @@ export default function CalculatorsPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
-        <h2 className="font-heading text-xl font-bold text-[var(--ink)]">Specialized &amp; quick utility calculators ({additionalCalculators.length})</h2>
-        <p className="mt-1 text-sm text-[var(--muted)]">Additional formula tools for India schemes (SSY, APY, SCSS, HRA, Gratuity, TDS) and specific scenarios.</p>
+      <section className="mt-12 border-t border-[var(--line)] pt-8">
+        <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Specialized &amp; quick utility calculators ({additionalCalculators.length})</h2>
+        <p className="mt-1 text-base text-[var(--muted)] sm:text-sm">Scheme and tax tools for SSY, APY, SCSS, HRA, Gratuity, TDS, and business financing.</p>
         <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {additionalCalculators.map((calculator) => (
             <Link
               key={calculator.slug}
               href={`/financial-calculators/${calculator.slug}`}
-              className="flex items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--page)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)]"
+              className="flex min-h-12 items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-base font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)]/60 hover:text-[var(--brand-red)] sm:text-sm"
             >
               <span className="truncate">{calculator.title}</span>
               <span className="shrink-0 text-xs text-[var(--muted)]">{calculator.region === 'United States' ? 'U.S.' : 'India'}</span>
@@ -107,12 +102,12 @@ export default function CalculatorsPage() {
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Why use financial calculators?</h2>
-        <div className="prose prose-sm mt-4 max-w-none text-[var(--muted)]">
-          <p>Financial calculators turn vague goals into concrete numbers. They help you answer questions like: How much should I invest monthly to reach ₹1 crore in 15 years? What will my expenses look like after 20 years of inflation? How long will my retirement corpus last if I withdraw ₹50,000 monthly?</p>
-          <p>Each calculator uses a financial formula and clearly shows the inputs behind its estimate. Change one variable at a time to compare scenarios such as different returns, timelines, or monthly contributions.</p>
-          <p><strong>Use results as estimates, not promises.</strong> Taxes, fees, product terms, and market conditions may change what happens in practice. Review the assumptions and seek qualified advice for decisions specific to you.</p>
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
+        <h2 className="text-xl font-bold text-[var(--ink)]">Why run these numbers before committing?</h2>
+        <div className="mt-4 space-y-3 text-base leading-relaxed text-[var(--muted)]">
+          <p>Calculators replace guesswork with exact rupees: how much monthly SIP gets you to ₹1 crore in 15 years, what 6% inflation does to expenses over two decades, or how much interest an extra annual prepayment removes from your home loan.</p>
+          <p>Change one input at a time—such as cutting assumed returns by 2% or shortening a loan by 3 years—to test whether your budget holds up comfortably in realistic scenarios.</p>
+          <p><strong>Treat estimates as planning guides, not promises.</strong> Verify bank spreads, mutual fund expense ratios, taxes, and official scheme circulars before signing or investing.</p>
         </div>
       </section>
     </div>

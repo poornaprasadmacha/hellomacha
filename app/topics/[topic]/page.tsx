@@ -93,7 +93,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
     finance: [
       { title: 'Budgeting & Expense Tracking', description: 'Build a realistic budget using the 50/30/20 rule or zero-based budgeting. Track every rupee to identify leaks and redirect money toward goals.' },
       { title: 'Emergency Fund', description: 'Save 6–12 months of essential expenses in a liquid, accessible account. This buffer protects you from income shocks and prevents high-interest debt.' },
-      { title: 'Insurance First', description: 'Buy adequate term life insurance (10–15× annual income) and comprehensive health cover before investing. Insurance protects your wealth-building journey.' },
+      { title: 'Insurance First', description: 'Buy adequate term life insurance (10–15× annual income) and family health cover before investing. Insurance protects your wealth-building journey.' },
       { title: 'Goal-Based Investing', description: 'Match each financial goal (house, education, retirement) to the right asset class and time horizon. Avoid one-size-fits-all approaches.' },
       { title: 'Tax-Efficient Planning', description: 'Use deductions (80C, 80D, NPS), choose tax-efficient instruments, and understand capital gains rules to keep more of your returns.' },
       { title: 'Debt Management', description: 'Prioritize high-interest debt repayment. Use the avalanche method (highest rate first) or snowball method (smallest balance first) based on what keeps you motivated.' },
@@ -191,9 +191,9 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">{definition.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{definition.description}</p>
 
-      <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">What this topic covers</h2>
-        <div className="mt-4 prose prose-sm max-w-none text-[var(--muted)]">
+        <div className="mt-4 prose prose-sm max-w-none text-base leading-relaxed text-[var(--muted)]">
           <p>{definition.longDescription}</p>
         </div>
       </section>
@@ -202,17 +202,17 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         <h2 className="mb-5 text-2xl font-bold text-[var(--ink)]">Key concepts</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {keyConcepts[topic]?.map((concept, idx) => (
-            <article key={idx} className="border border-[var(--line)] bg-white p-5">
+            <article key={idx} className="border border-[var(--line)] bg-[var(--surface)] p-5">
               <h3 className="font-semibold text-[var(--ink)]">{concept.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{concept.description}</p>
+              <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{concept.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">Common questions</h2>
-        <div className="mt-5 space-y-5 text-sm leading-relaxed text-[var(--muted)]">
+        <div className="mt-5 space-y-5 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
           {commonQuestions[topic]?.map((faq, idx) => (
             <div key={idx}>
               <h3 className="font-semibold text-[var(--ink)]">{faq.question}</h3>
@@ -227,14 +227,14 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         {articles.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2">
             {articles.map((article) => (
-              <article key={article.slug} className="border border-[var(--line)] bg-white p-5">
-                {formatArticleDate(article.date) && (
-                  <p className="text-xs text-[var(--muted)]">{formatArticleDate(article.date)}</p>
-                )}
-                <h3 className="mt-2 text-xl font-bold text-[var(--ink)]">
+              <article key={article.slug} className="border border-[var(--line)] bg-[var(--surface)] p-5">
+                <h3 className="text-xl font-bold text-[var(--ink)]">
                   <Link href={`/${article.slug}`} className="hover:text-[var(--brand-red)]">{article.title}</Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{article.description}</p>
+                <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{article.description}</p>
+                {formatArticleDate(article.date) && (
+                  <p className="mt-3 text-sm text-[var(--muted)] sm:text-xs">{formatArticleDate(article.date)}</p>
+                )}
               </article>
             ))}
           </div>
@@ -247,7 +247,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         <h2 className="mb-5 text-2xl font-bold text-[var(--ink)]">Explore related topics</h2>
         <div className="flex flex-wrap gap-3">
           {topics.filter((t) => t.slug !== topic).map((t) => (
-            <Link key={t.slug} href={`/topics/${t.slug}`} className="rounded-lg border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
+            <Link key={t.slug} href={`/topics/${t.slug}`} className="inline-flex min-h-12 items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-base font-medium text-[var(--ink)] hover:border-[var(--brand-red)] hover:text-[var(--brand-red)] sm:text-sm">
               {t.name}
             </Link>
           ))}

@@ -39,7 +39,7 @@ export default function CookieConsent() {
       id="cookie-consent-banner"
       role="dialog"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--line)] bg-white/95 p-4 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-sm"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--line)] bg-[var(--surface)] p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl text-base text-[var(--ink)] sm:text-sm">
@@ -53,14 +53,14 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => saveConsent('rejected')}
-            className="min-h-12 min-w-[48px] rounded-full border border-[var(--line)] px-5 py-2.5 text-base font-medium text-[var(--ink)] transition hover:bg-gray-50 sm:text-sm"
+            className="min-h-12 min-w-[48px] rounded-lg border border-[var(--line)] bg-[var(--page)] px-5 py-2.5 text-base font-medium text-[var(--ink)] transition hover:bg-[var(--surface-hover)] sm:text-sm"
           >
             Reject
           </button>
           <button
             type="button"
             onClick={() => saveConsent('accepted')}
-            className="min-h-12 min-w-[48px] rounded-full bg-[var(--brand-red)] px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 sm:text-sm"
+            className="min-h-12 min-w-[48px] rounded-lg bg-[var(--brand-red)] px-5 py-2.5 text-base font-semibold text-white transition hover:bg-[var(--brand-red-dark)] sm:text-sm"
           >
             Accept
           </button>

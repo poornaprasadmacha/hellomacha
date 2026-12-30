@@ -158,96 +158,98 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
       <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">{profile.name}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{profile.focus}</p>
 
-      <section className="mt-10 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">About the author</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{profile.bio}</p>
-      </section>
+      <div className="mt-10 divide-y divide-[var(--line)] border-t border-[var(--line)]">
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">About the author</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{profile.bio}</p>
+        </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Writing philosophy</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{profile.philosophy}</p>
-      </section>
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">Writing philosophy</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{profile.philosophy}</p>
+        </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Focus areas</h2>
-        <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-[var(--muted)] sm:grid-cols-2">
-          {profile.articles.map((area) => <li key={area}>{area}</li>)}
-        </ul>
-      </section>
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">Focus areas</h2>
+          <ul className="mt-4 grid gap-3 text-base leading-relaxed text-[var(--muted)] sm:grid-cols-2 sm:text-sm">
+            {profile.articles.map((area) => <li key={area}>{area}</li>)}
+          </ul>
+        </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">What to expect from our guides</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{profile.expectations}</p>
-        <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
-          <li className="flex gap-3">
-            <span className="font-semibold text-[var(--brand-red)]">Source-first</span>
-            <span>Primary and official sources are cited wherever facts, rates, or rules are stated.</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-semibold text-[var(--brand-red)]">India context</span>
-            <span>Every guide is written for Indian readers, with local prices, schemes, and regulations in mind.</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-semibold text-[var(--brand-red)]">Kept current</span>
-            <span>Articles are updated when facts, rules, or prices change, and corrections are welcomed.</span>
-          </li>
-        </ul>
-      </section>
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">What to expect from our guides</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{profile.expectations}</p>
+          <ul className="mt-5 space-y-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
+            <li className="flex gap-3">
+              <span className="font-semibold text-[var(--brand-red)]">Source-first</span>
+              <span>Primary and official sources are cited wherever facts, rates, or rules are stated.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-semibold text-[var(--brand-red)]">India context</span>
+              <span>Every guide is written for Indian readers, with local prices, schemes, and regulations in mind.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-semibold text-[var(--brand-red)]">Kept current</span>
+              <span>Articles are updated when facts, rules, or prices change, and corrections are welcomed.</span>
+            </li>
+          </ul>
+        </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Recent published guides</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-          Browse verified articles researched and published under {profile.name}&apos;s byline on HelloMacha.
-        </p>
-        {recentArticles.length > 0 ? (
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {recentArticles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/${article.slug}`}
-                className="group rounded-lg border border-[var(--line)] bg-[var(--page)] p-4 transition hover:border-[var(--brand-red)]"
-              >
-                <p className="text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--brand-red)]">{article.title}</p>
-                {article.description && (
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--muted)]">{article.description}</p>
-                )}
-              </Link>
-            ))}
-          </div>
-        ) : (
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">Recent published guides</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
+            Browse verified articles researched and published under {profile.name}&apos;s byline on HelloMacha.
+          </p>
+          {recentArticles.length > 0 ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {recentArticles.map((article) => (
+                <Link
+                  key={article.slug}
+                  href={`/${article.slug}`}
+                  className="group rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 transition hover:border-[var(--brand-red)]"
+                >
+                  <p className="text-base font-semibold text-[var(--ink)] group-hover:text-[var(--brand-red)] sm:text-sm">{article.title}</p>
+                  {article.description && (
+                    <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[var(--muted)] sm:text-xs">{article.description}</p>
+                  )}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {profile.topics.map((topic) => (
+                <Link key={topic.href} href={topic.href} className="inline-flex min-h-12 items-center border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-base font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)] sm:text-sm">
+                  {topic.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">Articles by topic</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
+            Explore the topic libraries and categories covered by {profile.name}.
+          </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {profile.topics.map((topic) => (
-              <Link key={topic.href} href={topic.href} className="border border-[var(--line)] px-4 py-3 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
+              <Link key={topic.href} href={topic.href} className="inline-flex min-h-12 items-center border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-base font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)] sm:text-sm">
                 {topic.label}
               </Link>
             ))}
           </div>
-        )}
-      </section>
+        </section>
 
-      <section className="mt-8 border border-[var(--line)] bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-[var(--ink)]">Articles by topic</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-          Explore the topic libraries and categories covered by {profile.name}.
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {profile.topics.map((topic) => (
-            <Link key={topic.href} href={topic.href} className="border border-[var(--line)] px-4 py-3 text-sm font-medium text-[var(--ink)] transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]">
-              {topic.label}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-8 rounded-xl border border-[var(--line)] bg-white p-6">
-        <h2 className="text-xl font-bold text-[var(--ink)]">How we work</h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-          Every article on HelloMacha follows our editorial policy. We use primary and official sources wherever possible, label estimates and assumptions, and update content when facts, rules, or prices change.
-        </p>
-        <Link href="/editorial-policy" className="mt-4 inline-block text-sm font-semibold text-[var(--brand-red)] hover:underline">
-          Read our editorial policy
-        </Link>
-      </section>
+        <section className="py-8">
+          <h2 className="text-xl font-bold text-[var(--ink)]">How we work</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-sm">
+            Every article on HelloMacha follows our editorial policy. We use primary and official sources wherever possible, label estimates and assumptions, and update content when facts, rules, or prices change.
+          </p>
+          <Link href="/editorial-policy" className="mt-3 inline-flex min-h-12 items-center text-base font-semibold text-[var(--brand-red)] hover:underline sm:text-sm">
+            Read our editorial policy
+          </Link>
+        </section>
+      </div>
 
       <p className="mt-8 text-sm text-[var(--muted)]">
         Have questions or corrections for {profile.name}?{' '}

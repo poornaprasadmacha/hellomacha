@@ -123,76 +123,76 @@ export default function LearnClient({ articles }: LearnClientProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Pathway 1 */}
-          <div className="border border-[#e6e6e6] bg-white p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
+          <div className="border border-[var(--line)] bg-[var(--surface)] p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
             <div>
-              <div className="w-10 h-10 bg-[#fdf2f2] text-[var(--brand-red)] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 bg-[var(--surface-hover)] text-[var(--brand-red)] flex items-center justify-center mb-4">
                 <FiDollarSign size={20} />
               </div>
               <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Personal Finance</h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4 sm:text-xs">
                 Master the 5-4-3-2-1 rule, compounding wealth, mutual funds, and smart budgeting.
               </p>
             </div>
             <Link
               href="/topics/finance"
-              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
+              className="text-sm font-semibold text-[var(--brand-red)] inline-flex min-h-12 items-center gap-1 hover:underline sm:text-xs"
             >
               Explore Finance Guides <FiArrowRight size={12} />
             </Link>
           </div>
 
           {/* Pathway 2 */}
-          <div className="border border-[#e6e6e6] bg-white p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
+          <div className="border border-[var(--line)] bg-[var(--surface)] p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
             <div>
-              <div className="w-10 h-10 bg-[#fdf2f2] text-[var(--brand-red)] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 bg-[var(--surface-hover)] text-[var(--brand-red)] flex items-center justify-center mb-4">
                 <FiHome size={20} />
               </div>
-              <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Real Estate & Loans</h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
-                Buying land on low salary, interest reduction hacks, and debt strategies.
+              <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Real Estate &amp; Loans</h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4 sm:text-xs">
+                Buying land on low salary, interest reduction tips, and debt strategies.
               </p>
             </div>
             <Link
               href="/topics/loans"
-              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
+              className="text-sm font-semibold text-[var(--brand-red)] inline-flex min-h-12 items-center gap-1 hover:underline sm:text-xs"
             >
-              Explore Loans & Debt <FiArrowRight size={12} />
+              Explore Loans &amp; Debt <FiArrowRight size={12} />
             </Link>
           </div>
 
           {/* Pathway 3 */}
-          <div className="border border-[#e6e6e6] bg-white p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
+          <div className="border border-[var(--line)] bg-[var(--surface)] p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
             <div>
-              <div className="w-10 h-10 bg-[#fdf2f2] text-[var(--brand-red)] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 bg-[var(--surface-hover)] text-[var(--brand-red)] flex items-center justify-center mb-4">
                 <FiBriefcase size={20} />
               </div>
               <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Business Strategy</h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
-                21 powerful business strategies, pricing tactics, and real founder success stories.
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4 sm:text-xs">
+                21 practical business strategies, pricing rules, and real founder lessons.
               </p>
             </div>
             <button
               onClick={() => setSelectedCategory('Business')}
-              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
+              className="text-sm font-semibold text-[var(--brand-red)] inline-flex min-h-12 items-center gap-1 hover:underline sm:text-xs"
             >
               Explore Business <FiArrowRight size={12} />
             </button>
           </div>
 
           {/* Pathway 4 */}
-          <div className="border border-[#e6e6e6] bg-white p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
+          <div className="border border-[var(--line)] bg-[var(--surface)] p-5 flex flex-col justify-between hover:border-[var(--brand-red)] transition">
             <div>
-              <div className="w-10 h-10 bg-[#fdf2f2] text-[var(--brand-red)] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 bg-[var(--surface-hover)] text-[var(--brand-red)] flex items-center justify-center mb-4">
                 <FiCpu size={20} />
               </div>
-              <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Tech & Smart Buying</h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
+              <h3 className="font-bold text-lg mb-2 text-[var(--ink)]">Tech &amp; Smart Buying</h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4 sm:text-xs">
                 Best laptops under ₹50,000, dishwashers for Indian kitchens, and appliance guides.
               </p>
             </div>
             <button
               onClick={() => setSelectedCategory('Tech & Lifestyle')}
-              className="text-xs font-semibold text-[var(--brand-red)] inline-flex min-h-10 items-center gap-1 hover:underline"
+              className="text-sm font-semibold text-[var(--brand-red)] inline-flex min-h-12 items-center gap-1 hover:underline sm:text-xs"
             >
               Explore Tech Guides <FiArrowRight size={12} />
             </button>
@@ -209,12 +209,12 @@ export default function LearnClient({ articles }: LearnClientProps) {
           Explore practical guides on mutual funds, retirement planning, tax compliance and Indian government schemes.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <Link href="/topics/finance" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Personal Finance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
-          <Link href="/topics/mutual-funds" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Mutual Funds & SIPs <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
-          <Link href="/topics/retirement" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Retirement Planning <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
-          <Link href="/topics/loans" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Loans & Debt <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
-          <Link href="/topics/tax" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Tax & Compliance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
-          <Link href="/topics/government-schemes" className="border border-[#e6e6e6] bg-white p-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition">Government Schemes <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/finance" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Personal Finance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/mutual-funds" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Mutual Funds &amp; SIPs <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/retirement" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Retirement Planning <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/loans" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Loans &amp; Debt <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/tax" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Tax &amp; Compliance <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
+          <Link href="/topics/government-schemes" className="inline-flex min-h-12 items-center justify-between border border-[var(--line)] bg-[var(--surface)] p-4 text-base font-semibold text-[var(--ink)] hover:border-[var(--brand-red)] transition sm:text-sm">Government Schemes <FiArrowRight className="inline ml-1 text-[var(--brand-red)]" /></Link>
         </div>
       </section>
       {/* --- INTERACTIVE SIP CALCULATOR --- */}
@@ -395,7 +395,7 @@ export default function LearnClient({ articles }: LearnClientProps) {
               >
                 <div>
                   {article.thumbnail && (
-                    <div className="w-full h-40 overflow-hidden mb-4 bg-gray-100 border border-[#f0f0f0]">
+                    <div className="w-full h-40 overflow-hidden mb-4 bg-[var(--surface-hover)] border border-[var(--line)]">
                       <img
                         src={article.thumbnail}
                         width={640}
@@ -407,7 +407,15 @@ export default function LearnClient({ articles }: LearnClientProps) {
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                  <h3 className="font-bold text-base text-[var(--ink)] group-hover:text-[var(--brand-red)] transition mb-2 line-clamp-2">
+                    <Link href={`/${article.slug}`}>{article.title}</Link>
+                  </h3>
+
+                  <p className="text-sm text-[var(--muted)] leading-relaxed line-clamp-3 mb-3 sm:text-xs">
+                    {article.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span className="text-xs font-semibold text-[var(--brand-red)]">
                       {article.category}
                     </span>
@@ -418,14 +426,6 @@ export default function LearnClient({ articles }: LearnClientProps) {
                       </>
                     )}
                   </div>
-
-                  <h3 className="font-bold text-base text-[var(--ink)] group-hover:text-[var(--brand-red)] transition mb-2 line-clamp-2">
-                    <Link href={`/${article.slug}`}>{article.title}</Link>
-                  </h3>
-
-                  <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-3 mb-4">
-                    {article.description}
-                  </p>
                 </div>
 
                 <Link

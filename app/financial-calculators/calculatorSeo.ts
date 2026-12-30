@@ -362,7 +362,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   retirement: [
     { question: 'How does this Retirement Planner estimate your target corpus?', answer: 'It inflates your current monthly expenses to your retirement age and multiplies annual future spending by 25 (representing a 4% initial withdrawal baseline).' },
     { question: 'Why does retirement corpus jump sharply when inflation changes by 1%?', answer: 'Over 20 to 30 years, compounding 6% versus 7% inflation widens future living costs significantly, requiring a larger starting corpus.' },
-    { question: 'Should I depend solely on EPF or PPF for retirement?', answer: 'EPF and PPF provide crucial safe debt stability, though adding equity mutual funds or NPS equity allocation helps long-term growth beat lifestyle inflation.' },
+    { question: 'Should I depend solely on EPF or PPF for retirement?', answer: 'EPF and PPF provide steady, government-backed debt stability, though adding equity mutual funds or NPS equity allocation helps long-term growth beat lifestyle inflation.' },
     { question: 'What happens to taxes after retirement begins?', answer: 'Payouts from annuities, FDs, and post-retirement mutual fund SWPs face different tax treatments; plan withdrawal buckets carefully.' },
   ],
   swp: [
@@ -595,7 +595,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What is the difference between Lean, Standard, and Fat FIRE?', answer: 'Standard FIRE targets 25× annual expenses (4% withdrawal rate), Lean FIRE trims lifestyle toward ~20×, and Fat FIRE budgets 35×–50× for generous discretionary cushion and medical buffer.' },
     { question: 'What does Coast FIRE mean in this calculator?', answer: 'Coast FIRE is the corpus needed at a younger age so that even without fresh monthly savings, compound growth carries your portfolio to full retirement by target age.' },
     { question: 'Is the 4% Western withdrawal rule safe for a 40-year Indian retirement?', answer: 'Higher Indian inflation (6%–7%) leads many Indian planners to model safer 3% to 3.5% initial withdrawal rates (28×–33× expenses) for early retirees.' },
-    { question: 'Does FIRE include medical emergencies separately?', answer: 'Always maintain comprehensive family health insurance and an emergency buffer outside your FIRE withdrawal portfolio.' },
+    { question: 'Does FIRE include medical emergencies separately?', answer: 'Always maintain standalone family health insurance and an emergency buffer outside your FIRE withdrawal portfolio.' },
   ],
   'flat-vs-reducing-rate-calculator': [
     { question: 'Why does a 10% Flat Rate cost nearly as much as an 18% Reducing Balance loan?', answer: 'Because flat-rate lenders charge interest on the entire original principal every single month, even after you have repaid half the loan.' },
@@ -632,7 +632,7 @@ function getCategorySupplementalFaqs(calculator: CalculatorDefinition): Calculat
     {
       question: `What CIBIL score, KYC, or documents matter before acting on ${name} numbers?`,
       answer: category.includes('loan')
-        ? `For most Indian bank loans, maintaining a 750+ CIBIL score, low credit utilization under 30%, clean 6-month salary/bank statements, PAN, Aadhaar KYC, and Form 16 helps unlock lower interest spreads and zero hidden flat-rate markups.`
+        ? `For most Indian bank loans, maintaining a 750+ CIBIL score, low credit utilization under 30%, clean 6-month salary/bank statements, PAN, Aadhaar KYC, and Form 16 helps qualify for lower interest spreads and avoids hidden flat-rate markups.`
         : `Keep PAN, Aadhaar e-KYC, updated bank account IFSC, and family nominee details verified on every account or mutual fund folio—updated nomination prevents avoidable legal delays for dependants later.`,
     },
     {

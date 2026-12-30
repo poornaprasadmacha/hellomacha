@@ -933,11 +933,11 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
       <section className="mb-6 border-b border-[var(--line)] pb-6 sm:pb-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-[var(--brand-red)]">
-              {calculator.category} · {calculator.region === 'United States' ? 'U.S. Finance Tool' : 'India Personal Finance Tool'}
-            </p>
-            <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">{calculator.title}</h1>
+            <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">{calculator.title}</h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted)]">{editorialGuide.intro}</p>
+            <p className="mt-2.5 text-sm font-medium text-[var(--muted)] sm:text-xs">
+              Category: <span className="text-[var(--brand-red)]">{calculator.category}</span> · {calculator.region === 'United States' ? 'U.S. scenario model' : 'India rupee calculation'}
+            </p>
           </div>
           <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--brand-red)] sm:flex">
             <IconComponent size={26} aria-hidden="true" />
@@ -1226,21 +1226,21 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
 
         <section className="py-8">
           <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">How to interpret your {calculator.title} results</h2>
-          <div className="mt-4 grid gap-5 md:grid-cols-3 text-sm leading-relaxed text-[var(--muted)]">
-            <div className="border-l-2 border-[var(--brand-red)] pl-4">
+          <div className="mt-5 grid gap-5 md:grid-cols-3 text-sm leading-relaxed text-[var(--muted)]">
+            <div className="border-t-2 border-[var(--line)] pt-3.5">
               <p className="font-semibold text-[var(--ink)]">1. Run a downside stress test</p>
-              <p className="mt-1">Lower assumed returns by 2% or raise borrowing interest by 1% above to confirm your monthly household budget still works comfortably.</p>
+              <p className="mt-1.5">Lower assumed returns by 2% or raise borrowing interest by 1% above to confirm your monthly household budget still works comfortably.</p>
             </div>
-            <div className="border-l-2 border-[var(--brand-red)] pl-4">
+            <div className="border-t-2 border-[var(--line)] pt-3.5">
               <p className="font-semibold text-[var(--ink)]">2. Adjust for tax and inflation</p>
-              <p className="mt-1">Headline numbers in any {calculator.title.toLowerCase()} are pre-tax unless specified—apply your slab rate or capital gains rules and 6% Indian inflation.</p>
+              <p className="mt-1.5">Headline numbers in any {calculator.title.toLowerCase()} are pre-tax unless specified—apply your slab rate or capital gains rules and 6% Indian inflation.</p>
             </div>
-            <div className="border-l-2 border-[var(--brand-red)] pl-4">
+            <div className="border-t-2 border-[var(--line)] pt-3.5">
               <p className="font-semibold text-[var(--ink)]">3. Protect short-term liquidity first</p>
-              <p className="mt-1">Before locking money into long tenures or big EMIs, verify 6 months of essential household expenses sit accessible in bank FDs or liquid funds.</p>
+              <p className="mt-1.5">Before locking money into long tenures or big EMIs, verify 6 months of essential household expenses sit accessible in bank FDs or liquid funds.</p>
             </div>
           </div>
-          <div className="mt-6 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 text-sm leading-relaxed text-[var(--muted)]">
+          <div className="mt-6 border-t border-[var(--line)] pt-5 text-sm leading-relaxed text-[var(--muted)]">
             <h3 className="text-base font-bold text-[var(--ink)]">Review cadence and practical governance for Indian households</h3>
             <p className="mt-2">
               Good personal finance is built on calm periodic reviews rather than daily tinkering. After running your numbers inside this {calculator.title}, lock a quarterly reminder to reconcile actual bank statements, mutual fund folios, or loan balances against your original plan. Whenever RBI repo rate announcements shift deposit or loan spreads, re-test your inputs in seconds so surplus cash works efficiently without adding unnecessary risk. Keep digital copies of KYC records, policy schedules, Form 26AS/AIS statements, and nominee confirmations organized in one shared family folder.
@@ -1251,9 +1251,9 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
         <section className="py-8 grid gap-8 lg:grid-cols-2">
           <div>
             <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{extendedGuide.checklistTitle}</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
+            <ul className="mt-4 divide-y divide-[var(--line)] text-sm leading-relaxed text-[var(--muted)]">
               {extendedGuide.checklistItems.map((item) => (
-                <li key={item.label} className="border-l-2 border-[var(--line)] pl-3.5">
+                <li key={item.label} className="py-3 first:pt-0">
                   <span className="font-semibold text-[var(--ink)]">{item.label}:</span> {item.detail}
                 </li>
               ))}
@@ -1261,15 +1261,15 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           </div>
           <div>
             <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{extendedGuide.comparisonTitle}</h2>
-            <div className="mt-4 space-y-3">
+            <dl className="mt-4 divide-y divide-[var(--line)] text-sm">
               {extendedGuide.comparisonItems.map((item) => (
-                <div key={item.option} className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 text-sm">
-                  <p className="font-semibold text-[var(--ink)]">{item.option}</p>
-                  <p className="mt-1 leading-relaxed text-[var(--muted)]">{item.summary}</p>
-                  <p className="mt-1.5 text-xs font-medium text-[var(--brand-red)]">Best for: {item.bestFor}</p>
+                <div key={item.option} className="py-3.5 first:pt-0">
+                  <dt className="font-semibold text-[var(--ink)]">{item.option}</dt>
+                  <dd className="mt-1 leading-relaxed text-[var(--muted)]">{item.summary}</dd>
+                  <dd className="mt-1 text-xs font-medium text-[var(--brand-red)]">Best for: {item.bestFor}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
