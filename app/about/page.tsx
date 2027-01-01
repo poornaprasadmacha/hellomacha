@@ -65,7 +65,7 @@ export default function AboutPage() {
 
         <h2 className="mb-4 text-xl font-bold text-[var(--ink)]">How we research &amp; verify facts</h2>
         <p className="mb-4 text-base leading-relaxed text-[var(--muted)]">
-          Every financial, tax, and technology guide on HelloMacha is researched using primary Indian sources before publication—including Reserve Bank of India (RBI) circulars, Income Tax India provisions (including the Income-tax Act, 2025 updates), SEBI investor disclosures, AMFI distributor records, EPFO notifications, and official bank or product specification sheets.
+          Every financial, tax, and technology guide on HelloMacha is researched using primary Indian sources before publication - including Reserve Bank of India (RBI) circulars, Income Tax India provisions (including the Income-tax Act, 2025 updates), SEBI investor disclosures, AMFI distributor records, EPFO notifications, and official bank or product specification sheets.
         </p>
         <p className="mb-6 text-base leading-relaxed text-[var(--muted)]">
           Where we test an app, financial tool, or software workflow ourselves, we state clearly what we paid for, how it worked on real inputs, and any limitations we observed. We never accept payment to hide downsides or invent guaranteed return numbers.

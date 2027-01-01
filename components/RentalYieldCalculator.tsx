@@ -178,7 +178,7 @@ export default function RentalYieldCalculator() {
                 Price-to-rent ratio
               </th>
               <td className="px-4 py-2.5 font-semibold text-[var(--ink)]">
-                {priceToRentRatio > 0 ? `${priceToRentRatio.toFixed(1)} years` : '—'}
+                {priceToRentRatio > 0 ? `${priceToRentRatio.toFixed(1)} years` : '-'}
               </td>
             </tr>
           </tbody>

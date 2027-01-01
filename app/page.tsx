@@ -108,7 +108,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-5">
           <h2 className="font-heading text-3xl font-semibold text-[var(--ink)] sm:text-4xl">Why HelloMacha</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-            We exist to help Indian families make better money and buying choices without guessing. Every guide starts from primary records — RBI circulars, SEBI rules, the Income Tax Act, government portals, and manufacturer specs — explained in plain language.
+            We exist to help Indian families make better money and buying choices without guessing. Every guide starts from primary records - RBI circulars, SEBI rules, the Income Tax Act, government portals, and manufacturer specs - explained in plain language.
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
             From EPF rules and mutual fund taxes to bank FDs, home loans, and appliances, we cover decisions that actually hit your monthly budget, and update pages when rates or rules change.
@@ -117,7 +117,7 @@ export default function HomePage() {
             <div className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
               <dt className="text-base font-bold text-[var(--ink)]">Source-first writing</dt>
               <dd className="text-base leading-relaxed text-[var(--muted)]">
-                Every claim links back to primary documents — RBI notices, SEBI guidelines, tax circulars, and manufacturer datasheets — so you can verify numbers yourself.
+                Every claim links back to primary documents - RBI notices, SEBI guidelines, tax circulars, and manufacturer datasheets - so you can verify numbers yourself.
               </dd>
             </div>
             <div className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">

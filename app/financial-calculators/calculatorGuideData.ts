@@ -48,7 +48,7 @@ export interface CalculatorExtendedGuide {
 }
 
 function fmtMoney(value: number, currency: 'INR' | 'USD' = 'INR'): string {
-  if (!Number.isFinite(value)) return '—'
+  if (!Number.isFinite(value)) return '-'
   return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-IN', {
     style: 'currency',
     currency,
@@ -57,7 +57,7 @@ function fmtMoney(value: number, currency: 'INR' | 'USD' = 'INR'): string {
 }
 
 function fmtNum(value: number, suffix = ''): string {
-  if (!Number.isFinite(value)) return '—'
+  if (!Number.isFinite(value)) return '-'
   return `${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}${suffix}`
 }
 
@@ -371,7 +371,7 @@ export function getCalculatorFormula(calculator: CalculatorDefinition): Calculat
         { symbol: 'n', meaning: 'Total monthly EMIs (loan years × 12)' },
       ],
       explanation:
-        'Early EMIs pay mostly interest while later EMIs retire principal faster—making early partial prepayments highly effective at cutting total interest.',
+        'Early EMIs pay mostly interest while later EMIs retire principal faster - making early partial prepayments highly effective at cutting total interest.',
     },
     rd: {
       expression: 'M = Monthly Deposit × Quarterly Compounding Factor over (n × 4) quarters',
@@ -468,7 +468,7 @@ export function getCalculatorFormula(calculator: CalculatorDefinition): Calculat
         { symbol: 'n', meaning: 'Total payout months across the annuity duration' },
       ],
       explanation:
-        'Annuities lock in certainty at the cost of inflation protection—always compare pre-tax guaranteed payouts against your post-tax expenses.',
+        'Annuities lock in certainty at the cost of inflation protection - always compare pre-tax guaranteed payouts against your post-tax expenses.',
     },
     'apr-calculator': {
       expression: 'True APR = Internal Rate equating Loan Proceeds (Loan − Fees) to Monthly EMI Stream',
@@ -588,7 +588,7 @@ export function buildCalculatorProjectionTable(
         const labels = ['Conservative', 'Your Base Plan', 'Optimistic']
         return [labels[idx], fmtNum(r, '% p.a.'), fmtMoney(sip, c), fmtMoney(sip * years * 12, c)]
       }),
-      caption: 'Lower return assumptions demand higher monthly savings—always stress-test goals at conservative rates.',
+      caption: 'Lower return assumptions demand higher monthly savings - always stress-test goals at conservative rates.',
     }
   }
 
@@ -721,7 +721,7 @@ export function buildCalculatorProjectionTable(
           ['Flat-Rate Loan', `${flatRate.toFixed(2)}% flat`, fmtMoney(flatEmi, c), fmtMoney(flatTotalInt, c)],
           ['Reducing-Balance Loan', `${rate.toFixed(2)}% p.a.`, fmtMoney(redEmi, c), fmtMoney(redTotalInt, c)],
         ],
-        caption: 'Always compare total interest paid—a lower flat rate often charges more interest than a higher reducing rate.',
+        caption: 'Always compare total interest paid - a lower flat rate often charges more interest than a higher reducing rate.',
       }
     }
     const tenureOptions = Array.from(
@@ -1192,12 +1192,12 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'A salaried earner invests ₹10,000/month in a Nifty 50 index fund for 15 years at 12% p.a.',
-      math: 'Total invested capital is ₹18,00,000, while projected wealth reaches roughly ₹50,45,760—over ₹32.45 lakh coming from compounded market returns.',
+      math: 'Total invested capital is ₹18,00,000, while projected wealth reaches roughly ₹50,45,760 - over ₹32.45 lakh coming from compounded market returns.',
       takeaway: 'Extending the same ₹10,000 SIP from 10 years to 15 years more than doubles final wealth because returns compound on top of earlier returns.',
     },
     mistakes: [
       'Expecting 18%–20% straight-line returns every year and underfunding real financial goals.',
-      'Pausing monthly SIPs during market corrections—the exact phase when your rupee buys extra fund units.',
+      'Pausing monthly SIPs during market corrections - the exact phase when your rupee buys extra fund units.',
       'Forgetting to account for 6%–7% Indian inflation before setting target corpus amounts.',
     ],
   },
@@ -1249,7 +1249,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Postponing a ₹10,000/month SIP at 12% p.a. by just 5 years inside a 20-year plan.',
-      math: 'Starting today builds ~₹99.91 lakh, whereas waiting 5 years drops your 20-year finish to ~₹50.45 lakh—a ₹49.4 lakh gap for saving only ₹6 lakh less.',
+      math: 'Starting today builds ~₹99.91 lakh, whereas waiting 5 years drops your 20-year finish to ~₹50.45 lakh - a ₹49.4 lakh gap for saving only ₹6 lakh less.',
       takeaway: 'Starting small today with ₹2,000–₹3,000 usually beats waiting five years to start a big SIP.',
     },
     mistakes: [
@@ -1390,7 +1390,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     example: {
       scenario: 'Distributing ₹50 lakh smoothly over 20 years at 7.5% annualized yield.',
       math: 'Monthly level withdrawal works out to roughly ₹40,280/month, totaling ₹96.67 lakh over 240 months.',
-      takeaway: 'Notice how payouts stay flat in rupee terms—build a parallel buffer if expenses grow 6% yearly.',
+      takeaway: 'Notice how payouts stay flat in rupee terms - build a parallel buffer if expenses grow 6% yearly.',
     },
     mistakes: [
       'Assuming a depleting level-payout schedule leaves leftover inheritance at year N.',
@@ -1417,7 +1417,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Matching a 20-year home loan with a ₹10,000/month parallel SIP earning 12% p.a.',
-      math: 'Total SIP corpus hits ~₹99.9 lakh—enough to recover decades of mortgage interest.',
+      math: 'Total SIP corpus hits ~₹99.9 lakh - enough to recover decades of mortgage interest.',
       takeaway: 'Never skip EMIs to invest; run parallel SIPs only from genuine monthly surplus after obligations.',
     },
     mistakes: [
@@ -1464,7 +1464,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Real Return = Nominal Return − Inflation',
-        body: 'A 7% FD during 6% inflation yields barely ~1% real return before tax—and can turn negative after 20%–30% slab taxes.',
+        body: 'A 7% FD during 6% inflation yields barely ~1% real return before tax - and can turn negative after 20%–30% slab taxes.',
       },
       {
         heading: 'Personal Lifestyle Inflation Differs From CPI',
@@ -1492,7 +1492,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'CAGR vs Absolute Return',
-        body: 'Doubling money (100% absolute gain) in 3 years equals a strong 25.99% CAGR, whereas doubling over 12 years is just 5.95% CAGR—less than a basic bank FD.',
+        body: 'Doubling money (100% absolute gain) in 3 years equals a strong 25.99% CAGR, whereas doubling over 12 years is just 5.95% CAGR - less than a basic bank FD.',
       },
       {
         heading: 'Use XIRR Instead of CAGR for Monthly SIPs',
@@ -1524,7 +1524,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'DICGC ₹5 Lakh Deposit Cover',
-        body: 'Scheduled commercial banks and small finance banks carry ₹5 lakh per depositor insurance under DICGC—spread oversized FDs across banks if chasing higher small-bank/NBFC yields.',
+        body: 'Scheduled commercial banks and small finance banks carry ₹5 lakh per depositor insurance under DICGC - spread oversized FDs across banks if chasing higher small-bank/NBFC yields.',
       },
     ],
     example: {
@@ -1552,7 +1552,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'Deposit Timing & 5-Year Extension Rules',
-        body: 'Interest calculates on the lowest balance between the 5th and month-end—deposit before April 5th for lumpsums. After 15 years you can extend in 5-year blocks with or without fresh deposits.',
+        body: 'Interest calculates on the lowest balance between the 5th and month-end - deposit before April 5th for lumpsums. After 15 years you can extend in 5-year blocks with or without fresh deposits.',
       },
     ],
     example: {
@@ -1632,7 +1632,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Zero Prepayment Penalty on Floating-Rate Retail Loans',
-        body: 'Under RBI rules, banks cannot levy foreclosure or part-prepayment penalties on floating-rate individual home loans—even paying just 1 extra EMI per year slashes years off a 20-year mortgage.',
+        body: 'Under RBI rules, banks cannot levy foreclosure or part-prepayment penalties on floating-rate individual home loans - even paying just 1 extra EMI per year slashes years off a 20-year mortgage.',
       },
       {
         heading: 'Repo-Linked Rate Resets & Spread Checks',
@@ -1669,7 +1669,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Household earning ₹1.5 lakh/month net with ₹15 lakh down payment and no existing EMIs.',
-      math: 'Keeping housing EMI under ₹55,000 supports roughly a ₹63 lakh loan—a ~₹78 lakh total property budget.',
+      math: 'Keeping housing EMI under ₹55,000 supports roughly a ₹63 lakh loan - a ~₹78 lakh total property budget.',
       takeaway: 'Leave at least 6 months of expenses liquid after handing over the down payment cheque.',
     },
     mistakes: [
@@ -1696,7 +1696,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Earning ₹90,000/month with ₹18,000 car EMI and ₹12,000 personal loan.',
-      math: 'DTI is 33.3%—manageable, though adding another ₹30,000 EMI pushes total debt service to 66.7%.',
+      math: 'DTI is 33.3% - manageable, though adding another ₹30,000 EMI pushes total debt service to 66.7%.',
       takeaway: 'Clear high-interest small loans before applying for a major mortgage.',
     },
     mistakes: [
@@ -1724,11 +1724,11 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Saving a 20% down payment (₹14 lakh) on a ₹70 lakh apartment by setting aside ₹40,000/month.',
-      math: 'Requires 35 months of dedicated saving—plus roughly ₹4–5 lakh separately for stamp duty and registration.',
+      math: 'Requires 35 months of dedicated saving - plus roughly ₹4–5 lakh separately for stamp duty and registration.',
       takeaway: 'Park near-term down-payment funds in FDs or liquid/arbitrage funds, not volatile small-cap equity.',
     },
     mistakes: [
-      'Borrowing a personal loan to fund the home down payment—doubling monthly debt pressure.',
+      'Borrowing a personal loan to fund the home down payment - doubling monthly debt pressure.',
       'Parking cash needed in 18 months inside small-cap funds that could dip right before agreement signing.',
     ],
   },
@@ -1747,12 +1747,12 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'Include Down-Payment Opportunity Cost',
-        body: 'Every ₹15 lakh locked upfront as down payment + registration stops earning 10%–12% in mutual funds—always count that foregone compounding inside ownership cost.',
+        body: 'Every ₹15 lakh locked upfront as down payment + registration stops earning 10%–12% in mutual funds - always count that foregone compounding inside ownership cost.',
       },
     ],
     example: {
       scenario: 'Renting at ₹28,000/month versus buying the same ₹80 lakh flat at 8.75% loan rate.',
-      math: 'Monthly ownership EMI + society dues easily exceed ₹60,000—making disciplined SIP investing of the difference ahead for short stays.',
+      math: 'Monthly ownership EMI + society dues easily exceed ₹60,000 - making disciplined SIP investing of the difference ahead for short stays.',
       takeaway: 'Never compare rent against EMI alone; factor down-payment opportunity cost, stamp duty, and repairs.',
     },
     mistakes: [
@@ -1774,12 +1774,12 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'Verify Reducing vs Flat Dealer Quotes',
-        body: 'Showroom finance desks frequently quote low flat-rate percentages—always verify reducing-balance APR and foreclosure penalties before signing.',
+        body: 'Showroom finance desks frequently quote low flat-rate percentages - always verify reducing-balance APR and foreclosure penalties before signing.',
       },
     ],
     example: {
       scenario: 'Financing ₹10 lakh at 9.5% p.a. over 4 years vs 7 years.',
-      math: '4-year total interest is ~₹2.06 lakh versus ₹3.73 lakh on 7 years—paying ₹1.67 lakh extra on a depreciating vehicle.',
+      math: '4-year total interest is ~₹2.06 lakh versus ₹3.73 lakh on 7 years - paying ₹1.67 lakh extra on a depreciating vehicle.',
       takeaway: 'Avoid 7-year car loans where resale value drops faster than outstanding loan balance.',
     },
     mistakes: [
@@ -1824,7 +1824,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Credit Risk Beyond Headline Coupon',
-        body: 'Corporate bonds offering 11%–13% carry credit/default risk—always inspect SEBI-regulated ratings and seniority before comparing against G-Secs.',
+        body: 'Corporate bonds offering 11%–13% carry credit/default risk - always inspect SEBI-regulated ratings and seniority before comparing against G-Secs.',
       },
       {
         heading: 'Taxation on Coupons & Capital Gains',
@@ -1851,7 +1851,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Nominal Rate vs Effective Annual Yield',
-        body: 'An 8% nominal rate compounded quarterly yields 8.24% effective annual return—always confirm compounding intervals when comparing products.',
+        body: 'An 8% nominal rate compounded quarterly yields 8.24% effective annual return - always confirm compounding intervals when comparing products.',
       },
       {
         heading: 'Why Time Beats Rate Jumps',
@@ -1860,7 +1860,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: '₹5 lakh growing at 8% p.a. over 10 years compounded quarterly vs annually.',
-      math: 'Quarterly hits ₹11,04,020 while annual ends at ₹10,79,462—earning ~₹24,558 extra from frequency alone.',
+      math: 'Quarterly hits ₹11,04,020 while annual ends at ₹10,79,462 - earning ~₹24,558 extra from frequency alone.',
       takeaway: 'Combine frequent compounding with uninterrupted holding years for maximum wealth effect.',
     },
     mistakes: [
@@ -1887,7 +1887,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Evaluating a guaranteed ₹20 lakh payout arriving in 15 years at an 8% discount rate.',
-      math: 'Present value equals just ₹6,30,483 today—making it easy to compare against investing right now.',
+      math: 'Present value equals just ₹6,30,483 today - making it easy to compare against investing right now.',
       takeaway: 'Always discount distant payouts back to present value before comparing financial policies.',
     },
     mistakes: [
@@ -1905,7 +1905,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Fully Taxable Annuity Cash Flow',
-        body: 'In India, pension income from annuity plans is taxed at your normal income slab rate in the year received—compare net after-tax income.',
+        body: 'In India, pension income from annuity plans is taxed at your normal income slab rate in the year received - compare net after-tax income.',
       },
       {
         heading: 'Joint-Life & Purchase-Price Return Options',
@@ -1932,7 +1932,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'RBI Key Fact Statement (KFS) Transparency',
-        body: 'RBI requires regulated lenders to disclose full APR inside a Key Fact Statement—always compare KFS APRs across banks rather than headline rates.',
+        body: 'RBI requires regulated lenders to disclose full APR inside a Key Fact Statement - always compare KFS APRs across banks rather than headline rates.',
       },
       {
         heading: 'Short Tenures Magnify Upfront Fee Drag',
@@ -1969,7 +1969,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     example: {
       scenario: 'Depositing ₹1,00,000 annually for 15 years at 8.2% SSY rate.',
       math: 'Total ₹15 lakh invested grows into roughly ₹46.18 lakh tax-free at Year 21.',
-      takeaway: 'Open the account early—even at age 1 or 2—so maturity lands right when college or adult goals start.',
+      takeaway: 'Open the account early - even at age 1 or 2 - so maturity lands right when college or adult goals start.',
     },
     mistakes: [
       'Forgetting the strict lock-in rules and expecting full liquidity before the girl turns 18 or 21.',
@@ -2053,7 +2053,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       takeaway: 'Always calculate total tax under both regimes before sticking to Old Regime strictly for HRA.',
     },
     mistakes: [
-      'Claiming Metro 50% exemption in Bengaluru, Hyderabad, or Pune—only Delhi, Mumbai, Kolkata, and Chennai qualify as 50% metros.',
+      'Claiming Metro 50% exemption in Bengaluru, Hyderabad, or Pune - only Delhi, Mumbai, Kolkata, and Chennai qualify as 50% metros.',
       'Forgetting landlord PAN or digital rent trail when annual rent exceeds ₹1 lakh.',
     ],
   },
@@ -2107,7 +2107,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       takeaway: 'Maintain savings account balance on debit dates to avoid APY overdue penalties.',
     },
     mistakes: [
-      'Assuming ₹5,000 monthly pension in 30 years buys as much as ₹5,000 today—supplement APY with inflation-beating assets.',
+      'Assuming ₹5,000 monthly pension in 30 years buys as much as ₹5,000 today - supplement APY with inflation-beating assets.',
       'Letting auto-debit fail repeatedly, which freezes or closes the APY pension account.',
     ],
   },
@@ -2185,7 +2185,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     example: {
       scenario: 'Basic + DA of ₹60,000/month after 8 years and 7 months (rounded to 9 years).',
       math: '(15 × 60,000 × 9) ÷ 26 = ₹3,11,538 tax-free payout on exit.',
-      takeaway: 'Check your payslip Basic/DA ratio—higher Basic boosts both EPF and gratuity accumulation.',
+      takeaway: 'Check your payslip Basic/DA ratio - higher Basic boosts both EPF and gratuity accumulation.',
     },
     mistakes: [
       'Calculating gratuity on full gross CTC instead of Basic + DA alone.',
@@ -2233,7 +2233,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'Shishu, Kishore, Tarun & Tarun Plus Tiers',
-        body: 'Choose the right bucket based on ticket size—from starter Shishu (up to ₹50,000) to Tarun/Tarun Plus (up to ₹20 lakh for strong repeat borrowers).',
+        body: 'Choose the right bucket based on ticket size - from starter Shishu (up to ₹50,000) to Tarun/Tarun Plus (up to ₹20 lakh for strong repeat borrowers).',
       },
     ],
     example: {
@@ -2283,7 +2283,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Updated Indian Capital Gains Framework',
-        body: 'Standardized 12.5% LTCG (with ₹1.25L annual equity exemption) and 20% STCG on listed equity/equity funds apply—keep purchase contract notes safe.',
+        body: 'Standardized 12.5% LTCG (with ₹1.25L annual equity exemption) and 20% STCG on listed equity/equity funds apply - keep purchase contract notes safe.',
       },
       {
         heading: 'Tax-Loss Harvesting Before March 31',
@@ -2310,7 +2310,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Avoid Replacing Budgeting With Personal Loans',
-        body: 'High unsecured APRs compound quickly alongside processing fees—use personal loans only for true uncovered emergencies and prepay whenever bonuses arrive.',
+        body: 'High unsecured APRs compound quickly alongside processing fees - use personal loans only for true uncovered emergencies and prepay whenever bonuses arrive.',
       },
       {
         heading: 'Consider Gold Loans or Secured Overdrafts First',
@@ -2365,7 +2365,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     rulesAndBenchmarks: [
       {
         heading: 'Why 3.5%–4% Beats Aggressive Withdrawals in India',
-        body: 'Long 40-year retirements face both market downturns and 6% inflation—a 3.5%–4% starting withdrawal rate paired with diversified equity/debt helps sustain lifestyle.',
+        body: 'Long 40-year retirements face both market downturns and 6% inflation - a 3.5%–4% starting withdrawal rate paired with diversified equity/debt helps sustain lifestyle.',
       },
       {
         heading: 'Health Insurance & Sequence Risk Buffer',
@@ -2401,7 +2401,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
     ],
     example: {
       scenario: 'Comparing a 7% flat quote vs 11% reducing quote on ₹5 lakh for 5 years.',
-      math: '7% flat charges ₹1,75,000 interest (EMI ₹11,250), whereas 11% reducing charges only ₹1,52,272 (EMI ₹10,871)—saving ₹22,728.',
+      math: '7% flat charges ₹1,75,000 interest (EMI ₹11,250), whereas 11% reducing charges only ₹1,52,272 (EMI ₹10,871) - saving ₹22,728.',
       takeaway: 'Never accept flat-rate financing from dealers or private financiers without converting to effective APR.',
     },
     mistakes: [
@@ -2451,7 +2451,7 @@ const GUIDE_ENTRIES: Record<string, CalculatorEditorialGuide> = {
       },
       {
         heading: 'Prepayment Flexibility Cuts Lifetime Interest',
-        body: 'Floating-rate individual loans in India allow penalty-free part-prepayments—paying just one extra EMI per year directly against principal slashes total interest on multi-year loans.',
+        body: 'Floating-rate individual loans in India allow penalty-free part-prepayments - paying just one extra EMI per year directly against principal slashes total interest on multi-year loans.',
       },
     ],
     example: {
@@ -2518,7 +2518,7 @@ export function buildCalculatorSecondaryTable(
         fmtMoney(monthlyFutureValue(m, rate, 25), c),
         fmtMoney(monthlyFutureValue(m, rate, 30), c),
       ]),
-      caption: 'Values compound monthly at your active expected return rate—ideal for benchmarking large-cap or index fund SIP goals.',
+      caption: 'Values compound monthly at your active expected return rate - ideal for benchmarking large-cap or index fund SIP goals.',
     }
   }
 
@@ -2559,7 +2559,7 @@ export function buildCalculatorSecondaryTable(
         const total = emi * years * 12
         return [p.label, `${p.rate.toFixed(2)}%`, fmtMoney(emi, c), fmtMoney(Math.max(0, total - loanPrincipal), c)]
       }),
-      caption: 'Used car loans carry 3%–4.5% higher annual interest than new cars—shorten tenure or raise down payment to limit interest waste.',
+      caption: 'Used car loans carry 3%–4.5% higher annual interest than new cars - shorten tenure or raise down payment to limit interest waste.',
     }
   }
 
@@ -2628,11 +2628,11 @@ export function getCalculatorExtendedGuide(calculator: CalculatorDefinition): Ca
     return {
       checklistTitle: `5-Point Loan Readiness Checklist Before Acting on ${name} Numbers`,
       checklistItems: [
-        { label: 'CIBIL Score Above 750', detail: 'Check free annual reports across CIBIL and Experian—scores above 750 qualify for lower bank spread tiers.' },
+        { label: 'CIBIL Score Above 750', detail: 'Check free annual reports across CIBIL and Experian - scores above 750 qualify for lower bank spread tiers.' },
         { label: 'Keep Total EMIs Under 35%–40%', detail: 'Maintain safe Fixed Obligations to Income Ratio (FOIR) including home, car, personal, and BNPL commitments.' },
         { label: 'Demand RBI Key Fact Statement (KFS)', detail: 'Inspect total Annual Percentage Rate (APR), processing GST, stamp charges, and penal interest clauses upfront.' },
         { label: 'Verify Zero Prepayment Penalty', detail: 'Confirm floating-rate foreclosure terms allow penalty-free extra payments whenever annual bonuses arrive.' },
-        { label: 'Protect Emergency Buffer First', detail: 'Never drain all liquid savings for a vehicle or property down payment—keep 6 months of EMIs and bills separate.' },
+        { label: 'Protect Emergency Buffer First', detail: 'Never drain all liquid savings for a vehicle or property down payment - keep 6 months of EMIs and bills separate.' },
       ],
       comparisonTitle: `Practical Options Compared When Planning With ${name}`,
       comparisonItems: [

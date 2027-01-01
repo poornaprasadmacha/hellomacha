@@ -951,7 +951,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
           <p className="text-xs font-semibold text-[var(--brand-red)]">Your estimate</p>
         </div>
         <p className="max-w-[55%] shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-extrabold tabular-nums text-[var(--ink)] sm:text-lg">
-          {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
+          {hasInvalidDraft ? '-' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
         </p>
       </aside>
 
@@ -1069,7 +1069,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             <p className="text-xs font-semibold text-white/85">Your estimate</p>
             <p className="mt-3 text-sm font-semibold text-white/90">{hasInvalidDraft ? 'Check your inputs' : result.label}</p>
             <p aria-live="polite" aria-atomic="true" className="mt-1 min-h-[2.2em] break-words text-3xl font-extrabold leading-tight tracking-tight tabular-nums line-clamp-2 sm:text-4xl">
-              {hasInvalidDraft ? '—' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
+              {hasInvalidDraft ? '-' : formatResult(result.primary, calculator.currency, calculator.resultFormat, calculator.resultUnit)}
             </p>
           </div>
           <div className="p-6 sm:p-7">
@@ -1233,7 +1233,7 @@ export default function CalculatorClient({ calculator }: { calculator: Calculato
             </div>
             <div className="border-t-2 border-[var(--line)] pt-3.5">
               <p className="font-semibold text-[var(--ink)]">2. Adjust for tax and inflation</p>
-              <p className="mt-1.5">Headline numbers in any {calculator.title.toLowerCase()} are pre-tax unless specified—apply your slab rate or capital gains rules and 6% Indian inflation.</p>
+              <p className="mt-1.5">Headline numbers in any {calculator.title.toLowerCase()} are pre-tax unless specified - apply your slab rate or capital gains rules and 6% Indian inflation.</p>
             </div>
             <div className="border-t-2 border-[var(--line)] pt-3.5">
               <p className="font-semibold text-[var(--ink)]">3. Protect short-term liquidity first</p>

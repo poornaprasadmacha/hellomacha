@@ -45,7 +45,7 @@ const EMERGENCY_FAQS = [
   {
     question: 'Should both working spouses build separate emergency funds or a combined corpus?',
     answer:
-      'A combined household fund based on mandatory rent, groceries, school fees, insurance, and EMIs is more efficient—dual stable incomes can sit comfortably at 6 months, while single-earner or variable-income homes should keep 9 to 12 months.',
+      'A combined household fund based on mandatory rent, groceries, school fees, insurance, and EMIs is more efficient - dual stable incomes can sit comfortably at 6 months, while single-earner or variable-income homes should keep 9 to 12 months.',
   },
   {
     question: 'How fast should I rebuild my emergency reserve after withdrawing cash for a crisis?',
@@ -65,7 +65,7 @@ const EMERGENCY_FAQS = [
   {
     question: 'Is storing emergency money as gold jewellery or physical cash at home advisable?',
     answer:
-      'No. Physical cash loses purchasing power to 6% inflation with zero yield and carries theft risk, while emergency jewellery pledges incur making-charge losses or gold-loan interest—keep emergency funds strictly in insured bank accounts or liquid funds.',
+      'No. Physical cash loses purchasing power to 6% inflation with zero yield and carries theft risk, while emergency jewellery pledges incur making-charge losses or gold-loan interest - keep emergency funds strictly in insured bank accounts or liquid funds.',
   },
 ]
 

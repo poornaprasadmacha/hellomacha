@@ -106,7 +106,7 @@ export default function CalculatorsPage() {
         <h2 className="text-xl font-bold text-[var(--ink)]">Why run these numbers before committing?</h2>
         <div className="mt-4 space-y-3 text-base leading-relaxed text-[var(--muted)]">
           <p>Calculators replace guesswork with exact rupees: how much monthly SIP gets you to ₹1 crore in 15 years, what 6% inflation does to expenses over two decades, or how much interest an extra annual prepayment removes from your home loan.</p>
-          <p>Change one input at a time—such as cutting assumed returns by 2% or shortening a loan by 3 years—to test whether your budget holds up comfortably in realistic scenarios.</p>
+          <p>Change one input at a time - such as cutting assumed returns by 2% or shortening a loan by 3 years - to test whether your budget holds up comfortably in realistic scenarios.</p>
           <p><strong>Treat estimates as planning guides, not promises.</strong> Verify bank spreads, mutual fund expense ratios, taxes, and official scheme circulars before signing or investing.</p>
         </div>
       </section>

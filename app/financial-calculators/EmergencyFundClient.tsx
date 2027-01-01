@@ -442,13 +442,13 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
               <li className="py-3"><span className="font-semibold text-[var(--ink)]">Spread Across Two Insured Banks:</span> Whenever balances approach ₹5 lakh, split deposits across two scheduled banks so DICGC protection stays full.</li>
               <li className="py-3"><span className="font-semibold text-[var(--ink)]">Inform Your Spouse &amp; Family Nominee:</span> Make sure trusted family members know which bank accounts and folios hold urgent cash and confirm nominee KYC.</li>
               <li className="py-3"><span className="font-semibold text-[var(--ink)]">Pair With Independent Health Insurance:</span> Employer medical policies stop if a layoff hits; maintain a personal family floater cover alongside cash.</li>
-              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Refill Immediately After Any Crisis:</span> Using emergency cash during hospital visits or job gaps is a win—rebuild monthly savings right after stabilization.</li>
+              <li className="py-3"><span className="font-semibold text-[var(--ink)]">Refill Immediately After Any Crisis:</span> Using emergency cash during hospital visits or job gaps is a win - rebuild monthly savings right after stabilization.</li>
             </ul>
           </div>
           <div>
             <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">Step-by-Step Guide to Funding Your Buffer</h2>
             <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--muted)]">
-              <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">1.</span><span>Enter strictly essential monthly costs—rent, home EMI, groceries, school fees, utilities, and insurance—excluding entertainment or travel wants.</span></li>
+              <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">1.</span><span>Enter strictly essential monthly costs - rent, home EMI, groceries, school fees, utilities, and insurance - excluding entertainment or travel wants.</span></li>
               <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">2.</span><span>Select employment stability, dependant count, and parental medical risk to determine whether 6, 9, or 12 months makes your household resilient.</span></li>
               <li className="flex gap-3"><span className="font-mono font-bold text-[var(--brand-red)]">3.</span><span>Subtract accessible savings today and automate a monthly salary-day transfer toward the first 1-month and 3-month milestones immediately.</span></li>
             </ol>
@@ -507,7 +507,7 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
               A 6.5-month safety target works out to ₹2,92,500. With ₹1,00,000 already in a sweep-in FD and ₹15,000 saved monthly, the remaining ₹1,92,500 fills cleanly inside 13 months.
             </p>
             <p className="mt-3 border-t border-[var(--line)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
-              <strong className="text-[var(--ink)]">Takeaway:</strong> Never delay starting because ₹3 lakh looks large—even saving the first ₹45,000 eliminates panic during small shocks.
+              <strong className="text-[var(--ink)]">Takeaway:</strong> Never delay starting because ₹3 lakh looks large - even saving the first ₹45,000 eliminates panic during small shocks.
             </p>
           </div>
         </section>
@@ -518,19 +518,19 @@ export default function EmergencyFundClient({ faqs }: { faqs: EmergencyFaq[] }) 
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a href="https://www.dicgc.org.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
-                  <span>DICGC — ₹5 Lakh Bank Deposit Insurance Protection</span>
+                  <span>DICGC - ₹5 Lakh Bank Deposit Insurance Protection</span>
                   <FiExternalLink size={13} aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
-                  <span>Reserve Bank of India (RBI) — Banking &amp; Deposit Guidelines</span>
+                  <span>Reserve Bank of India (RBI) - Banking &amp; Deposit Guidelines</span>
                   <FiExternalLink size={13} aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="https://investor.sebi.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-red)] hover:underline">
-                  <span>SEBI Investor Portal — Liquid Mutual Fund Risk Disclosures</span>
+                  <span>SEBI Investor Portal - Liquid Mutual Fund Risk Disclosures</span>
                   <FiExternalLink size={13} aria-hidden="true" />
                 </a>
               </li>

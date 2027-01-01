@@ -140,34 +140,34 @@ export function getCalculatorSeoDescription(calculator: CalculatorDefinition): s
 
 const OFFICIAL_SOURCES: Record<string, CalculatorSource[]> = {
   mutualFunds: [
-    { name: 'AMFI India — Mutual Fund & SIP Basics', url: 'https://www.amfiindia.com/' },
+    { name: 'AMFI India - Mutual Fund & SIP Basics', url: 'https://www.amfiindia.com/' },
     { name: 'SEBI Investor Education Portal', url: 'https://investor.sebi.gov.in/' },
-    { name: 'Income Tax Department India — Capital Gains Rules', url: 'https://www.incometax.gov.in/' },
+    { name: 'Income Tax Department India - Capital Gains Rules', url: 'https://www.incometax.gov.in/' },
   ],
   bankingAndFds: [
-    { name: 'Reserve Bank of India (RBI) — Deposit & Interest Guidelines', url: 'https://www.rbi.org.in/' },
-    { name: 'DICGC — ₹5 Lakh Bank Deposit Insurance Cover', url: 'https://www.dicgc.org.in/' },
-    { name: 'Income Tax Department India — Interest Tax Rules', url: 'https://www.incometax.gov.in/' },
+    { name: 'Reserve Bank of India (RBI) - Deposit & Interest Guidelines', url: 'https://www.rbi.org.in/' },
+    { name: 'DICGC - ₹5 Lakh Bank Deposit Insurance Cover', url: 'https://www.dicgc.org.in/' },
+    { name: 'Income Tax Department India - Interest Tax Rules', url: 'https://www.incometax.gov.in/' },
   ],
   postOfficeSchemes: [
-    { name: 'India Post — Small Savings & Post Office Schemes', url: 'https://www.indiapost.gov.in/' },
-    { name: 'Reserve Bank of India (RBI) — Small Savings Notifications', url: 'https://www.rbi.org.in/' },
-    { name: 'Income Tax Department India — Section 80C & Tax Rules', url: 'https://www.incometax.gov.in/' },
+    { name: 'India Post - Small Savings & Post Office Schemes', url: 'https://www.indiapost.gov.in/' },
+    { name: 'Reserve Bank of India (RBI) - Small Savings Notifications', url: 'https://www.rbi.org.in/' },
+    { name: 'Income Tax Department India - Section 80C & Tax Rules', url: 'https://www.incometax.gov.in/' },
   ],
   retirementSchemes: [
-    { name: 'EPFO — Employees’ Provident Fund Official Portal', url: 'https://www.epfindia.gov.in/' },
-    { name: 'NPS Trust — National Pension System Resources', url: 'https://www.npstrust.org.in/' },
-    { name: 'Income Tax Department India — Retirement Tax Rules', url: 'https://www.incometax.gov.in/' },
+    { name: 'EPFO - Employees’ Provident Fund Official Portal', url: 'https://www.epfindia.gov.in/' },
+    { name: 'NPS Trust - National Pension System Resources', url: 'https://www.npstrust.org.in/' },
+    { name: 'Income Tax Department India - Retirement Tax Rules', url: 'https://www.incometax.gov.in/' },
   ],
   loansAndHousing: [
-    { name: 'Reserve Bank of India (RBI) — Retail Lending & EMI Rules', url: 'https://www.rbi.org.in/' },
-    { name: 'SEBI Investor Education — Financial Planning Basics', url: 'https://investor.sebi.gov.in/' },
-    { name: 'Income Tax Department India — Housing & Loan Deductions', url: 'https://www.incometax.gov.in/' },
+    { name: 'Reserve Bank of India (RBI) - Retail Lending & EMI Rules', url: 'https://www.rbi.org.in/' },
+    { name: 'SEBI Investor Education - Financial Planning Basics', url: 'https://investor.sebi.gov.in/' },
+    { name: 'Income Tax Department India - Housing & Loan Deductions', url: 'https://www.incometax.gov.in/' },
   ],
   taxAndSalary: [
-    { name: 'Income Tax Department, Government of India — e-Filing Portal', url: 'https://www.incometax.gov.in/' },
-    { name: 'GST Portal — Official Goods & Services Tax Council', url: 'https://www.gst.gov.in/' },
-    { name: 'Reserve Bank of India (RBI) — Official Portal', url: 'https://www.rbi.org.in/' },
+    { name: 'Income Tax Department, Government of India - e-Filing Portal', url: 'https://www.incometax.gov.in/' },
+    { name: 'GST Portal - Official Goods & Services Tax Council', url: 'https://www.gst.gov.in/' },
+    { name: 'Reserve Bank of India (RBI) - Official Portal', url: 'https://www.rbi.org.in/' },
   ],
 }
 
@@ -346,8 +346,8 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Is starting with ₹500 or ₹1,000 today better than waiting for a higher salary?', answer: 'Yes. Starting a ₹500 or ₹1,000 monthly SIP immediately starts the compounding clock and builds automatic investing discipline before expenses expand.' },
   ],
   'target-amount': [
-    { question: 'How much monthly SIP is needed for ₹50 lakh in 20 years in India?', answer: 'At an expected 12% annual return, reaching ₹50 lakh in 20 years requires roughly ₹5,436 per month (₹13.05 lakh total invested). At 10%, you need around ₹6,951/month—always compare both scenarios in this target SIP calculator.' },
-    { question: 'How much SIP is needed for ₹5 crore in 30 years?', answer: 'At 12% p.a. over 30 years, reaching ₹5 crore needs roughly ₹16,232 per month—or starting smaller at ₹8,000–₹10,000/month with an annual 10% Step-Up SIP as your salary grows.' },
+    { question: 'How much monthly SIP is needed for ₹50 lakh in 20 years in India?', answer: 'At an expected 12% annual return, reaching ₹50 lakh in 20 years requires roughly ₹5,436 per month (₹13.05 lakh total invested). At 10%, you need around ₹6,951/month - always compare both scenarios in this target SIP calculator.' },
+    { question: 'How much SIP is needed for ₹5 crore in 30 years?', answer: 'At 12% p.a. over 30 years, reaching ₹5 crore needs roughly ₹16,232 per month - or starting smaller at ₹8,000–₹10,000/month with an annual 10% Step-Up SIP as your salary grows.' },
     { question: 'How does the Target Amount SIP Calculator work backwards?', answer: 'It divides your future goal amount by the future value of a ₹1 monthly SIP across your tenure and return rate to solve for the exact monthly debit needed starting today.' },
     { question: 'Should my target corpus include future Indian inflation?', answer: 'Yes. Always convert today’s goal cost (such as ₹50 lakh or ₹1 crore) into future inflated rupees using 6%–8% inflation before calculating the required monthly SIP.' },
     { question: 'Does a target SIP guarantee hitting ₹50 lakh or ₹5 crore on the exact date?', answer: 'No. Equity returns fluctuate year to year, so review your folio yearly and shift accumulated profits gradually into safer liquid or short-term debt funds 2–3 years before the deadline.' },
@@ -378,22 +378,22 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Is this better than buying an immediate annuity from an insurer?', answer: 'SWPs retain liquidity and principal control for heirs, whereas life annuities guarantee lifelong income at lower rates and typically lock up capital.' },
   ],
   'sip-emi': [
-    { question: 'When does investing via SIP beat prepaying a loan EMI?', answer: 'Financially, if post-tax expected equity returns exceed your home loan interest rate over a 10+ year horizon, investing can outperform—though debt-free peace of mind still matters.' },
+    { question: 'When does investing via SIP beat prepaying a loan EMI?', answer: 'Financially, if post-tax expected equity returns exceed your home loan interest rate over a 10+ year horizon, investing can outperform - though debt-free peace of mind still matters.' },
     { question: 'Should I invest in equity SIPs before clearing high-interest debt?', answer: 'Never. Personal loans and credit cards charge 12%–42% interest, so clear expensive unsecured debt before investing.' },
     { question: 'Why is paying extra principal on a home loan risk-free?', answer: 'Every rupee prepaid earns a guaranteed tax-free return equal to your home loan interest rate (e.g., ~8.5%).' },
-    { question: 'Can I split surplus cash between EMI prepayment and SIPs?', answer: 'Yes—many Indian borrowers send 50% of annual bonuses toward principal prepayment while keeping monthly equity SIPs running smoothly.' },
+    { question: 'Can I split surplus cash between EMI prepayment and SIPs?', answer: 'Yes - many Indian borrowers send 50% of annual bonuses toward principal prepayment while keeping monthly equity SIPs running smoothly.' },
   ],
   lumpsum: [
     { question: 'When is lumpsum investing riskier than a monthly SIP?', answer: 'Deploying a large sum just before a major market correction exposes 100% of your money to a sharp drawdown on day one.' },
     { question: 'What is a Systematic Transfer Plan (STP) for lumpsums?', answer: 'You park the lump sum inside a low-volatility liquid fund and transfer a fixed amount weekly or monthly into your target equity fund over 6–12 months.' },
-    { question: 'Does lumpsum earn higher total rupees than spreading over 10 years?', answer: 'In rising markets, money invested earlier stays compounded longer—provided your time horizon is 7+ years to ride out interim dips.' },
+    { question: 'Does lumpsum earn higher total rupees than spreading over 10 years?', answer: 'In rising markets, money invested earlier stays compounded longer - provided your time horizon is 7+ years to ride out interim dips.' },
     { question: 'Are lumpsum mutual fund gains taxed differently than SIPs?', answer: 'Same LTCG/STCG rates apply, though all lumpsum units share one purchase date for holding-period tax eligibility.' },
   ],
   inflation: [
     { question: 'What inflation rate should Indians use for long-term planning?', answer: 'Use ~6%–7% for general household spending and 8%–12% for private education and hospital healthcare costs.' },
     { question: 'How quickly does 6% inflation halve purchasing power?', answer: 'Under the Rule of 72 (72 ÷ 6 = 12), ₹1 lakh buys roughly half as much after just 12 years.' },
     { question: 'Why do traditional 6%–7% FDs lose real wealth for 30% taxpayers?', answer: 'A 7% bank FD drops to ~4.8% after 30% tax + cess, trailing 6% inflation and eroding real buying power.' },
-    { question: 'Should emergency funds still sit in low-return liquid cash?', answer: 'Yes—emergency cash prioritizes instant safety and zero volatility over beating inflation.' },
+    { question: 'Should emergency funds still sit in low-return liquid cash?', answer: 'Yes - emergency cash prioritizes instant safety and zero volatility over beating inflation.' },
   ],
   cagr: [
     { question: 'Why is CAGR better than simple absolute return percentages?', answer: 'Doubling your money (100% absolute gain) in 3 years equals ~26% CAGR, whereas doubling in 10 years equals only ~7.18% CAGR.' },
@@ -408,7 +408,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Why use FD laddering instead of locking everything into one FD?', answer: 'Splitting across staggered 1-, 2-, and 3-year FDs preserves liquidity and helps avoid premature withdrawal penalties.' },
   ],
   ppf: [
-    { question: 'When should I deposit money into PPF to earn full monthly interest?', answer: 'Deposit before the 5th of each month—especially before 5 April for lump-sum annual deposits—since interest accrues on the lowest balance between the 5th and month-end.' },
+    { question: 'When should I deposit money into PPF to earn full monthly interest?', answer: 'Deposit before the 5th of each month - especially before 5 April for lump-sum annual deposits - since interest accrues on the lowest balance between the 5th and month-end.' },
     { question: 'What are the minimum, maximum, and lock-in rules for PPF?', answer: 'Minimum ₹500 and maximum ₹1,50,000 per financial year, with a 15-year maturity extendable indefinitely in 5-year blocks.' },
     { question: 'Does PPF still offer EEE tax-free returns?', answer: 'Yes. Under current rules, PPF interest and maturity proceeds remain exempt from tax under Exempt-Exempt-Exempt treatment (note Section 80C applies only under the Old Tax Regime).' },
     { question: 'Can I withdraw or take a loan from PPF before 15 years?', answer: 'Limited loans (years 3–6) and restricted partial withdrawals (from year 7 onward) are permitted under official India Post / bank rules.' },
@@ -426,7 +426,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What is Voluntary Provident Fund (VPF)?', answer: 'VPF lets salaried EPF members contribute voluntarily above the mandatory 12% at the same EPFO-declared annual interest rate.' },
   ],
   'home-loan-emi': [
-    { question: 'Can I reduce my home loan EMI or reduce home loan tenure later?', answer: 'Yes. When RBI repo rates drop or you make partial lump-sum prepayments against principal, banks let you either lower your monthly EMI or keep EMI constant to cut years off your remaining home loan tenure—saving lakhs in interest.' },
+    { question: 'Can I reduce my home loan EMI or reduce home loan tenure later?', answer: 'Yes. When RBI repo rates drop or you make partial lump-sum prepayments against principal, banks let you either lower your monthly EMI or keep EMI constant to cut years off your remaining home loan tenure - saving lakhs in interest.' },
     { question: 'How much does 1 extra EMI per year reduce home loan interest?', answer: 'Paying just one extra EMI every 12 months knocks straight off principal and trims roughly 3 to 4 years off a standard 20-year 8.75% loan, cutting total interest outflow dramatically.' },
     { question: 'How do I reduce my home loan interest rate with an existing bank?', answer: 'If new borrowers at your bank receive lower spreads above repo rate, submit a rate-conversion request (paying a modest conversion fee) or evaluate a balance transfer if the rate gap exceeds 0.50%.' },
     { question: 'Are there prepayment penalties on floating-rate Indian home loans?', answer: 'No. RBI guidelines strictly prohibit banks and housing finance companies from charging foreclosure or part-prepayment fees on floating-rate individual retail home loans.' },
@@ -442,12 +442,12 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   'debt-to-income': [
     { question: 'What is a healthy Debt-to-Income (DTI) ratio in India?', answer: 'Keep total monthly EMIs under 30%–35% of monthly income for comfortable cash flow; crossing 45%–50% frequently triggers loan rejections or tighter limits.' },
     { question: 'Should I use gross salary or net take-home pay?', answer: 'Banks often inspect gross pay for policy ratios, while household budgeting is safer using net take-home salary after taxes and PF.' },
-    { question: 'Do credit card minimum dues and BNPL EMIs count toward DTI?', answer: 'Yes—every active EMI, credit card revolving balance, and buy-now-pay-later installment lowers eligible loan capacity.' },
+    { question: 'Do credit card minimum dues and BNPL EMIs count toward DTI?', answer: 'Yes - every active EMI, credit card revolving balance, and buy-now-pay-later installment lowers eligible loan capacity.' },
     { question: 'What is the fastest way to lower a high DTI before applying for a home loan?', answer: 'Clear small high-interest personal loans or credit card dues completely so their full monthly EMIs drop off your debt count.' },
   ],
   'down-payment': [
     { question: 'How much down payment is usually required for a home loan in India?', answer: 'RBI Loan-to-Value rules generally require 10% to 25% down payment from pocket depending on ticket size, plus separate cash for stamp duty and registration.' },
-    { question: 'Where should I park monthly savings for a 1–3 year down payment goal?', answer: 'Keep short-horizon house savings in safe, liquid instruments like RDs, FDs, or liquid funds—never volatile equity small-caps.' },
+    { question: 'Where should I park monthly savings for a 1–3 year down payment goal?', answer: 'Keep short-horizon house savings in safe, liquid instruments like RDs, FDs, or liquid funds - never volatile equity small-caps.' },
     { question: 'Does paying 20%+ down reduce total home loan interest?', answer: 'Significantly. Every ₹1 lakh extra paid upfront avoids decades of compounding 8.5%+ loan interest.' },
     { question: 'Should I empty my emergency fund to reach a 20% down payment?', answer: 'No. Always preserve at least 6 months of living expenses before committing savings to property equity.' },
   ],
@@ -462,12 +462,12 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What is the typical car loan interest rate in India for new vs used cars?', answer: 'Public and private banks in India usually offer new car loans around 8.75% to 10.50% depending on CIBIL score, while used car loan interest rates sit higher around 11.5% to 15.5% p.a. Always check the bank Key Fact Statement.' },
     { question: 'Why should car and vehicle loan tenures stay between 3 and 5 years?', answer: 'Vehicles depreciate fast while 7-year auto loans pile on heavy interest, frequently leaving owners owing more loan principal than the car’s resale value in years 3–5.' },
     { question: 'What is the safest 20/4/10 car buying formula for Indian salaried earners?', answer: 'Pay at least 20% down payment upfront, cap vehicle loan tenure at 4 years or less, and keep monthly car loan EMI within 10% of net monthly income so savings stay intact.' },
-    { question: 'Does car loan interest offer tax deductions for Indian salaried individuals?', answer: 'No—personal car and two-wheeler loans carry zero income-tax deduction for salaried taxpayers, though self-employed business owners using a vehicle strictly for business may claim depreciation and interest under Income Tax rules.' },
-    { question: 'Should I choose dealer showroom financing or compare bank auto loan rates directly?', answer: 'Always compare total APR across 2–3 banks and check foreclosure penalties before accepting dealer quotes—showrooms sometimes advertise misleading flat rates instead of true reducing-balance interest.' },
+    { question: 'Does car loan interest offer tax deductions for Indian salaried individuals?', answer: 'No - personal car and two-wheeler loans carry zero income-tax deduction for salaried taxpayers, though self-employed business owners using a vehicle strictly for business may claim depreciation and interest under Income Tax rules.' },
+    { question: 'Should I choose dealer showroom financing or compare bank auto loan rates directly?', answer: 'Always compare total APR across 2–3 banks and check foreclosure penalties before accepting dealer quotes - showrooms sometimes advertise misleading flat rates instead of true reducing-balance interest.' },
   ],
   'net-worth': [
     { question: 'What is net worth and how often should I calculate it?', answer: 'Net worth equals total assets (cash, mutual funds, PF, property, gold) minus total liabilities (home/auto/personal loans and credit cards). Tracking it every 6–12 months measures true financial progress.' },
-    { question: 'Should my primary home be counted inside net worth?', answer: 'Include realistic current resale market value while deducting remaining mortgage balance—just remember home equity is illiquid compared to mutual funds or FDs.' },
+    { question: 'Should my primary home be counted inside net worth?', answer: 'Include realistic current resale market value while deducting remaining mortgage balance - just remember home equity is illiquid compared to mutual funds or FDs.' },
     { question: 'Why can high earners still have low or negative net worth?', answer: 'Heavy lifestyle EMIs, car loans, and credit card debt consume salary without accumulating appreciating or liquid assets.' },
     { question: 'Should gold and vehicles count at purchase price?', answer: 'Value gold near current market rates and vehicles at realistic depreciated resale value rather than original invoice price.' },
   ],
@@ -487,7 +487,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'What does Present Value tell you in everyday decisions?', answer: 'It shows how much a future payment (such as an insurance maturity payout 15 years later) is actually worth in today’s rupees after discounting for opportunity cost.' },
     { question: 'What discount rate should I use in the Present Value Calculator?', answer: 'Use your realistic alternative post-tax return (e.g., 6%–8% safe rate or 10%–12% long-term portfolio opportunity rate) or expected inflation rate.' },
     { question: 'Why do maturity quotes in traditional insurance look huge on paper?', answer: 'A ₹20 lakh payout after 25 years equals barely ₹4.6 lakh in today’s purchasing power at 6% annual discounting.' },
-    { question: 'Does a higher discount rate make Present Value higher or lower?', answer: 'Lower—the higher your alternative earning rate, the less a distant future rupee is worth today.' },
+    { question: 'Does a higher discount rate make Present Value higher or lower?', answer: 'Lower - the higher your alternative earning rate, the less a distant future rupee is worth today.' },
   ],
   'annuity-payout': [
     { question: 'How does an Annuity Payout Calculator estimate monthly income?', answer: 'It applies standard amortizing payout math PMT = PV × r ÷ (1 − (1 + r)^−n) over your chosen period so principal plus interest sustain fixed monthly payments.' },
@@ -505,7 +505,7 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'How do contribution and maturity years work in Sukanya Samriddhi Yojana?', answer: 'You deposit for up to 15 years from account opening, and the balance continues earning government-notified compound interest until maturity at 21 years.' },
     { question: 'What are current annual deposit limits for SSY in India?', answer: 'Minimum ₹250 and maximum ₹1,50,000 per financial year per eligible girl child account (up to two daughters, subject to scheme rules).' },
     { question: 'Are SSY interest and maturity payouts tax-free?', answer: 'Yes. SSY carries Exempt-Exempt-Exempt (EEE) status in India, so maturity proceeds and annual interest are exempt from tax under prevailing rules.' },
-    { question: 'Can partial withdrawal be done before 21 years?', answer: 'Yes—partial withdrawal up to 50% of the previous year-end balance is permitted after the daughter turns 18 or clears Class 10 for higher education expenses.' },
+    { question: 'Can partial withdrawal be done before 21 years?', answer: 'Yes - partial withdrawal up to 50% of the previous year-end balance is permitted after the daughter turns 18 or clears Class 10 for higher education expenses.' },
   ],
   'scss-calculator': [
     { question: 'What is the maximum deposit allowed in Senior Citizens Savings Scheme?', answer: 'Under current government rules, eligible senior citizens (60+, or 55+ retired under specified conditions) can deposit up to ₹30 lakh individually.' },
@@ -528,11 +528,11 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   'gst-calculator': [
     { question: 'How does the GST Calculator compute tax and invoice total?', answer: 'It multiplies your pre-tax taxable amount by your selected GST rate (such as 5%, 12%, 18%, or 28%) and adds that tax to display final invoice value.' },
     { question: 'How do CGST, SGST, and IGST split on Indian invoices?', answer: 'Intra-state supplies split the rate equally into CGST + SGST (e.g., 9% + 9% for 18%), whereas inter-state transactions charge the full 18% as IGST.' },
-    { question: 'How do I remove GST from a GST-inclusive price?', answer: 'Divide the gross GST-inclusive amount by (1 + GST Rate ÷ 100)—for 18% GST, divide by 1.18 to isolate base price.' },
+    { question: 'How do I remove GST from a GST-inclusive price?', answer: 'Divide the gross GST-inclusive amount by (1 + GST Rate ÷ 100) - for 18% GST, divide by 1.18 to isolate base price.' },
     { question: 'Does this calculator verify HSN codes or Reverse Charge eligibility?', answer: 'No. Verify exact HSN/SAC rate schedules and Input Tax Credit rules on the official GST portal before filing returns.' },
   ],
   'apy-calculator': [
-    { question: 'How does this Atal Pension Yojana Planner differ from official APY charts?', answer: 'This planner models custom age, target monthly pension, and assumed returns for flexible comparison—note official APY slabs cap statutory pensions at ₹1,000 to ₹5,000/month with fixed age-based premiums.' },
+    { question: 'How does this Atal Pension Yojana Planner differ from official APY charts?', answer: 'This planner models custom age, target monthly pension, and assumed returns for flexible comparison - note official APY slabs cap statutory pensions at ₹1,000 to ₹5,000/month with fixed age-based premiums.' },
     { question: 'Who is eligible to enroll in official APY?', answer: 'Indian citizens aged 18–40 with a savings bank or post office account who are not income tax payers under current eligibility amendments.' },
     { question: 'What happens to the APY corpus if the subscriber passes away?', answer: 'Pension continues to the surviving spouse, and after both pass away, the accumulated corpus is returned to the nominee.' },
     { question: 'Why compare APY alongside NPS or equity SIPs?', answer: 'A fixed ₹5,000/month pension loses purchasing power over 30 years of inflation, so building additional personal savings keeps retirement comfortable.' },
@@ -544,16 +544,16 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Can Form 121 stop unnecessary bank FD TDS?', answer: 'Yes, eligible taxpayers with zero final income tax liability can submit Form 121 (replacing older 15G/15H) before interest credit.' },
   ],
   'pmay-calculator': [
-    { question: 'What does the PMAY Subsidy Estimator calculate?', answer: 'It illustrates simple-interest savings from the entered loan amount, subsidy rate, and period—helping you compare potential EMI relief alongside standard home loan rates.' },
+    { question: 'What does the PMAY Subsidy Estimator calculate?', answer: 'It illustrates simple-interest savings from the entered loan amount, subsidy rate, and period - helping you compare potential EMI relief alongside standard home loan rates.' },
     { question: 'Does this tool confirm PMAY scheme eligibility or income caps?', answer: 'No. PMAY Urban/Gramin eligibility depends strictly on official government income groups, first-home ownership status, carpet-area caps, and active scheme windows.' },
     { question: 'How is an actual PMAY CLSS interest subsidy applied?', answer: 'When active and approved, the Net Present Value (NPV) of interest subsidy is credited upfront to the borrower’s loan principal account, reducing future EMIs.' },
-    { question: 'Should I check Home Loan EMI before relying on subsidy savings?', answer: 'Yes—always verify you can afford the full unsubsidized EMI first in case scheme disbursal takes time.' },
+    { question: 'Should I check Home Loan EMI before relying on subsidy savings?', answer: 'Yes - always verify you can afford the full unsubsidized EMI first in case scheme disbursal takes time.' },
   ],
   'gratuity-calculator': [
     { question: 'What is the Payment of Gratuity Act formula used here?', answer: 'For covered establishments, statutory gratuity uses (Last Drawn Basic + DA) × (15 ÷ 26) × Completed Years of Service, treating 26 working days per month.' },
     { question: 'Why is 5 years of continuous service mandatory for gratuity?', answer: 'Under standard Payment of Gratuity Act rules, employees qualify upon completing 5 continuous years (4 years and 240+ days often counts per court rulings, except death or disablement).' },
     { question: 'Is gratuity income tax-exempt in India?', answer: 'Yes, up to statutory limits (currently ₹20 lakh aggregate lifetime exemption for covered private-sector employees; government employees receive full exemption under tax rules).' },
-    { question: 'Do bonus, HRA, and variable incentives count inside gratuity wages?', answer: 'No—only Basic Salary plus Dearness Allowance (DA) count inside the formula unless employer terms are more generous.' },
+    { question: 'Do bonus, HRA, and variable incentives count inside gratuity wages?', answer: 'No - only Basic Salary plus Dearness Allowance (DA) count inside the formula unless employer terms are more generous.' },
   ],
   'post-office-mis-calculator': [
     { question: 'What are the investment caps for Post Office Monthly Income Scheme (POMIS)?', answer: 'Currently ₹9 lakh maximum for a single account and ₹15 lakh for a joint account, with a 5-year lock-in period.' },
@@ -576,18 +576,18 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
   'capital-gains-calculator': [
     { question: 'How does this Capital Gains Calculator estimate profit tax?', answer: 'It subtracts purchase cost and eligible transfer expenses (brokerage, stamp duty) from sale price, then applies your chosen STCG or LTCG tax rate.' },
     { question: 'What defines Short-Term vs Long-Term capital gains in India?', answer: 'Listed Indian equities and equity MFs require >12 months for LTCG (12.5% above ₹1.25 lakh annual exemption), while real estate generally requires >24 months under revised rules.' },
-    { question: 'Can capital losses offset capital gains in the same year?', answer: 'Yes—Short-Term Capital Losses offset both STCG and LTCG, while Long-Term Capital Losses offset LTCG, with up to 8 years carry-forward if filed on time.' },
+    { question: 'Can capital losses offset capital gains in the same year?', answer: 'Yes - Short-Term Capital Losses offset both STCG and LTCG, while Long-Term Capital Losses offset LTCG, with up to 8 years carry-forward if filed on time.' },
     { question: 'Does this calculator automatically model indexation or Section 54 exemptions?', answer: 'No. Always verify asset-specific grandfathering, Section 54/54EC reinvestment exemptions, and surcharge rules before filing.' },
   ],
   'personal-loan-calculator': [
     { question: 'Why are Personal Loan interest rates higher than Home or Gold loans?', answer: 'Personal loans are unsecured (no collateral), so banks price credit risk into 10.5% to 24%+ annual interest rates.' },
     { question: 'Why check processing fees and foreclosure rules before signing?', answer: 'A 1%–2% processing fee plus GST and 2%–4% prepayment penalty can turn an emergency personal loan into a costly trap.' },
-    { question: 'How long should a Personal Loan tenure be?', answer: 'Keep personal loans as short as affordable—typically 1 to 3 years—to minimize total non-asset interest outflow.' },
+    { question: 'How long should a Personal Loan tenure be?', answer: 'Keep personal loans as short as affordable - typically 1 to 3 years - to minimize total non-asset interest outflow.' },
     { question: 'Do personal loans give any tax benefit for salaried employees?', answer: 'No tax benefit exists unless used strictly for business or verified home purchase/renovation under documented conditions.' },
   ],
   'business-loan-calculator': [
     { question: 'How should MSME owners stress-test a Business Loan EMI?', answer: 'Ensure projected conservative monthly net operating profit exceeds the loan EMI by at least 1.5× to 2× before committing.' },
-    { question: 'Flat rate vs reducing balance—which matters for business loans?', answer: 'Always convert flat-rate quotes from lenders into reducing-balance APR so you do not accidentally pay nearly double the stated interest.' },
+    { question: 'Flat rate vs reducing balance - which matters for business loans?', answer: 'Always convert flat-rate quotes from lenders into reducing-balance APR so you do not accidentally pay nearly double the stated interest.' },
     { question: 'Are business loan interest payments tax-deductible?', answer: 'Interest paid on legitimate borrowed capital used wholly for business operations is generally treated as a deductible business expense in P&L accounts.' },
     { question: 'What hidden charges appear on commercial loans?', answer: 'Review processing fees, CGTMSE guarantee fees, stamp charges, and prepayment lock-in periods carefully.' },
   ],
@@ -604,16 +604,16 @@ const SLUG_FAQS: Record<string, CalculatorFaq[]> = {
     { question: 'Does RBI require reducing-balance transparency from regulated lenders?', answer: 'RBI Key Fact Statement (KFS) norms require regulated lenders to disclose Annual Percentage Rate (APR) and full repayment schedules upfront.' },
   ],
   'amortization-calculator': [
-    { question: 'Why is early loan EMI mostly interest and very little principal?', answer: 'In reducing-balance amortization, monthly interest is computed on the full remaining principal—which is largest in Year 1 and shrinks faster only in the second half.' },
+    { question: 'Why is early loan EMI mostly interest and very little principal?', answer: 'In reducing-balance amortization, monthly interest is computed on the full remaining principal - which is largest in Year 1 and shrinks faster only in the second half.' },
     { question: 'When do extra principal prepayments save the maximum interest?', answer: 'Prepaying during the first 5 to 7 years of a 20-year loan eliminates future compounding years and saves far more interest than prepaying late.' },
     { question: 'How can I shorten my loan without raising mandatory monthly EMI?', answer: 'Add 1 extra EMI once a year or use annual salary bonuses to pay principal while reducing tenure.' },
     { question: 'Does this Amortization Calculator handle floating rate resets?', answer: 'It models a constant annual interest rate; re-run the tool with your remaining balance whenever RBI repo shifts move your bank rate.' },
   ],
   'loan-calculator': [
     { question: 'How does the Loan Calculator compute monthly EMI?', answer: 'It uses the standard reducing-balance EMI formula EMI = [P × r × (1 + r)^n] ÷ [(1 + r)^n − 1], where P is loan principal, r is monthly rate, and n is total loan months.' },
-    { question: 'What loans can I plan with this general Loan Calculator?', answer: 'You can model any fixed or reducing-balance term loan up to ₹10 crore—including personal loans, car loans, gold loans, education loans, and home loans.' },
+    { question: 'What loans can I plan with this general Loan Calculator?', answer: 'You can model any fixed or reducing-balance term loan up to ₹10 crore - including personal loans, car loans, gold loans, education loans, and home loans.' },
     { question: 'Should I choose a lower monthly EMI or a shorter tenure?', answer: 'A longer tenure lowers monthly EMI but increases cumulative bank interest sharply; picking the shortest tenure your monthly budget handles comfortably saves lakhs.' },
-    { question: 'Are processing fees or GST included inside the calculated EMI?', answer: 'No. Standard EMI calculations cover principal and interest only—check the bank’s RBI Key Fact Statement (KFS) or our APR Calculator to include upfront charges.' },
+    { question: 'Are processing fees or GST included inside the calculated EMI?', answer: 'No. Standard EMI calculations cover principal and interest only - check the bank’s RBI Key Fact Statement (KFS) or our APR Calculator to include upfront charges.' },
   ],
 }
 
@@ -633,7 +633,7 @@ function getCategorySupplementalFaqs(calculator: CalculatorDefinition): Calculat
       question: `What CIBIL score, KYC, or documents matter before acting on ${name} numbers?`,
       answer: category.includes('loan')
         ? `For most Indian bank loans, maintaining a 750+ CIBIL score, low credit utilization under 30%, clean 6-month salary/bank statements, PAN, Aadhaar KYC, and Form 16 helps qualify for lower interest spreads and avoids hidden flat-rate markups.`
-        : `Keep PAN, Aadhaar e-KYC, updated bank account IFSC, and family nominee details verified on every account or mutual fund folio—updated nomination prevents avoidable legal delays for dependants later.`,
+        : `Keep PAN, Aadhaar e-KYC, updated bank account IFSC, and family nominee details verified on every account or mutual fund folio - updated nomination prevents avoidable legal delays for dependants later.`,
     },
     {
       question: `How often should households recalculate using the ${name}?`,
@@ -641,7 +641,7 @@ function getCategorySupplementalFaqs(calculator: CalculatorDefinition): Calculat
     },
     {
       question: `What backup reserve should exist before committing to long-term ${name} targets?`,
-      answer: `Maintain at least 6 months of essential household rent, groceries, utilities, and existing EMIs in liquid savings or DICGC-insured bank FDs—plus separate term life and family health insurance—so temporary cash crunches never force panic withdrawals or costly loans.`,
+      answer: `Maintain at least 6 months of essential household rent, groceries, utilities, and existing EMIs in liquid savings or DICGC-insured bank FDs - plus separate term life and family health insurance - so temporary cash crunches never force panic withdrawals or costly loans.`,
     },
     {
       question: `How does FY 2026-27 New vs Old Tax Regime affect decisions from ${name}?`,
@@ -671,7 +671,7 @@ export function getCalculatorFaqs(calculator: CalculatorDefinition): CalculatorF
     },
     {
       question: `How should I compare multiple scenarios safely in the ${calculator.title}?`,
-      answer: 'Change one input at a time—such as testing a 2% lower return or a shorter loan tenure—and use the comparison tables below to verify cash flow comfort.',
+      answer: 'Change one input at a time - such as testing a 2% lower return or a shorter loan tenure - and use the comparison tables below to verify cash flow comfort.',
     },
     {
       question: `Does this ${calculator.title} work cleanly on mobile and desktop without login?`,
