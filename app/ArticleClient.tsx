@@ -192,59 +192,32 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
   const featuredImageSources = getResponsiveBloggerImageSources(featured.thumbnail)
 
   return (
-    <div className="pb-8">
-      <section className="mb-8 border-b border-[var(--line)] pb-7">
-        {searchQuery ? (
-          <>
-            <h1 className="font-serif text-3xl font-bold text-[var(--ink)]">Search results</h1>
-            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-[var(--muted)]">
-                Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'result' : 'results'} for{' '}
-                <strong className="text-[var(--ink)]">“{searchQuery}”</strong>
-              </p>
-              <form action="/" method="get" className="w-full sm:max-w-sm">
-                <label htmlFor="homepage-search" className="sr-only">Search guides</label>
-                <div className="search-pill">
-                  <FiSearch size={16} aria-hidden="true" />
-                  <input
-                    id="homepage-search"
-                    type="search"
-                    name="q"
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder="Search guides..."
-                  />
-                </div>
-              </form>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight text-[var(--ink)] sm:text-5xl">
-              Clear answers for everyday decisions.
-            </h1>
-            <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-2xl text-base leading-7 text-[var(--muted)]">
-                Practical guides for money, business and buying decisions in India.
-              </p>
-              <form action="/" method="get" className="w-full sm:max-w-sm">
-                <label htmlFor="homepage-search" className="sr-only">Search guides</label>
-                <div className="search-pill">
-                  <FiSearch size={16} aria-hidden="true" />
-                  <input
-                    id="homepage-search"
-                    type="search"
-                    name="q"
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder="Search guides..."
-                  />
-                </div>
-              </form>
-            </div>
-          </>
-        )}
-      </section>
+    <div className="pb-8 pt-2">
+      {searchQuery && (
+        <section className="mb-8 border-b border-[var(--line)] pb-7">
+          <h1 className="font-serif text-3xl font-bold text-[var(--ink)]">Search results</h1>
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-[var(--muted)]">
+              Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'result' : 'results'} for{' '}
+              <strong className="text-[var(--ink)]">“{searchQuery}”</strong>
+            </p>
+            <form action="/" method="get" className="w-full sm:max-w-sm">
+              <label htmlFor="homepage-search" className="sr-only">Search guides</label>
+              <div className="search-pill">
+                <FiSearch size={16} aria-hidden="true" />
+                <input
+                  id="homepage-search"
+                  type="search"
+                  name="q"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search guides..."
+                />
+              </div>
+            </form>
+          </div>
+        </section>
+      )}
 
       <section className="mb-12" aria-labelledby="featured-heading">
         <div className="grid overflow-hidden border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[1.1fr_0.9fr]">
@@ -263,11 +236,19 @@ export default function ArticleClient({ articles }: { articles: ArticleMeta[] })
             />
           </Link>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-            <h2 id="featured-heading" className="font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
-              <Link href={`/${featured.slug}`} className="inline-block py-1 hover:text-[var(--brand-red)]">
-                {featured.title}
-              </Link>
-            </h2>
+            {searchQuery ? (
+              <h2 id="featured-heading" className="font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
+                <Link href={`/${featured.slug}`} className="inline-block py-1 hover:text-[var(--brand-red)]">
+                  {featured.title}
+                </Link>
+              </h2>
+            ) : (
+              <h1 id="featured-heading" className="font-serif text-3xl font-bold leading-tight text-[var(--ink)] sm:text-4xl">
+                <Link href={`/${featured.slug}`} className="inline-block py-1 hover:text-[var(--brand-red)]">
+                  {featured.title}
+                </Link>
+              </h1>
+            )}
             <p className="mt-4 text-base leading-7 text-[var(--muted)]">{featured.description}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--muted)]">
               <span className="font-semibold text-[var(--brand-red)]">{getArticleSection(featured.slug, featured.category)}</span>
