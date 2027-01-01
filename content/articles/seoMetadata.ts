@@ -6,9 +6,9 @@ type ArticleSeoMetadata = {
 
 export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
   'new-epf-rules-2026': {
-    title: 'New EPF Rules 2026: ₹25,000 wage ceiling impact | HelloMacha',
-    description: 'Understand the new EPF rules 2026 with the ₹25,000 wage ceiling. Learn how PF contributions, take-home salary, EPS, and coverage change for employees.',
-    primaryKeyword: 'new EPF rules 2026',
+    title: 'New EPF Rules 2027: ₹25,000 wage ceiling & EPFO 3.0',
+    description: 'Understand new EPF rules 2027: ₹25,000 wage ceiling, PF contributions, EPS changes, EPFO 3.0 digital claims, and take-home salary impact.',
+    primaryKeyword: 'new EPF rules 2027',
   },
   '10-money-rules-for-financial-freedom': {
     title: '10 Money Rules for Financial Freedom (India) | HelloMacha',
@@ -26,7 +26,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'money lessons to build wealth',
   },
   'best-4k-tvs-india': {
-    title: '4K TVs in India: 2026 picks and guide | HelloMacha',
+    title: '4K TVs in India: 2027 picks and guide | HelloMacha',
     description: 'Compare 4K TVs in India by screen size, panel, features and budget. Use these buying tips to shortlist a model for your room.',
     primaryKeyword: '4K TVs in India',
   },
@@ -36,7 +36,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'cold pressed oils in India',
   },
   'best-dishwashers-india': {
-    title: 'Best Dishwashers in India (2026): 10 Picks | HelloMacha',
+    title: 'Best Dishwashers in India (2027): 10 Picks | HelloMacha',
     description: 'Compare 10 dishwashers for Indian kitchens by capacity, wash programs, water use and fit. Check dimensions, cookware needs and current terms.',
     primaryKeyword: 'best dishwashers in India',
   },
@@ -46,12 +46,12 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: '13th Gen i7 laptops in India',
   },
   'best-i7-14th-gen-laptops-india': {
-    title: 'Best 13th & 14th Gen i7 Laptops India (2026) | HelloMacha',
+    title: 'Best 13th & 14th Gen i7 Laptops India (2027) | HelloMacha',
     description: 'Compare 13th Gen i7 and 14th Gen i7 laptops in India by specs, display, thermals, and real street prices before buying.',
     primaryKeyword: '13th Gen i7 laptop',
   },
   'best-laptops-under-50000': {
-    title: 'Best Laptops Under 50000 in India (2026) | HelloMacha',
+    title: 'Best Laptops Under 50000 in India (2027) | HelloMacha',
     description: 'Compare the top 5 best laptops under 50000 in India, slim laptops under 50k, battery life, RAM upgrades, and processor picks now.',
     primaryKeyword: 'best laptop under 50000',
   },
@@ -156,7 +156,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: '5 star rating TV in India',
   },
   'money-management-tips-secure-financial-future': {
-    title: 'Money Management Tips & Savings Guide (2026) | HelloMacha',
+    title: 'Money Management Tips & Savings Guide (2027) | HelloMacha',
     description: 'Practical money management and financial savings management tips for Indian earners: budget cleanly, clear debt, and save every month.',
     primaryKeyword: 'money management tips',
   },
@@ -181,7 +181,7 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'quit your job to start a business',
   },
   'invest-in-cryptocurrency-in-india': {
-    title: 'Invest in Crypto in India: Coins, Profit & 30% Tax (2026)',
+    title: 'Invest in Crypto in India: Coins, Profit & 30% Tax (2027)',
     description: 'Can you invest in cryptocurrency in India? See compliant coins, realistic returns, and the 30% tax and 1% TDS rules with worked examples.',
     primaryKeyword: 'invest in cryptocurrency in india',
   },
@@ -191,19 +191,19 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     primaryKeyword: 'Slice Bank review',
   },
   'tide-bank': {
-    title: 'Tide Business Review 2026: Fees & Card Pros | HelloMacha',
+    title: 'Tide Business Review 2027: Fees & Card Pros | HelloMacha',
     description: 'Honest Tide Business account review for Indian MSMEs & freelancers: check Tide app features, loan vs account rules, fees, and pros.',
     primaryKeyword: 'Tide business',
   },
   'tv-buying-guide-india': {
-    title: 'Best TVs in India (2026): TV Buying Guide | HelloMacha',
+    title: 'Best TVs in India (2027): TV Buying Guide | HelloMacha',
     description: 'Compare the best TVs in India by screen size, display type, room lighting and budget. Use this buying guide to shortlist a model for your home.',
     primaryKeyword: 'best TVs in India',
   },
   'upi-charges-2026': {
-    title: 'UPI charges in India: what merchants pay | HelloMacha',
-    description: 'Understand UPI charges in India, who may pay and how merchant fees work. Check current official rules before relying on old claims.',
-    primaryKeyword: 'UPI charges in India',
+    title: 'UPI Charges 2027 Rules: ₹2,000 MDR & SMS Alert Updates',
+    description: 'Are UPI payments free in January 2027? Check the deferred 0.4% MDR status, P2P rules, and RBI ₹500 SMS alert change before paying.',
+    primaryKeyword: 'UPI charges 2027',
   },
   'vdumpling-dynasty-success-story': {
     title: 'VDumpling Dynasty success story: growth | HelloMacha',

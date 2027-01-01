@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import EmergencyFundClient from '../EmergencyFundClient'
 
 const PAGE_URL = 'https://hellomacha.com/financial-calculators/emergency-fund'
-const PAGE_TITLE = 'Emergency Fund Calculator (2026) India | HelloMacha'
+const PAGE_TITLE = 'Emergency Fund Calculator (2027) India | HelloMacha'
 const PAGE_DESCRIPTION =
   'Calculate your emergency fund target free with our Emergency Fund Calculator. Size a 3 to 12-month cash buffer for India today.'
 
