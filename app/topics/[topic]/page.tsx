@@ -5,8 +5,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { topicBySlug, topics } from '../topicData'
-import { formatArticleDate } from '../../../lib/article-classification'
+import { formatArticleAuthor, formatArticleDate } from '../../../lib/article-classification'
 import { getCmsArticles } from '../../../lib/cms-content'
+import { getResponsiveBloggerImageSources } from '../../../lib/responsive-image-url'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -32,6 +33,9 @@ function getTopicArticles(terms: string[]) {
         title: data.title || file,
         description: data.description || 'Read this practical HelloMacha guide.',
         date: data.date || '',
+        author: typeof data.author === 'string' ? data.author : undefined,
+        thumbnail: data.thumbnail || '/icon.png',
+        thumbnailAlt: typeof data.thumbnailAlt === 'string' ? data.thumbnailAlt : undefined,
         matches: terms.some((term) => searchable.includes(term)),
       }
     }) : []
@@ -51,6 +55,9 @@ function getTopicArticles(terms: string[]) {
       title: article.title,
       description: article.excerpt,
       date: article.publishedAt || article.updatedAt,
+      author: article.author,
+      thumbnail: article.thumbnailUrl || '/icon.png',
+      thumbnailAlt: article.thumbnailAlt || article.title,
       matches: terms.some((term) => searchable.includes(term)),
     }
   }).filter((article) => article.matches)
@@ -166,7 +173,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       { question: 'How does a floating rate home loan work?', answer: 'Rate = Repo rate (or MCLR) + spread. When RBI changes repo rate, your EMI or tenure adjusts (usually tenure). Current loans are linked to external benchmark (repo). Ask your bank for the reset frequency and spread history.' },
     ],
     tax: [
-      { question: 'Which tax regime should I choose for FY 2024-25?', answer: 'New regime is default. Compare: calculate tax under both. New regime favors income >₹15L with few deductions. Old regime favors those using 80C (₹1.5L), 80D (₹25K–₹50K), HRA, LTA, home loan interest (₹2L), NPS (₹50K). Salaried can switch annually; business income can switch once.' },
+      { question: 'Which tax regime should I choose for FY 2026-27?', answer: 'New regime is default under the Income-tax Act, 2025, with Section 87A rebate protection up to ₹12 lakh total income (plus ₹75,000 standard deduction for salaried earners). Compare Old vs New if you claim heavy 80C, 80D, HRA, and home loan deductions.' },
       { question: 'How are mutual fund gains taxed?', answer: 'Equity-oriented (>65% equity): STCG 20% (<12 months), LTCG 12.5% (>12 months, ₹1.25L exempt/yr). Debt-oriented (<65% equity): taxed at slab rate regardless of holding period (post-April 2023). Hybrid funds: check equity % in portfolio.' },
       { question: 'Can I claim HRA if I live with parents?', answer: 'Yes, if you pay rent to parents, they declare it as rental income, and you have rent receipts + rental agreement. Parents can claim standard deduction (30%) and property tax deduction on that income. Both parties benefit if parents are in lower tax bracket.' },
       { question: 'What happens if I miss the ITR filing deadline?', answer: 'Belated return by Dec 31: ₹5,000 penalty (₹1,000 if income <₹5L). After Dec 31: cannot file (except updated return u/s 139(8A) within 24 months with 25–50% additional tax). Interest u/s 234A/B/C applies on unpaid tax. Losses (except house property) cannot be carried forward.' },
@@ -189,16 +196,73 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         <span>{definition.name}</span>
       </nav>
       <h1 className="font-heading text-4xl font-bold text-[var(--ink)] sm:text-5xl">{definition.name}</h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{definition.description}</p>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{definition.description}</p>
 
-      <section className="mt-10 border-t border-[var(--line)] pt-8">
+      <section className="mt-8" aria-labelledby="topic-guides-heading">
+        <div className="mb-5 flex items-end justify-between border-b-2 border-[var(--ink)] pb-3">
+          <h2 id="topic-guides-heading" className="font-serif text-2xl font-bold text-[var(--ink)]">
+            {articles.length > 0 ? `${definition.name} guides` : 'Latest guides'}
+          </h2>
+          <span className="text-sm text-[var(--muted)]">{articles.length} {articles.length === 1 ? 'guide' : 'guides'}</span>
+        </div>
+        {articles.length > 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article, index) => {
+              const imageSources = getResponsiveBloggerImageSources(article.thumbnail)
+              const formattedDate = formatArticleDate(article.date)
+              return (
+                <article key={article.slug} className="h-full">
+                  <Link
+                    href={`/${article.slug}`}
+                    className="group flex h-full flex-col border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--brand-red)]"
+                  >
+                    <div className="aspect-[16/9] overflow-hidden bg-[var(--surface-hover)]">
+                      <img
+                        src={imageSources?.src ?? article.thumbnail}
+                        srcSet={imageSources?.srcSet}
+                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 46vw, 100vw"
+                        alt={article.thumbnailAlt || article.title}
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : undefined}
+                        decoding="async"
+                        width={800}
+                        height={450}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-4 sm:p-5">
+                      <h3 className="font-serif text-xl font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--brand-red)]">
+                        {article.title}
+                      </h3>
+                      <p className="mt-3 line-clamp-3 text-base leading-6 text-[var(--muted)] sm:text-sm">
+                        {article.description}
+                      </p>
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--line)] pt-3 text-sm text-[var(--muted)] sm:text-xs">
+                        <span className="font-medium text-[var(--brand-red)]">{definition.name}</span>
+                        <span>
+                          By {formatArticleAuthor(article.author)}
+                          {formattedDate ? ` · ${formattedDate}` : ''}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              )
+            })}
+          </div>
+        ) : (
+          <p className="text-[var(--muted)]">New guides for this topic are coming soon.</p>
+        )}
+      </section>
+
+      <section className="mt-12 border-t border-[var(--line)] pt-8">
         <h2 className="text-xl font-bold text-[var(--ink)]">What this topic covers</h2>
         <div className="mt-4 prose prose-sm max-w-none text-base leading-relaxed text-[var(--muted)]">
           <p>{definition.longDescription}</p>
         </div>
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10 border-t border-[var(--line)] pt-8">
         <h2 className="mb-5 text-2xl font-bold text-[var(--ink)]">Key concepts</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {keyConcepts[topic]?.map((concept, idx) => (
@@ -220,27 +284,6 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="mb-5 text-2xl font-bold text-[var(--ink)]">Latest guides</h2>
-        {articles.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2">
-            {articles.map((article) => (
-              <article key={article.slug} className="border border-[var(--line)] bg-[var(--surface)] p-5">
-                <h3 className="text-xl font-bold text-[var(--ink)]">
-                  <Link href={`/${article.slug}`} className="hover:text-[var(--brand-red)]">{article.title}</Link>
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-[var(--muted)] sm:text-sm">{article.description}</p>
-                {formatArticleDate(article.date) && (
-                  <p className="mt-3 text-sm text-[var(--muted)] sm:text-xs">{formatArticleDate(article.date)}</p>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="text-[var(--muted)]">New guides for this topic are coming soon.</p>
-        )}
       </section>
 
       <section className="mt-12 border-t border-[var(--line)] pt-8">
