@@ -210,4 +210,24 @@ export const articleSeoMetadata: Record<string, ArticleSeoMetadata> = {
     description: 'Read the VDumpling Dynasty success story and its reported growth from a home kitchen. Explore the business lessons and verify claims.',
     primaryKeyword: 'VDumpling Dynasty success story',
   },
+  'curie-money': {
+    title: 'Curie Money Review 2027: UPI Mutual Fund Safety & Limits',
+    description: 'Read our 2027 Curie Money review before linking UPI. Verify ARN-257706, Yes Bank UPI, ₹50,000 daily instant redemption limits, taxes, and bank account differences.',
+    primaryKeyword: 'curie money review',
+  },
+  'best-insurance-sbi-accident-policy-review': {
+    title: 'SBI Accident Policy Review 2027: ₹3,000 Plan & PMSBY Check',
+    description: 'Confused by SBI 3000 accident insurance vs SBI YONO personal accident cover? Check ₹1,000/₹2,000/₹3,000 daily cash benefits, exclusions, and ₹20 PMSBY in 2027.',
+    primaryKeyword: 'sbi accident insurance review',
+  },
+  'phonepe-review-2026-worth-it-or-not': {
+    title: 'PhonePe Review 2027: UPI Fees, Share.Market & Safety Check',
+    description: 'Read our 2027 PhonePe review. Check daily UPI charges rules, Share.Market investing fees, security risks, and whether PhonePe is worth using over alternatives.',
+    primaryKeyword: 'phonepe review',
+  },
+  'marwari-business-principles': {
+    title: 'Marwari Business Principles: Parta System & Cash Rules (2027)',
+    description: 'Discover Marwari business principles and the Parta (Padta) daily accounting system. Apply cash-flow discipline, inventory turnover, and thrift to your MSME in 2027.',
+    primaryKeyword: 'marwari business principles',
+  },
 }

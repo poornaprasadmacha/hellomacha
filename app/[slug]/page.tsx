@@ -81,6 +81,7 @@ const relatedArticleGroups = [
     'best-billing-software-small-business-india',
     'free-pitch-deck-download',
     'quit-job-to-start-business',
+    'marwari-business-principles',
     'vdumpling-dynasty-success-story',
   ],
   [
@@ -107,6 +108,7 @@ const relatedArticleGroups = [
   ],
   [
     'term-insurance-vs-ulip-separate-mutual-funds',
+    'best-insurance-sbi-accident-policy-review',
     'best-mutual-fund-5-4-3-2-1-rule',
     'bachatt-app-review-referral-code',
     'passive-income-in-india-through-investments',
@@ -134,6 +136,9 @@ const relatedArticleGroups = [
   ],
   [
     'slice-bank-review',
+    'curie-money',
+    'phonepe-review-2026-worth-it-or-not',
+    'bachatt-app-review-referral-code',
     'tide-bank',
     'personal-finance-tips',
     'emergency-fund-how-much-do-you-need',
